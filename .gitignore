@@ -7,3 +7,7 @@ blob-report
 *.log
 .vite
 e2e/screenshots
+
+# Impeccable working files (surface briefs are committed)
+.impeccable/review/
+.impeccable/mocks/
