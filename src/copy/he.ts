@@ -34,6 +34,14 @@ export const he = {
     routeFooter: "נתוני דוגמה · לא משפחה אמיתית. הבינה מסדרת. היא לא ממציאה.",
     dayFooter: "תוכנית לדוגמה, לא המלצה של משפחה.",
   },
+  gate: {
+    title: "הטיול נעול",
+    sub: "הסיסמה אצל ערן.",
+    label: "סיסמה",
+    submit: "לפתוח",
+    wrong: "הסיסמה לא נכונה.",
+    unavailable: "הדפדפן לא מאפשר בדיקת סיסמה בדף לא מאובטח.",
+  },
   info: "הסבר",
   shopping: {
     closedOnShoppingDay: (dates: string) => `יום הקניות יוצא ביום שהחנויות סגורות (${dates}).`,
