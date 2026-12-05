@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inclusiveDays, rangeParts, weekdayName } from "./dates";
+import { addDays, inclusiveDays, italySundayClosure, rangeParts, shortDate, weekdayName } from "./dates";
 
 describe("sample trip calendar", () => {
   it("counts 14–28 August 2027 as fifteen days", () => {
@@ -16,5 +16,13 @@ describe("sample trip calendar", () => {
       numeric: "14–28",
       rest: "באוגוסט 2027",
     });
+  });
+
+  it("steps a calendar day and flags Italian Sundays", () => {
+    expect(addDays("2027-08-14", 1)).toBe("2027-08-15");
+    expect(shortDate("2027-08-15")).toBe("15.8");
+    expect(italySundayClosure("2027-08-14")).toBeNull();
+    expect(italySundayClosure("2027-08-15")).toMatch(/ראשון/);
+    expect(italySundayClosure("2027-08-22")).toMatch(/חנויות/);
   });
 });

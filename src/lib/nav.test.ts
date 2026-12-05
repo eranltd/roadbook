@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashFor, tabFromHash } from "./nav";
+import { hashFor, parseHash, tabFromHash } from "./nav";
 
 describe("tabFromHash", () => {
   it("opens the route when the hash is empty or unknown", () => {
@@ -17,5 +17,13 @@ describe("tabFromHash", () => {
 
   it("round-trips a tab into a hash", () => {
     expect(tabFromHash(hashFor("day"))).toBe("day");
+  });
+
+  it("keeps a day index on the day tab", () => {
+    expect(parseHash("#day/4")).toEqual({ tab: "day", day: 4 });
+    expect(parseHash("#day/0")).toEqual({ tab: "day", day: 0 });
+    expect(parseHash("#day/nope")).toEqual({ tab: "day", day: 0 });
+    expect(hashFor("day", 4)).toBe("#day/4");
+    expect(hashFor("day", 0)).toBe("#day");
   });
 });
