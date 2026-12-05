@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080a" />
+    <meta name="description" content="Roadbook — החבר לדרך שמכיר את המקום. מדריך טיול משפחתי בעברית, גם בלי רשת." />
+    <title>Roadbook · החבר לדרך</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Roadbook" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      try {
+        var t = localStorage.getItem("rb-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var c = t === "light" ? "#f1f0ec" : "#07080a";
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", c);
+        var s = document.querySelector('meta[name="color-scheme"]');
+        if (s && (t === "light" || t === "dark")) s.setAttribute("content", t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Roadbook צריך JavaScript. אחרי טעינה אחת הוא נפתח גם בלי רשת.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
