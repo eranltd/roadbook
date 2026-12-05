@@ -1,6 +1,6 @@
 import { useTrip } from "../../app/TripContext";
-import { rangeParts, weekdayName } from "../../lib/dates";
-import { childLabel } from "../../lib/format";
+import { childLabel, dateRange, weekdayName } from "../../copy/format";
+import { he } from "../../copy/he";
 import { Chip } from "../../ui/Chip";
 import { Panel } from "../../ui/Panel";
 
@@ -8,23 +8,25 @@ import { Panel } from "../../ui/Panel";
 export function TripCard() {
   const { trip, itinerary } = useTrip();
   const { start, end } = itinerary;
-  const { numeric, rest } = rangeParts(start, end);
+  const { days, rest } = dateRange(start, end);
   const isSample = trip.sample !== undefined;
 
   return (
     <Panel
       hero
-      eyebrow={isSample ? "טיול לדוגמה" : undefined}
+      eyebrow={isSample ? he.sample.tripEyebrow : undefined}
       title={trip.title}
-      sub={`${weekdayName(start)} עד ${weekdayName(end)}`}
-      badge={isSample ? <Chip tone="people">דוגמה</Chip> : undefined}
+      sub={he.route.weekdayRange(weekdayName(start), weekdayName(end))}
+      badge={isSample ? <Chip tone="people">{he.sample.tag}</Chip> : undefined}
       info={trip.sample?.note}
-      infoLabel="מה זה נתוני הדוגמה"
+      infoLabel={he.sample.whatIsIt}
     >
       <p className="flex flex-wrap items-baseline gap-x-2 text-ink">
-        <span className="font-num text-title leading-none font-bold tracking-[-0.03em]" dir="ltr">
-          {numeric}
-        </span>
+        {days && (
+          <span className="font-num text-title leading-none font-bold tracking-[-0.03em]" dir="ltr">
+            {days}
+          </span>
+        )}
         <span className="text-body text-ink-2">{rest}</span>
       </p>
       <ol className="mt-4">
@@ -53,7 +55,7 @@ export function TripCard() {
         {trip.children.map((child) => (
           <Chip key={child.id}>{childLabel(child, start)}</Chip>
         ))}
-        {isSample && <Chip tone="ghost">נתוני דוגמה</Chip>}
+        {isSample && <Chip tone="ghost">{he.sample.data}</Chip>}
       </div>
     </Panel>
   );

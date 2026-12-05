@@ -1,5 +1,5 @@
 import type { Child, IsoDate, Nap } from "../../domain/types";
-import { childLabel } from "../../lib/format";
+import { childLabel } from "../../copy/format";
 
 function NapWhen({ nap }: { nap: Nap }) {
   return (

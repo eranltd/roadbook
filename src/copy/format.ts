@@ -1,0 +1,95 @@
+import { ageOn, toLocalDate } from "../domain/calendar";
+import type { Closure } from "../domain/closures";
+import type { Child, IsoDate, Weekday } from "../domain/types";
+import { he } from "./he";
+
+/** Hebrew dates, numbers and durations. Intl does the calendar; only the grammar Intl lacks is spelled out. */
+
+const LOCALE = "he-IL";
+
+const weekdayLong = new Intl.DateTimeFormat(LOCALE, { weekday: "long" });
+const weekdayNarrow = new Intl.DateTimeFormat(LOCALE, { weekday: "narrow" });
+const dayMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "numeric" });
+const fullDate = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+const kilometers = new Intl.NumberFormat(LOCALE, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 });
+const meters = new Intl.NumberFormat(LOCALE, { style: "unit", unit: "meter" });
+
+/** "יום שני" */
+export function weekdayName(iso: IsoDate): string {
+  return weekdayLong.format(toLocalDate(iso));
+}
+
+/** 2023-01-01 was a Sunday, so day 1 + n of that month is weekday n. */
+export function weekdayNameOf(weekday: Weekday): string {
+  return weekdayLong.format(new Date(2023, 0, 1 + weekday));
+}
+
+/** "ב׳" */
+export function shortWeekday(iso: IsoDate): string {
+  return weekdayNarrow.format(toLocalDate(iso));
+}
+
+/** "14.8" */
+export function shortDate(iso: IsoDate): string {
+  return dayMonth.format(toLocalDate(iso));
+}
+
+export type DateRangeText = {
+  /** "14–28" when both ends share a month, so the UI can set it large and keep it LTR. */
+  days: string | null;
+  /** The rest ("באוגוסט 2027"), or the whole range when the months differ. */
+  rest: string;
+};
+
+export function dateRange(start: IsoDate, end: IsoDate): DateRangeText {
+  const parts = fullDate.formatRangeToParts(toLocalDate(start), toLocalDate(end));
+  const monthIndex = parts.findIndex((part) => part.type === "month");
+  const sameMonth = parts[monthIndex]?.source === "shared";
+  if (!sameMonth) return { days: null, rest: parts.map((part) => part.value).join("") };
+  const lastDay = parts.findIndex((part) => part.type === "day" && part.source === "endRange");
+  return {
+    days: parts
+      .slice(0, lastDay + 1)
+      .map((part) => part.value)
+      .join(""),
+    rest: parts
+      .slice(lastDay + 1)
+      .map((part) => part.value)
+      .join("")
+      .trim(),
+  };
+}
+
+/** "פחות מ־100 מ׳" under a tenth of a kilometre, rather than a made-up "0 ק״מ". */
+export function formatKm(km: number): string {
+  if (km < 0.05) return `פחות מ־${meters.format(100)}`;
+  return kilometers.format(km);
+}
+
+/** "20 דק׳", "שעה ו־15 דק׳", "שעתיים". Hebrew dual and the joined "ו־" are not in Intl. */
+export function formatDuration(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `${rest} דק׳`;
+  const hoursText = hours === 1 ? "שעה" : hours === 2 ? "שעתיים" : `${hours} שעות`;
+  return rest === 0 ? hoursText : `${hoursText} ו־${rest} דק׳`;
+}
+
+/** "בת 5" / "בן 3", as of a given day. */
+export function childLabel(child: Child, on: IsoDate): string {
+  return `${child.gender === "girl" ? "בת" : "בן"} ${ageOn(child.birthDate, on)}`;
+}
+
+export function closureText(closure: Closure): string {
+  switch (closure.kind) {
+    case "holiday":
+      return he.shopping.holiday(he.holidays[closure.holiday]);
+    case "sunday":
+      return he.shopping.sunday;
+  }
+}
+
+/** "14.8, 22.8" */
+export function shortDates(dates: readonly IsoDate[]): string {
+  return dates.map(shortDate).join(", ");
+}

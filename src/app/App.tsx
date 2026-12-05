@@ -3,6 +3,7 @@ import { DayScreen } from "../features/day/DayScreen";
 import { MoreScreen } from "../features/more/MoreScreen";
 import { PlacesScreen } from "../features/places/PlacesScreen";
 import { RouteScreen } from "../features/route/RouteScreen";
+import { he } from "../copy/he";
 import { useOnline } from "../lib/online";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "../lib/theme";
 import { Notice } from "../ui/Notice";
@@ -45,7 +46,7 @@ export function App() {
     <>
       <Backdrop />
       <button type="button" className="skip" onClick={focusPageTitle}>
-        לתוכן
+        {he.app.skipToContent}
       </button>
       <Header
         theme={theme}
@@ -54,7 +55,7 @@ export function App() {
       />
       {!online && (
         <Notice bar role="status">
-          בלי רשת · המסלול שמור על המכשיר
+          {he.app.offlineBar}
         </Notice>
       )}
       <main ref={main} className="pb-[calc(5.25rem+env(safe-area-inset-bottom))]">

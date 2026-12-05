@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { hrefFor } from "../../app/routing";
 import type { DatedDay } from "../../domain/itinerary";
-import { shortDate, shortWeekday, weekdayName } from "../../lib/dates";
+import { shortDate, shortWeekday, weekdayName } from "../../copy/format";
+import { he } from "../../copy/he";
 
 /** A sideways strip of every day; the open one scrolls into view. */
 export function DayRail({ days, current }: { days: DatedDay[]; current: number }) {
@@ -14,7 +15,7 @@ export function DayRail({ days, current }: { days: DatedDay[]; current: number }
   return (
     <ol
       ref={rail}
-      aria-label="ימי הטיול"
+      aria-label={he.day.railLabel}
       className="no-scrollbar -mx-4 mt-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1"
     >
       {days.map((day) => {

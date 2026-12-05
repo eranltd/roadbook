@@ -1,6 +1,7 @@
 import { hrefFor } from "../../app/routing";
 import { useTrip } from "../../app/TripContext";
-import { shortDate, shortWeekday } from "../../lib/dates";
+import { shortDate, shortWeekday } from "../../copy/format";
+import { he } from "../../copy/he";
 
 /** Every day of the trip, grouped by base, each linking to its day screen. */
 export function DayList() {
@@ -28,7 +29,9 @@ export function DayList() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-body leading-snug font-semibold text-ink">{day.main.title}</span>
-                      {day.closure && <span className="mt-1 block text-caption text-warn">חנויות סגורות</span>}
+                      {day.closure && (
+                        <span className="mt-1 block text-caption text-warn">{he.shopping.shopsClosed}</span>
+                      )}
                     </span>
                   </a>
                 </li>

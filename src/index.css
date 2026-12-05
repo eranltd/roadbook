@@ -91,11 +91,11 @@
   --radius-panel: var(--r-panel);
   --radius-tile: var(--r-tile);
   --radius-chip: var(--r-chip);
-  /* Body text is the sans, headlines the condensed display face, numbers mono with tabular figures. All are bundled
-     and precached, so they work offline. */
+  /* Body text is Heebo (Hebrew and Latin in one face), headlines the condensed display face, numbers mono with
+     tabular figures. The Latin and Hebrew files are precached, so they work offline. */
   --font-sans:
-    "Inter Variable", "Heebo Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Arial, "Noto Sans Hebrew", sans-serif;
+    "Heebo Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    "Noto Sans Hebrew", sans-serif;
   --font-display:
     "Barlow Condensed", "Heebo Variable", "Arial Narrow", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
@@ -133,8 +133,6 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.55;
-    font-optical-sizing: auto;
-    font-feature-settings: "cv11", "ss03";
     -webkit-font-smoothing: antialiased;
     transition:
       background-color 500ms,

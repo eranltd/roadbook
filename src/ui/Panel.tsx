@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { he } from "../copy/he";
 import { InfoButton } from "./InfoButton";
 import { SectionTitle } from "./SectionTitle";
 
@@ -15,7 +16,7 @@ type PanelProps = {
   children: ReactNode;
 };
 
-export function Panel({ title, eyebrow, sub, badge, info, infoLabel = "הסבר", hero = false, children }: PanelProps) {
+export function Panel({ title, eyebrow, sub, badge, info, infoLabel = he.info, hero = false, children }: PanelProps) {
   const [infoOpen, setInfoOpen] = useState(false);
   const titleId = useId();
   const infoId = useId();

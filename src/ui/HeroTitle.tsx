@@ -19,7 +19,7 @@ export function HeroTitle({ line1, line2, sub, eyebrow }: HeroTitleProps) {
         <span className="block text-balance text-ink">{line1}</span>
         {line2 && <span className="hero-glow mt-1 block text-balance text-brand">{line2}</span>}
       </h1>
-      {sub && <p className="spaced mt-4 max-w-[38ch]">{sub}</p>}
+      {sub && <p className="spaced mt-4 max-w-sm">{sub}</p>}
     </div>
   );
 }
