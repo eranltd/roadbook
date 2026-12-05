@@ -1,8 +1,13 @@
-/** Calendar helpers. Dates are parsed as local calendar days, never as UTC midnight. */
+import { toLocalDate } from "../domain/calendar";
+import type { IsoDate, Weekday } from "../domain/types";
 
-const DOW = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "שבת"] as const;
+/** Hebrew calendar labels. */
 
-const MONTHS = [
+const WEEKDAY = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "שבת"] as const;
+
+const WEEKDAY_SHORT = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "שבת"] as const;
+
+const MONTH = [
   "בינואר",
   "בפברואר",
   "במרץ",
@@ -17,56 +22,31 @@ const MONTHS = [
   "בדצמבר",
 ] as const;
 
-export function parseISODate(iso: string): Date {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, (m ?? 1) - 1, d ?? 1);
+export function weekdayLabel(weekday: Weekday): string {
+  return WEEKDAY[weekday];
 }
 
-export function inclusiveDays(start: string, end: string): number {
-  const ms = parseISODate(end).getTime() - parseISODate(start).getTime();
-  return Math.round(ms / 86_400_000) + 1;
+export function weekdayName(iso: IsoDate): string {
+  return WEEKDAY[toLocalDate(iso).getDay()] ?? "";
 }
 
-const DOW_SHORT = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "שבת"] as const;
-
-export function weekdayName(iso: string): string {
-  return DOW[parseISODate(iso).getDay()] ?? "";
+export function shortWeekday(iso: IsoDate): string {
+  return WEEKDAY_SHORT[toLocalDate(iso).getDay()] ?? "";
 }
 
-export function shortWeekday(iso: string): string {
-  return DOW_SHORT[parseISODate(iso).getDay()] ?? "";
+export function shortDate(iso: IsoDate): string {
+  const date = toLocalDate(iso);
+  return `${date.getDate()}.${date.getMonth() + 1}`;
 }
 
-export function addDays(iso: string, days: number): string {
-  const d = parseISODate(iso);
-  d.setDate(d.getDate() + days);
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
-}
-
-export function shortDate(iso: string): string {
-  const d = parseISODate(iso);
-  return `${d.getDate()}.${d.getMonth() + 1}`;
-}
-
-/** Local shops. Sunday is the closure that matters in Italy; the warning follows the date. */
-export function italySundayClosure(iso: string): string | null {
-  if (parseISODate(iso).getDay() !== 0) return null;
-  return "יום ראשון. באיטליה רוב החנויות והסופרים סגורים.";
-}
-
-/** Numeric run kept separate so the UI can pin it LTR inside Hebrew. */
-export function rangeParts(start: string, end: string): { numeric: string; rest: string } {
-  const a = parseISODate(start);
-  const b = parseISODate(end);
-  const month = MONTHS[a.getMonth()] ?? "";
+/** The numeric run is separate so the UI can pin it LTR inside Hebrew. */
+export function rangeParts(start: IsoDate, end: IsoDate): { numeric: string; rest: string } {
+  const a = toLocalDate(start);
+  const b = toLocalDate(end);
+  const monthA = MONTH[a.getMonth()] ?? "";
   if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) {
-    return { numeric: `${a.getDate()}–${b.getDate()}`, rest: `${month} ${a.getFullYear()}` };
+    return { numeric: `${a.getDate()}–${b.getDate()}`, rest: `${monthA} ${a.getFullYear()}` };
   }
-  const monthB = MONTHS[b.getMonth()] ?? "";
-  return {
-    numeric: `${a.getDate()} ${month} – ${b.getDate()} ${monthB}`,
-    rest: String(b.getFullYear()),
-  };
+  const monthB = MONTH[b.getMonth()] ?? "";
+  return { numeric: `${a.getDate()} ${monthA} – ${b.getDate()} ${monthB}`, rest: String(b.getFullYear()) };
 }

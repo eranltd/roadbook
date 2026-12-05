@@ -84,7 +84,7 @@ test("a day has a main plan, an alternative, rain, naps, and a Sunday warning", 
 
   await page.getByRole("button", { name: "יום ראשון 15.8" }).click();
   await expect(page.getByText("חצר קסטלווקיו וגדת הנהר")).toBeVisible();
-  await expect(page.getByText("רוב החנויות והסופרים סגורים")).toBeVisible();
+  await expect(page.getByText("פרראגוסטו, חג לאומי")).toBeVisible();
   await noHorizontalOverflow(page);
   await shot(page, "day-sunday-dark");
 });
@@ -105,11 +105,12 @@ test("places are ranked by named families, and a lookup stays labeled", async ({
 test("shifting the trip warns when the shopping day is a Sunday", async ({ page }) => {
   await page.goto("/#more");
   await page.getByLabel("יום היציאה").fill("2027-08-16");
-  await expect(page.getByText("יום הקניות (22.8) יוצא ביום ראשון")).toBeVisible();
+  await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
   await shot(page, "dates-form-dark");
   await page.getByRole("button", { name: "מסלול", exact: true }).click();
   await expect(page.getByText("16–30")).toBeVisible();
-  await expect(page.getByText("יום הקניות יוצא ביום ראשון (22.8)")).toBeVisible();
+  await expect(page.getByText("יום שני עד יום שני")).toBeVisible();
+  await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
   await noHorizontalOverflow(page);
   await shot(page, "dates-shifted-dark");
 });

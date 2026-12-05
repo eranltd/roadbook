@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BottomNav, Field, Header } from "./components/shell";
-import { hashFor, parseHash, type AreaId, type TabId } from "./lib/nav";
+import { hashFor, parseHash, type TabId } from "./lib/nav";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "./lib/theme";
-import { SAMPLE_TRIP } from "./data/sampleTrip";
 import { useOnline } from "./lib/online";
-import { readStart, writeStart } from "./lib/tripStart";
 import { DayScreen } from "./screens/DayScreen";
 import { MoreScreen } from "./screens/MoreScreen";
 import { PlacesScreen } from "./screens/PlacesScreen";
@@ -13,9 +11,8 @@ import { RouteScreen } from "./screens/RouteScreen";
 export function App() {
   const [tab, setTab] = useState<TabId>(() => parseHash(window.location.hash).tab);
   const [day, setDay] = useState(() => parseHash(window.location.hash).day);
-  const [area, setArea] = useState<AreaId>(() => parseHash(window.location.hash).area);
+  const [area, setArea] = useState(() => parseHash(window.location.hash).area);
   const [theme, setTheme] = useState<ThemeName>(() => readTheme());
-  const [start, setStart] = useState(() => readStart(SAMPLE_TRIP.start));
   const online = useOnline();
   const skipFocus = useRef(true);
 
@@ -58,7 +55,7 @@ export function App() {
     window.location.hash = next;
   };
 
-  const openArea = (nextArea: AreaId) => {
+  const openArea = (nextArea: string) => {
     const next = hashFor("places", 0, nextArea);
     if (window.location.hash === next) return;
     window.location.hash = next;
@@ -67,11 +64,6 @@ export function App() {
   const chooseTheme = (next: ThemeName) => {
     setTheme(next);
     writeTheme(next);
-  };
-
-  const chooseStart = (iso: string) => {
-    setStart(iso);
-    writeStart(iso);
   };
 
   return (
@@ -87,10 +79,10 @@ export function App() {
         </p>
       )}
       <main id="main" className="pb-[calc(84px+env(safe-area-inset-bottom))]">
-        {tab === "route" && <RouteScreen start={start} />}
-        {tab === "day" && <DayScreen day={day} onDay={openDay} start={start} />}
+        {tab === "route" && <RouteScreen />}
+        {tab === "day" && <DayScreen day={day} onDay={openDay} />}
         {tab === "places" && <PlacesScreen area={area} onArea={openArea} />}
-        {tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} start={start} onStart={chooseStart} />}
+        {tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
       </main>
       <BottomNav tab={tab} onTab={go} />
     </>
