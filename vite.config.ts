@@ -26,13 +26,6 @@ export default defineConfig({
     // A new version waits for the user (UpdatePrompt).
     VitePWA({
       registerType: "prompt",
-      includeAssets: [
-        "favicon.svg",
-        "icons/apple-touch-icon.png",
-        "icons/icon-192.png",
-        "icons/icon-512.png",
-        "icons/icon-maskable-512.png",
-      ],
       manifest: {
         name: "Roadbook",
         short_name: "Roadbook",
@@ -53,7 +46,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff,woff2,webmanifest}"],
+        // Fonts: only the Latin and Hebrew woff2 subsets. Every browser that runs the app reads woff2, and the
+        // other scripts (Cyrillic, Greek, Vietnamese) never appear in a Hebrew trip.
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}", "**/*-{latin,hebrew}-*.woff2"],
+        globIgnores: ["**/*-latin-ext-*"],
         navigateFallback: "/index.html",
       },
     }),
