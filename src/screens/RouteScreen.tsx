@@ -1,14 +1,16 @@
-import { datedDays } from "../data/days";
+import { datedDays, shoppingOnSunday } from "../data/days";
 import { SAMPLE_TRIP } from "../data/sampleTrip";
-import { inclusiveDays, rangeParts, weekdayName } from "../lib/dates";
+import { addDays, inclusiveDays, rangeParts, weekdayName } from "../lib/dates";
 import { hashFor } from "../lib/nav";
 import { Chip, Container, HeroTitle, Panel, StatTile } from "../components/ui";
 
-export function RouteScreen() {
-  const { numeric, rest } = rangeParts(SAMPLE_TRIP.start, SAMPLE_TRIP.end);
-  const days = inclusiveDays(SAMPLE_TRIP.start, SAMPLE_TRIP.end);
-  const plan = datedDays(SAMPLE_TRIP.start);
-  const sameDay = weekdayName(SAMPLE_TRIP.start) === weekdayName(SAMPLE_TRIP.end);
+export function RouteScreen({ start }: { start: string }) {
+  const end = addDays(start, 14);
+  const { numeric, rest } = rangeParts(start, end);
+  const days = inclusiveDays(start, end);
+  const plan = datedDays(start);
+  const sameDay = weekdayName(start) === weekdayName(end);
+  const shopping = shoppingOnSunday(start);
 
   return (
     <Container className="pt-6">
@@ -69,6 +71,12 @@ export function RouteScreen() {
           </div>
         </Panel>
       </div>
+
+      {shopping.length > 0 && (
+        <p className="mt-3 rounded-tile border border-wait/40 bg-wait/10 px-3 py-2.5 text-[14px] leading-snug text-wait">
+          יום הקניות יוצא ביום ראשון ({shopping.map((day) => day.dateLabel).join(", ")}). באיטליה הסופרים סגורים.
+        </p>
+      )}
 
       <div className="mt-3 grid grid-cols-3 gap-2">
         <StatTile label="ימים" value={String(days)} />

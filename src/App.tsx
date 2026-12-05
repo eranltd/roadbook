@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { BottomNav, Field, Header } from "./components/shell";
 import { hashFor, parseHash, type AreaId, type TabId } from "./lib/nav";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "./lib/theme";
+import { SAMPLE_TRIP } from "./data/sampleTrip";
+import { useOnline } from "./lib/online";
+import { readStart, writeStart } from "./lib/tripStart";
 import { DayScreen } from "./screens/DayScreen";
 import { MoreScreen } from "./screens/MoreScreen";
 import { PlacesScreen } from "./screens/PlacesScreen";
@@ -12,6 +15,8 @@ export function App() {
   const [day, setDay] = useState(() => parseHash(window.location.hash).day);
   const [area, setArea] = useState<AreaId>(() => parseHash(window.location.hash).area);
   const [theme, setTheme] = useState<ThemeName>(() => readTheme());
+  const [start, setStart] = useState(() => readStart(SAMPLE_TRIP.start));
+  const online = useOnline();
   const skipFocus = useRef(true);
 
   useEffect(() => {
@@ -64,6 +69,11 @@ export function App() {
     writeTheme(next);
   };
 
+  const chooseStart = (iso: string) => {
+    setStart(iso);
+    writeStart(iso);
+  };
+
   return (
     <>
       <Field />
@@ -71,11 +81,16 @@ export function App() {
         לתוכן
       </button>
       <Header theme={theme} onTheme={() => chooseTheme(theme === "dark" ? "light" : "dark")} />
+      {!online && (
+        <p role="status" className="border-b border-wait/40 bg-wait/10 px-4 py-2 text-center text-[13.5px] font-semibold text-wait">
+          בלי רשת · המסלול שמור על המכשיר
+        </p>
+      )}
       <main id="main" className="pb-[calc(84px+env(safe-area-inset-bottom))]">
-        {tab === "route" && <RouteScreen />}
-        {tab === "day" && <DayScreen day={day} onDay={openDay} />}
+        {tab === "route" && <RouteScreen start={start} />}
+        {tab === "day" && <DayScreen day={day} onDay={openDay} start={start} />}
         {tab === "places" && <PlacesScreen area={area} onArea={openArea} />}
-        {tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
+        {tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} start={start} onStart={chooseStart} />}
       </main>
       <BottomNav tab={tab} onTab={go} />
     </>
