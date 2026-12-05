@@ -16,8 +16,11 @@ function themeHead(): Plugin {
   };
 }
 
+/** Where the app is served: "/" locally, "/roadbook/" on GitHub Pages (set by the deploy workflow). */
+const base = process.env.BASE_PATH ?? "/";
+
 export default defineConfig({
-  base: "/",
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -32,9 +35,9 @@ export default defineConfig({
         description: "החבר לדרך שמכיר את המקום. מדריך טיול משפחתי בעברית.",
         lang: "he",
         dir: "rtl",
-        start_url: "/",
-        scope: "/",
-        id: "/",
+        start_url: base,
+        scope: base,
+        id: base,
         display: "standalone",
         orientation: "portrait",
         background_color: THEME_COLOR.dark,
@@ -50,7 +53,7 @@ export default defineConfig({
         // other scripts (Cyrillic, Greek, Vietnamese) never appear in a Hebrew trip.
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}", "**/*-{latin,hebrew}-*.woff2"],
         globIgnores: ["**/*-latin-ext-*"],
-        navigateFallback: "/index.html",
+        navigateFallback: `${base}index.html`,
       },
     }),
   ],
