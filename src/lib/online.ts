@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-export function connectionLabel(online: boolean): string {
-  return online ? "יש רשת" : "בלי רשת";
-}
-
 export function useOnline(): boolean {
   const [online, setOnline] = useState(() => navigator.onLine);
   useEffect(() => {

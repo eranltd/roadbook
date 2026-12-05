@@ -1,3 +1,4 @@
+import { he } from "../../copy/he";
 import type { ThemeName } from "../../lib/theme";
 import { Container } from "../../ui/Container";
 import { SectionTitle } from "../../ui/SectionTitle";
@@ -9,13 +10,7 @@ import { ThemePanel } from "./ThemePanel";
 export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (theme: ThemeName) => void }) {
   return (
     <Container className="pt-6">
-      <SectionTitle
-        as="h1"
-        eyebrow="הטיול"
-        title="עוד לדרך"
-        size="lg"
-        sub="תאריכים, מסך הבית, ורשת. הטיול עצמו נשאר במסלול."
-      />
+      <SectionTitle as="h1" eyebrow={he.more.eyebrow} title={he.more.title} size="lg" sub={he.more.sub} />
       <DatesPanel />
       <InstallPanel />
       <NetworkPanel />

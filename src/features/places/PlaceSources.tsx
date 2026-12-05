@@ -1,3 +1,4 @@
+import { he } from "../../copy/he";
 import { sourcesByKind } from "../../domain/places";
 import type { Place } from "../../domain/types";
 
@@ -10,7 +11,7 @@ export function PlaceSources({ place }: { place: Place }) {
       {family.length > 0 && (
         <div className="mt-3 rounded-tile border border-people/40 bg-people/10 px-3 py-2.5">
           <p className="text-small font-semibold text-people">
-            המליצו {family.map((source) => source.name).join(", ")}
+            {he.places.recommendedBy(family.map((source) => source.name).join(", "))}
           </p>
           <ul className="mt-1.5 grid gap-1">
             {family.map((source, index) => (
@@ -24,7 +25,7 @@ export function PlaceSources({ place }: { place: Place }) {
 
       {lookup.map((source, index) => (
         <div key={index} className="mt-2 rounded-tile border border-line-2 bg-surface-2 px-3 py-2.5">
-          <p className="micro">נבדק · לא ממשפחה</p>
+          <p className="micro">{he.places.lookupSource}</p>
           <p className="mt-1 text-small leading-snug text-ink-2">
             <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
               {source.title}
@@ -36,7 +37,7 @@ export function PlaceSources({ place }: { place: Place }) {
 
       {unverified.map((source, index) => (
         <div key={index} className="mt-2 rounded-tile border border-dashed border-line-3 px-3 py-2.5">
-          <p className="micro">לא אומת</p>
+          <p className="micro">{he.places.unverifiedSource}</p>
           <p className="mt-1 text-small leading-snug text-ink-2">{source.note}</p>
         </div>
       ))}

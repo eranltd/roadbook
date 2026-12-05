@@ -1,17 +1,11 @@
+import { he } from "../../copy/he";
 import { TABS, type TabId } from "../routing";
 import { TabIcon } from "./TabIcon";
-
-const TAB_LABEL: Record<TabId, string> = {
-  route: "מסלול",
-  day: "יום",
-  places: "מקומות",
-  more: "עוד",
-};
 
 export function BottomNav({ current, links }: { current: TabId; links: Record<TabId, string> }) {
   return (
     <nav
-      aria-label="ניווט ראשי"
+      aria-label={he.nav.label}
       className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line-2 bg-bg/90 backdrop-blur-xl"
     >
       <ul className="grid grid-cols-4">
@@ -31,7 +25,7 @@ export function BottomNav({ current, links }: { current: TabId; links: Record<Ta
                   />
                 )}
                 <TabIcon tab={tab} active={active} />
-                <span className="font-display text-caption leading-none font-bold">{TAB_LABEL[tab]}</span>
+                <span className="font-display text-caption leading-none font-bold">{he.nav.tabs[tab]}</span>
               </a>
             </li>
           );

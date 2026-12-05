@@ -1,7 +1,7 @@
 import { useTrip } from "../../app/TripContext";
 import { clampDayIndex } from "../../domain/itinerary";
-import { shortDate, weekdayName } from "../../lib/dates";
-import { closureText } from "../../lib/format";
+import { closureText, shortDate, weekdayName } from "../../copy/format";
+import { he } from "../../copy/he";
 import { Chip } from "../../ui/Chip";
 import { Container } from "../../ui/Container";
 import { Notice } from "../../ui/Notice";
@@ -20,13 +20,7 @@ export function DayScreen({ day }: { day: number }) {
 
   return (
     <Container className="pt-5">
-      <SectionTitle
-        as="h1"
-        eyebrow={current.base.name}
-        title="סדר היום"
-        size="lg"
-        sub="עיקרית, חלופה, וגשם. ארוחת הערב במקום שבו היום נגמר."
-      />
+      <SectionTitle as="h1" eyebrow={current.base.name} title={he.day.title} size="lg" sub={he.day.sub} />
 
       <DayRail days={itinerary.days} current={index} />
 
@@ -43,18 +37,18 @@ export function DayScreen({ day }: { day: number }) {
 
       <PlanPanels day={current} />
 
-      <Section title="שנת צהריים" className="mt-5">
+      <Section title={he.day.naps} className="mt-5">
         <NapList naps={current.naps} kids={trip.children} asOf={itinerary.start} />
       </Section>
 
-      <Section title="ארוחות" className="mt-5">
+      <Section title={he.day.meals} className="mt-5">
         <MealList meals={current.meals} />
       </Section>
 
       {trip.sample && (
         <p className="mt-5 flex flex-wrap items-center gap-2 text-caption text-ink-3">
-          <Chip tone="people">נתוני דוגמה</Chip>
-          תוכנית לדוגמה, לא המלצה של משפחה.
+          <Chip tone="people">{he.sample.data}</Chip>
+          {he.sample.dayFooter}
         </p>
       )}
     </Container>

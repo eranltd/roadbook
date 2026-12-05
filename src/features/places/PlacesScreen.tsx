@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTrip } from "../../app/TripContext";
+import { he } from "../../copy/he";
 import { filterPlaces, rankPlaces, type PlaceFilter } from "../../domain/places";
 import { Chip } from "../../ui/Chip";
 import { Container } from "../../ui/Container";
@@ -31,17 +32,11 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
 
   return (
     <Container className="pt-6">
-      <SectionTitle
-        as="h1"
-        eyebrow="הבנק"
-        title="בנק המקומות"
-        size="lg"
-        sub="קודם אזור. בתוכו: מי המליץ, אחר כך ההתאמה, אחר כך המרחק."
-      />
+      <SectionTitle as="h1" eyebrow={he.places.eyebrow} title={he.places.title} size="lg" sub={he.places.sub} />
 
       <div className="mt-4">
         <Segmented
-          label="אזור"
+          label={he.places.area}
           value={base.id}
           onChange={onBase}
           options={trip.bases.map((item) => ({ value: item.id, label: item.shortLabel }))}
@@ -50,26 +45,22 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
 
       <FilterBar active={active} onToggle={toggle} />
 
-      <ul className="mt-3 flex flex-wrap gap-2" aria-label="סוגי מקור">
+      <ul className="mt-3 flex flex-wrap gap-2" aria-label={he.places.sourceKindsLabel}>
         <li>
-          <Chip tone="people">ממשפחה</Chip>
+          <Chip tone="people">{he.places.sourceKinds.family}</Chip>
         </li>
         <li>
-          <Chip>נבדק</Chip>
+          <Chip>{he.places.sourceKinds.lookup}</Chip>
         </li>
         <li>
-          <Chip tone="ghost">לא אומת</Chip>
+          <Chip tone="ghost">{he.places.sourceKinds.unverified}</Chip>
         </li>
       </ul>
 
-      <h2 className="section-label mt-5">
-        {shown.length === 1 ? "מקום אחד" : `${shown.length} מקומות`} ב{base.name}
-      </h2>
+      <h2 className="section-label mt-5">{he.places.count(shown.length, base.name)}</h2>
 
       {shown.length === 0 ? (
-        <p className="tile mt-2 border-dashed px-4 py-8 text-center text-body text-ink-2">
-          אין מקום שעומד בכל הסינונים באזור הזה.
-        </p>
+        <p className="tile mt-2 border-dashed px-4 py-8 text-center text-body text-ink-2">{he.places.empty}</p>
       ) : (
         <ol className="mt-2 grid gap-3">
           {shown.map((place) => (
