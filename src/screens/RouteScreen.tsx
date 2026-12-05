@@ -1,25 +1,13 @@
+import { datedDays } from "../data/days";
 import { SAMPLE_TRIP } from "../data/sampleTrip";
 import { inclusiveDays, rangeParts, weekdayName } from "../lib/dates";
-import { Chip, Container, HeroTitle, Panel, SectionTitle, StatTile } from "../components/ui";
-
-const PRINCIPLES = [
-  {
-    title: "לכל בת בנפרד",
-    text: "ירוק, צהוב או אדום. גיל מינימום, עגלה, ושנת צהריים — לא תג כללי של «מתאים למשפחות».",
-  },
-  {
-    title: "מי אמר את זה",
-    text: "שם של מי שהמליץ, לא כוכב עם מספר. מה שמשפחה אמרה נשאר לחוד ממה שנבדק או שלא אומת.",
-  },
-  {
-    title: "שלוש תוכניות ליום",
-    text: "עיקרית, חלופה, וגשם. חלון שנת צהריים, ארוחות, וזמן נסיעה מהבסיס. ארוחת ערב הולכת לאן שהיום נגמר.",
-  },
-];
+import { hashFor } from "../lib/nav";
+import { Chip, Container, HeroTitle, Panel, StatTile } from "../components/ui";
 
 export function RouteScreen() {
   const { numeric, rest } = rangeParts(SAMPLE_TRIP.start, SAMPLE_TRIP.end);
   const days = inclusiveDays(SAMPLE_TRIP.start, SAMPLE_TRIP.end);
+  const plan = datedDays(SAMPLE_TRIP.start);
   const sameDay = weekdayName(SAMPLE_TRIP.start) === weekdayName(SAMPLE_TRIP.end);
 
   return (
@@ -88,19 +76,41 @@ export function RouteScreen() {
         <StatTile label="בנות" value={String(SAMPLE_TRIP.children.length)} />
       </div>
 
-      <section className="mt-28" aria-labelledby="principles-title">
-        <SectionTitle id="principles-title" eyebrow="השיטה" title="מה שונה כאן" size="md" />
-        <ol className="mt-4 grid gap-2">
-          {PRINCIPLES.map((item, i) => (
-            <li key={item.title} className="tile px-4 py-3">
-              <p className="flex items-baseline gap-2">
-                <span className="font-num text-[12px] font-semibold text-desk">{String(i + 1).padStart(2, "0")}</span>
-                <span className="headline text-[20px] text-ink">{item.title}</span>
-              </p>
-              <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{item.text}</p>
-            </li>
+      <section className="mt-16" aria-labelledby="days-title">
+        <h2 id="days-title" className="headline text-[28px]">
+          הימים
+        </h2>
+        <p className="mt-1.5 text-[14.5px] leading-snug text-ink-2">עיקרית בכל שורה. ביום עצמו יש גם חלופה וגשם.</p>
+        <div className="mt-4 grid gap-5">
+          {SAMPLE_TRIP.bases.map((base) => (
+            <div key={base.id}>
+              <p className="kicker mb-2">{base.name}</p>
+              <ol className="grid gap-2">
+                {plan
+                  .filter((d) => d.baseId === base.id)
+                  .map((d) => (
+                    <li key={d.iso}>
+                      <a
+                        href={hashFor("day", d.index)}
+                        className="tile flex min-h-[64px] items-center gap-3 px-3 py-3"
+                      >
+                        <span className="w-12 shrink-0 text-center">
+                          <span className="font-num block text-[15px] font-bold text-desk" dir="ltr">
+                            {d.dateLabel}
+                          </span>
+                          <span className="mt-0.5 block text-[12px] text-ink-3">{d.weekdayShort}</span>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15.5px] font-semibold leading-snug text-ink">{d.main.title}</span>
+                          {d.closure && <span className="mt-1 block text-[12.5px] text-wait">חנויות סגורות</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </div>
           ))}
-        </ol>
+        </div>
       </section>
 
       <p className="mt-6 mb-2 text-[12.5px] leading-relaxed text-ink-3">

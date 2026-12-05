@@ -73,6 +73,22 @@ test("main screens in light and dark", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("a day has a main plan, an alternative, rain, naps, and a Sunday warning", async ({ page }) => {
+  await page.goto("/#day");
+  await expect(page.getByRole("heading", { level: 1, name: "סדר היום" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "נחיתה, ואז סיבוב קצר בפיאצה ברה" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "חלופה" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "גשם" })).toBeVisible();
+  await expect(page.getByText("בת 2")).toBeVisible();
+  await expect(page.getByText("20 דק׳ משדה התעופה")).toBeVisible();
+
+  await page.getByRole("button", { name: "יום ראשון 15.8" }).click();
+  await expect(page.getByText("חצר קסטלווקיו וגדת הנהר")).toBeVisible();
+  await expect(page.getByText("רוב החנויות והסופרים סגורים")).toBeVisible();
+  await noHorizontalOverflow(page);
+  await shot(page, "day-sunday-dark");
+});
+
 test("offline reload keeps the shell", async ({ page, context }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
