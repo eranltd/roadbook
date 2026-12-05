@@ -6,3 +6,4 @@ test-results
 blob-report
 *.log
 .vite
+e2e/screenshots
