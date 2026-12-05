@@ -1,16 +1,15 @@
-import { datedDays, shoppingOnSunday } from "../data/days";
-import { SAMPLE_TRIP } from "../data/sampleTrip";
-import { addDays, inclusiveDays, rangeParts, weekdayName } from "../lib/dates";
+import { useTrip } from "../app/TripContext";
+import { shoppingDaysClosed } from "../domain/itinerary";
+import { rangeParts, shortDate, shortWeekday, weekdayName } from "../lib/dates";
+import { childLabel } from "../lib/format";
 import { hashFor } from "../lib/nav";
 import { Chip, Container, HeroTitle, Panel, StatTile } from "../components/ui";
 
-export function RouteScreen({ start }: { start: string }) {
-  const end = addDays(start, 14);
+export function RouteScreen() {
+  const { trip, itinerary } = useTrip();
+  const { start, end, days } = itinerary;
   const { numeric, rest } = rangeParts(start, end);
-  const days = inclusiveDays(start, end);
-  const plan = datedDays(start);
-  const sameDay = weekdayName(start) === weekdayName(end);
-  const shopping = shoppingOnSunday(start);
+  const shoppingClosed = shoppingDaysClosed(itinerary);
 
   return (
     <Container className="pt-6">
@@ -26,11 +25,11 @@ export function RouteScreen({ start }: { start: string }) {
         <Panel
           hero
           id="trip"
-          eyebrow="טיול לדוגמה"
-          title={SAMPLE_TRIP.title}
-          sub={sameDay ? `${weekdayName(SAMPLE_TRIP.start)} עד ${weekdayName(SAMPLE_TRIP.end)}` : undefined}
-          badge={<Chip tone="people">דוגמה</Chip>}
-          info="טיול לדוגמה בלבד: משפחה עם שתי בנות, בנות 5 ו־2, טסים לוורונה וממשיכים לאגם גארדה ואז לדולומיטים. אין כאן פרטים של משפחה אמיתית, והבינה לא המציאה את המקומות."
+          eyebrow={trip.sample ? "טיול לדוגמה" : undefined}
+          title={trip.title}
+          sub={`${weekdayName(start)} עד ${weekdayName(end)}`}
+          badge={trip.sample ? <Chip tone="people">דוגמה</Chip> : undefined}
+          info={trip.sample?.note}
           infoLabel="מה זה נתוני הדוגמה"
         >
           <p className="flex flex-wrap items-baseline gap-x-2 text-ink">
@@ -40,8 +39,8 @@ export function RouteScreen({ start }: { start: string }) {
             <span className="text-[15px] text-ink-2">{rest}</span>
           </p>
           <ol className="mt-4">
-            {SAMPLE_TRIP.bases.map((base, i) => {
-              const last = i === SAMPLE_TRIP.bases.length - 1;
+            {trip.bases.map((base, i) => {
+              const last = i === trip.bases.length - 1;
               return (
                 <li key={base.id} className="grid grid-cols-[22px_minmax(0,1fr)] gap-3">
                   <div className="flex flex-col items-center">
@@ -62,26 +61,26 @@ export function RouteScreen({ start }: { start: string }) {
             })}
           </ol>
           <div className="mt-4 flex flex-wrap gap-2">
-            {SAMPLE_TRIP.children.map((child) => (
+            {trip.children.map((child) => (
               <Chip key={child.id} tone="neutral">
-                {child.label}
+                {childLabel(child, start)}
               </Chip>
             ))}
-            <Chip tone="ghost">נתוני דוגמה</Chip>
+            {trip.sample && <Chip tone="ghost">נתוני דוגמה</Chip>}
           </div>
         </Panel>
       </div>
 
-      {shopping.length > 0 && (
+      {shoppingClosed.length > 0 && (
         <p className="mt-3 rounded-tile border border-wait/40 bg-wait/10 px-3 py-2.5 text-[14px] leading-snug text-wait">
-          יום הקניות יוצא ביום ראשון ({shopping.map((day) => day.dateLabel).join(", ")}). באיטליה הסופרים סגורים.
+          יום הקניות יוצא ביום שהחנויות סגורות ({shoppingClosed.map((day) => shortDate(day.date)).join(", ")}).
         </p>
       )}
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <StatTile label="ימים" value={String(days)} />
-        <StatTile label="בסיסים" value={String(SAMPLE_TRIP.bases.length)} />
-        <StatTile label="בנות" value={String(SAMPLE_TRIP.children.length)} />
+        <StatTile label="ימים" value={String(days.length)} />
+        <StatTile label="בסיסים" value={String(trip.bases.length)} />
+        <StatTile label="ילדים" value={String(trip.children.length)} />
       </div>
 
       <section className="mt-16" aria-labelledby="days-title">
@@ -90,27 +89,29 @@ export function RouteScreen({ start }: { start: string }) {
         </h2>
         <p className="mt-1.5 text-[14.5px] leading-snug text-ink-2">עיקרית בכל שורה. ביום עצמו יש גם חלופה וגשם.</p>
         <div className="mt-4 grid gap-5">
-          {SAMPLE_TRIP.bases.map((base) => (
+          {trip.bases.map((base) => (
             <div key={base.id}>
               <p className="kicker mb-2">{base.name}</p>
               <ol className="grid gap-2">
-                {plan
-                  .filter((d) => d.baseId === base.id)
-                  .map((d) => (
-                    <li key={d.iso}>
+                {days
+                  .filter((day) => day.base.id === base.id)
+                  .map((day) => (
+                    <li key={day.date}>
                       <a
-                        href={hashFor("day", d.index)}
+                        href={hashFor("day", day.index)}
                         className="tile flex min-h-[64px] items-center gap-3 px-3 py-3"
                       >
                         <span className="w-12 shrink-0 text-center">
                           <span className="font-num block text-[15px] font-bold text-desk" dir="ltr">
-                            {d.dateLabel}
+                            {shortDate(day.date)}
                           </span>
-                          <span className="mt-0.5 block text-[12px] text-ink-3">{d.weekdayShort}</span>
+                          <span className="mt-0.5 block text-[12px] text-ink-3">{shortWeekday(day.date)}</span>
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[15.5px] font-semibold leading-snug text-ink">{d.main.title}</span>
-                          {d.closure && <span className="mt-1 block text-[12.5px] text-wait">חנויות סגורות</span>}
+                          <span className="block text-[15.5px] font-semibold leading-snug text-ink">
+                            {day.main.title}
+                          </span>
+                          {day.closure && <span className="mt-1 block text-[12.5px] text-wait">חנויות סגורות</span>}
                         </span>
                       </a>
                     </li>
@@ -121,9 +122,11 @@ export function RouteScreen({ start }: { start: string }) {
         </div>
       </section>
 
-      <p className="mt-6 mb-2 text-[12.5px] leading-relaxed text-ink-3">
-        נתוני דוגמה · אוגוסט 2027 · לא משפחה אמיתית. הבינה מסדרת. היא לא ממציאה.
-      </p>
+      {trip.sample && (
+        <p className="mt-6 mb-2 text-[12.5px] leading-relaxed text-ink-3">
+          נתוני דוגמה · לא משפחה אמיתית. הבינה מסדרת. היא לא ממציאה.
+        </p>
+      )}
     </Container>
   );
 }

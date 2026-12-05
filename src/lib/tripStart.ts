@@ -1,22 +1,22 @@
-const KEY = "rb-start";
-const ISO = /^\d{4}-\d{2}-\d{2}$/;
+import { isIsoDate } from "../domain/calendar";
+import type { IsoDate } from "../domain/types";
 
-export function startFromStored(value: string | null, fallback: string): string {
-  return value && ISO.test(value) ? value : fallback;
-}
+const keyFor = (tripId: string) => `rb-start:${tripId}`;
 
-export function readStart(fallback: string): string {
+export function readStart(tripId: string): IsoDate | null {
   try {
-    return startFromStored(localStorage.getItem(KEY), fallback);
+    const stored = localStorage.getItem(keyFor(tripId));
+    return stored && isIsoDate(stored) ? stored : null;
   } catch {
-    return fallback;
+    return null; // storage blocked: the trip's own start applies
   }
 }
 
-export function writeStart(iso: string): void {
+export function writeStart(tripId: string, start: IsoDate | null): void {
   try {
-    localStorage.setItem(KEY, iso);
+    if (start) localStorage.setItem(keyFor(tripId), start);
+    else localStorage.removeItem(keyFor(tripId));
   } catch {
-    /* private mode: the shift still applies for this visit */
+    // storage blocked: the shift holds for this visit only
   }
 }

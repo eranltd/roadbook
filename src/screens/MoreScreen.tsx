@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { shoppingOnSunday } from "../data/days";
-import { SAMPLE_TRIP } from "../data/sampleTrip";
-import { addDays, rangeParts } from "../lib/dates";
+import { useTrip } from "../app/TripContext";
+import { isIsoDate } from "../domain/calendar";
+import { shoppingDaysClosed } from "../domain/itinerary";
+import { rangeParts, shortDate } from "../lib/dates";
 import { connectionLabel, useOnline } from "../lib/online";
 import type { ThemeName } from "../lib/theme";
 import { Container, SectionTitle, Segmented } from "../components/ui";
@@ -11,7 +12,8 @@ function useInstalled(): boolean {
   useEffect(() => {
     const media = window.matchMedia("(display-mode: standalone)");
     const read = () => {
-      const safari = "standalone" in navigator && (navigator as Navigator & { standalone?: boolean }).standalone === true;
+      const safari =
+        "standalone" in navigator && (navigator as Navigator & { standalone?: boolean }).standalone === true;
       setInstalled(media.matches || safari);
     };
     read();
@@ -27,22 +29,12 @@ const STEPS = [
   "Roadbook נפתח במסך מלא, עם הפס העליון שקוף.",
 ];
 
-export function MoreScreen({
-  theme,
-  onTheme,
-  start,
-  onStart,
-}: {
-  theme: ThemeName;
-  onTheme: (theme: ThemeName) => void;
-  start: string;
-  onStart: (iso: string) => void;
-}) {
+export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (theme: ThemeName) => void }) {
+  const { trip, itinerary, setStart } = useTrip();
   const online = useOnline();
   const installed = useInstalled();
-  const end = addDays(start, 14);
-  const { numeric, rest } = rangeParts(start, end);
-  const shopping = shoppingOnSunday(start);
+  const { numeric, rest } = rangeParts(itinerary.start, itinerary.end);
+  const shoppingClosed = shoppingDaysClosed(itinerary);
 
   return (
     <Container className="pt-6">
@@ -63,9 +55,9 @@ export function MoreScreen({
           יום היציאה
           <input
             type="date"
-            value={start}
+            value={itinerary.start}
             onChange={(event) => {
-              if (event.target.value) onStart(event.target.value);
+              if (isIsoDate(event.target.value)) setStart(event.target.value);
             }}
             className="mt-1.5 block w-full min-h-[48px] rounded-tile border border-line-2 bg-surface-2 px-3 font-num text-[16px] text-ink"
           />
@@ -76,17 +68,17 @@ export function MoreScreen({
           </span>{" "}
           <span className="text-ink-2">{rest}</span>
         </p>
-        {shopping.length > 0 && (
+        {shoppingClosed.length > 0 && (
           <p className="mt-3 rounded-tile border border-wait/40 bg-wait/10 px-3 py-2.5 text-[14px] leading-snug text-wait">
-            יום הקניות ({shopping.map((day) => day.dateLabel).join(", ")}) יוצא ביום ראשון. באיטליה הסופרים סגורים.
+            יום הקניות יוצא ביום שהחנויות סגורות ({shoppingClosed.map((day) => shortDate(day.date)).join(", ")}).
           </p>
         )}
         <button
           type="button"
-          onClick={() => onStart(SAMPLE_TRIP.start)}
+          onClick={() => setStart(null)}
           className="mt-3 inline-flex min-h-[44px] items-center rounded-[10px] border border-line-2 bg-surface-2 px-4 text-[15px] font-semibold text-ink"
         >
-          חזרה לתאריכי הדוגמה
+          {trip.sample ? "חזרה לתאריכי הדוגמה" : "חזרה לתאריכים המקוריים"}
         </button>
       </section>
 
