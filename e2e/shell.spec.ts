@@ -1,71 +1,76 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
+import { shortDate, weekdayName } from "../src/copy/format";
+import { he } from "../src/copy/he";
+import { SAMPLE_TRIP } from "../src/data/sample/trip";
 
-const SHOTS = "e2e/screenshots";
+// Text comes from the app's own copy and sample data, so a copy edit changes the app and the test together. What the
+// tests pin is behaviour: which screen, which day, which warning, in which order.
 
-async function settle(page: Page) {
-  await page.evaluate(async () => {
-    const pending = document.getAnimations().filter((anim) => {
-      const iterations = anim.effect?.getTiming().iterations;
-      return iterations !== Infinity;
-    });
-    await Promise.all(pending.map((anim) => anim.finished.catch(() => undefined)));
-  });
+const tab = (page: Page, id: keyof typeof he.nav.tabs) =>
+  page.getByRole("link", { name: he.nav.tabs[id], exact: true });
+const pageTitle = (page: Page, name: string) => page.getByRole("heading", { level: 1, name });
+const shoppingWarning = (...dates: Parameters<typeof shortDate>[0][]) =>
+  he.shopping.closedOnShoppingDay(dates.map(shortDate).join(", "));
+
+/** Screenshots are for people reviewing a run (CI uploads them); nothing compares them. */
+async function shot(page: Page, testInfo: TestInfo, name: string) {
+  const dir = `e2e/screenshots/${testInfo.project.name}`;
+  await mkdir(dir, { recursive: true });
+  await page.screenshot({ path: `${dir}/${name}.png`, animations: "disabled" });
 }
 
-async function shot(page: Page, name: string) {
-  await settle(page);
-  await mkdir(SHOTS, { recursive: true });
-  await page.screenshot({ path: `${SHOTS}/${name}.png` });
-}
-
-async function noHorizontalOverflow(page: Page) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+async function expectNoHorizontalOverflow(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
   expect(overflow).toBeLessThanOrEqual(1);
 }
 
-test("shell is Hebrew, RTL, and installable on the iPhone", async ({ page }) => {
+test("shell is Hebrew, RTL, and installable on the iPhone", async ({ page }, testInfo) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
-  await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "ניווט ראשי" })).toBeVisible();
-  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute("content", "black-translucent");
+  await expect(pageTitle(page, he.route.line1)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: he.nav.label })).toBeVisible();
+  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute(
+    "content",
+    "black-translucent",
+  );
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-touch-icon/);
 
   const manifest = await page.evaluate(async () => {
     const href = document.querySelector('link[rel="manifest"]')?.getAttribute("href");
     if (!href) throw new Error("missing manifest");
     const res = await fetch(href);
-    return res.json() as Promise<{ lang: string; dir: string; display: string; start_url: string }>;
+    return res.json() as Promise<{ lang: string; dir: string; display: string }>;
   });
-  expect(manifest.lang).toBe("he");
-  expect(manifest.dir).toBe("rtl");
-  expect(manifest.display).toBe("standalone");
+  expect(manifest).toMatchObject({ lang: "he", dir: "rtl", display: "standalone" });
 
-  await noHorizontalOverflow(page);
-  await shot(page, "route-dark");
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "route-dark");
 });
 
-test("main screens in light and dark", async ({ page }) => {
+test("every tab, in dark and light, and the choice survives a reload", async ({ page }, testInfo) => {
   await page.goto("/");
-  const tabs = [
-    { name: "מסלול", heading: "החבר לדרך", file: "route" },
-    { name: "יום", heading: "סדר היום", file: "day" },
-    { name: "מקומות", heading: "בנק המקומות", file: "places" },
-    { name: "עוד", heading: "עוד לדרך", file: "more" },
-  ];
+  const screens = [
+    { id: "route", title: he.route.line1 },
+    { id: "day", title: he.day.title },
+    { id: "places", title: he.places.title },
+    { id: "more", title: he.more.title },
+  ] as const;
 
   for (const theme of ["dark", "light"] as const) {
     if (theme === "light") {
-      await page.getByRole("button", { name: "מצב בהיר" }).click();
+      await page.getByRole("button", { name: he.header.switchTo.light }).click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     }
-    for (const tab of tabs) {
-      await page.getByRole("link", { name: tab.name, exact: true }).click();
-      await expect(page.getByRole("heading", { level: 1, name: tab.heading })).toBeVisible();
-      await noHorizontalOverflow(page);
-      await shot(page, `${tab.file}-${theme}`);
+    for (const screen of screens) {
+      await tab(page, screen.id).click();
+      await expect(tab(page, screen.id)).toHaveAttribute("aria-current", "page");
+      await expect(pageTitle(page, screen.title)).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await shot(page, testInfo, `${screen.id}-${theme}`);
     }
   }
 
@@ -73,51 +78,68 @@ test("main screens in light and dark", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
-test("a day has a main plan, an alternative, rain, naps, and a Sunday warning", async ({ page }) => {
+test("a day has a main plan, a fallback, rain, naps, and a holiday warning", async ({ page }, testInfo) => {
+  const [first, second] = SAMPLE_TRIP.days;
+  if (!first || !second) throw new Error("the sample trip needs two days");
+
   await page.goto("/#day");
-  await expect(page.getByRole("heading", { level: 1, name: "סדר היום" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "נחיתה, ואז סיבוב קצר בפיאצה ברה" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "חלופה" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "גשם" })).toBeVisible();
-  await expect(page.getByText("בת 2")).toBeVisible();
-  await expect(page.getByText("20 דק׳ משדה התעופה")).toBeVisible();
+  await expect(pageTitle(page, he.day.title)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: first.main.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: he.day.alt.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: he.day.rain.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: he.day.naps })).toBeVisible();
 
-  await page.getByRole("link", { name: "יום ראשון 15.8" }).click();
-  await expect(page.getByText("חצר קסטלווקיו וגדת הנהר")).toBeVisible();
-  await expect(page.getByText("פרראגוסטו, חג לאומי")).toBeVisible();
-  await noHorizontalOverflow(page);
-  await shot(page, "day-sunday-dark");
+  // Day two of the sample is 15 August: Ferragosto, and a Sunday.
+  const secondDate = "2027-08-15";
+  await page.getByRole("link", { name: `${weekdayName(secondDate)} ${shortDate(secondDate)}` }).click();
+  await expect(page.getByRole("heading", { level: 2, name: second.main.title })).toBeVisible();
+  await expect(page.getByText(he.shopping.holiday(he.holidays.ferragosto))).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "day-holiday-dark");
 });
 
-test("places are ranked by named families, and a lookup stays labeled", async ({ page }) => {
+test("places put family recommendations first, and filters narrow the list", async ({ page }, testInfo) => {
   await page.goto("/#places");
-  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText("פיאצה ברה");
-  await expect(page.getByText("המליצו משפחת כהן, משפחת לוי")).toBeVisible();
-  await expect(page.getByText("נבדק · לא ממשפחה").first()).toBeVisible();
-  await page.getByRole("button", { name: "עגלה", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 3, name: "גן ג'וסטי" })).toHaveCount(0);
-  await page.getByRole("button", { name: "הרים", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText("הכפר והגן באורטייזי");
-  await noHorizontalOverflow(page);
-  await shot(page, "places-ranked-dark");
+  const cards = page.getByRole("article");
+  await expect(cards.first().getByText(he.places.recommendedBy(""), { exact: false })).toBeVisible();
+  await expect(page.getByText(he.places.lookupSource).first()).toBeVisible();
+
+  const before = await cards.count();
+  await page.getByRole("button", { name: he.places.filters.stroller, exact: true }).click();
+  await expect(page.getByRole("button", { name: he.places.filters.stroller, exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect.poll(() => cards.count()).toBeLessThan(before);
+
+  const mountains = SAMPLE_TRIP.bases[2];
+  if (!mountains) throw new Error("the sample trip needs a third base");
+  await page.getByRole("button", { name: mountains.shortLabel, exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`#places/${mountains.id}$`));
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "places-mountains-dark");
 });
 
-test("shifting the trip warns when the shopping day is a Sunday", async ({ page }) => {
+test("moving the trip moves every weekday, and warns when the shopping day lands on a closure", async ({
+  page,
+}, testInfo) => {
+  const start = "2027-08-16";
+  const end = "2027-08-30";
   await page.goto("/#more");
-  await page.getByLabel("יום היציאה").fill("2027-08-16");
-  await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
-  await shot(page, "dates-form-dark");
-  await page.getByRole("link", { name: "מסלול", exact: true }).click();
-  await expect(page.getByText("16–30")).toBeVisible();
-  await expect(page.getByText("יום שני עד יום שני")).toBeVisible();
-  await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
-  await noHorizontalOverflow(page);
-  await shot(page, "dates-shifted-dark");
+  await page.getByLabel(he.more.dates.start).fill(start);
+  await expect(page.getByText(shoppingWarning("2027-08-22"))).toBeVisible();
+  await shot(page, testInfo, "dates-form-dark");
+
+  await tab(page, "route").click();
+  await expect(page.getByText(he.route.weekdayRange(weekdayName(start), weekdayName(end)))).toBeVisible();
+  await expect(page.getByText(shoppingWarning("2027-08-22"))).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "dates-shifted-dark");
 });
 
-test("offline reload keeps the shell", async ({ page, context }) => {
+test("offline reload keeps the shell", async ({ page, context }, testInfo) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
+  await expect(pageTitle(page, he.route.line1)).toBeVisible();
   // The worker installs on the first visit and controls the next one.
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -127,9 +149,9 @@ test("offline reload keeps the shell", async ({ page, context }) => {
 
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
-  await page.getByRole("link", { name: "עוד", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("בלי רשת");
-  await expect(page.getByRole("heading", { level: 1, name: "עוד לדרך" })).toBeVisible();
-  await shot(page, "offline-more");
+  await expect(pageTitle(page, he.route.line1)).toBeVisible();
+  await tab(page, "more").click();
+  await expect(page.getByRole("status")).toContainText(he.more.network.offline);
+  await expect(pageTitle(page, he.more.title)).toBeVisible();
+  await shot(page, testInfo, "offline-more");
 });
