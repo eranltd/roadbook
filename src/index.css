@@ -171,6 +171,8 @@
   /* condensed uppercase label in the brand colour ("AGENT 3 ·") */
   .kicker, .desk-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; line-height: 1.1; color: var(--desk); }
   /* tiny mono uppercase label (column heads, tile labels) */
+  /* A section heading inside a screen: the kicker's face in a quiet colour, large enough to read as a heading. */
+  .section-label { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; line-height: 1.2; color: var(--ink-2); }
   .micro, .desk-label { @apply font-mono text-[10.5px] leading-tight font-semibold uppercase tracking-[0.14em] text-ink-3; }
   /* wide letter-spaced subtitle under a HeroTitle */
   .spaced { @apply text-[11.5px] leading-[1.7] font-semibold uppercase tracking-[0.16em] text-ink-2 sm:text-[12.5px] sm:tracking-[0.2em]; }
@@ -329,6 +331,7 @@
 html[lang="he"] .eyebrow,
 html[lang="he"] .meta,
 html[lang="he"] .kicker,
+html[lang="he"] .section-label,
 html[lang="he"] .desk-title,
 html[lang="he"] .micro,
 html[lang="he"] .desk-label,

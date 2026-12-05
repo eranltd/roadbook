@@ -45,7 +45,7 @@ export function HeroTitle({
           {eyebrow}
         </p>
       )}
-      <Tag id={id} tabIndex={id ? -1 : undefined} className={`headline outline-none ${HERO_SIZE[size] ?? HERO_SIZE.md}`}>
+      <Tag id={id} tabIndex={Tag === "h1" ? -1 : undefined} className={`headline outline-none ${HERO_SIZE[size] ?? HERO_SIZE.md}`}>
         <span className="block text-balance text-ink">{line1}</span>
         {line2 && <span className={`mt-1 block text-balance text-desk ${size !== "sm" ? "hero-glow" : ""}`}>{line2}</span>}
       </Tag>
@@ -80,7 +80,7 @@ export function SectionTitle({
   return (
     <div className={`min-w-0 ${className}`}>
       {eyebrow && <p className="kicker mb-1.5">{eyebrow}</p>}
-      <Tag id={id} tabIndex={id ? -1 : undefined} className={`headline outline-none ${SECTION_SIZE[size] ?? SECTION_SIZE.md}`}>
+      <Tag id={id} tabIndex={Tag === "h1" ? -1 : undefined} className={`headline outline-none ${SECTION_SIZE[size] ?? SECTION_SIZE.md}`}>
         {title}
       </Tag>
       {sub && <p className="mt-1.5 max-w-[40ch] text-[14.5px] leading-snug text-ink-2">{sub}</p>}

@@ -1,27 +1,11 @@
-import { useEffect, useState } from "react";
 import { useTrip } from "../app/TripContext";
 import { isIsoDate } from "../domain/calendar";
 import { shoppingDaysClosed } from "../domain/itinerary";
 import { rangeParts, shortDate } from "../lib/dates";
 import { connectionLabel, useOnline } from "../lib/online";
+import { useInstalled } from "../lib/useInstalled";
 import type { ThemeName } from "../lib/theme";
 import { Container, SectionTitle, Segmented } from "../components/ui";
-
-function useInstalled(): boolean {
-  const [installed, setInstalled] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(display-mode: standalone)");
-    const read = () => {
-      const safari =
-        "standalone" in navigator && (navigator as Navigator & { standalone?: boolean }).standalone === true;
-      setInstalled(media.matches || safari);
-    };
-    read();
-    media.addEventListener("change", read);
-    return () => media.removeEventListener("change", read);
-  }, []);
-  return installed;
-}
 
 const STEPS = [
   "בספארי לוחצים על כפתור השיתוף.",
@@ -40,7 +24,6 @@ export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (the
     <Container className="pt-6">
       <SectionTitle
         as="h1"
-        id="page-title"
         eyebrow="הטיול"
         title="עוד לדרך"
         size="lg"
@@ -48,7 +31,7 @@ export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (the
       />
 
       <section className="panel mt-5 p-4" aria-labelledby="dates-title">
-        <h2 id="dates-title" className="micro">
+        <h2 id="dates-title" className="section-label">
           התאריכים
         </h2>
         <label className="mt-3 block text-[14px] text-ink-2">
@@ -83,7 +66,7 @@ export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (the
       </section>
 
       <section className="panel mt-3 p-4" aria-labelledby="install-title">
-        <h2 id="install-title" className="micro">
+        <h2 id="install-title" className="section-label">
           מסך הבית
         </h2>
         {installed ? (
@@ -106,7 +89,7 @@ export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (the
       </section>
 
       <section className="panel mt-3 p-4" aria-labelledby="net-title">
-        <h2 id="net-title" className="micro">
+        <h2 id="net-title" className="section-label">
           רשת
         </h2>
         <p className="mt-2 flex items-center gap-2 text-[20px] font-semibold text-ink">
@@ -122,7 +105,7 @@ export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (the
       </section>
 
       <section className="mt-5" aria-labelledby="theme-title">
-        <h2 id="theme-title" className="micro mb-3">
+        <h2 id="theme-title" className="section-label mb-3">
           מראה
         </h2>
         <Segmented

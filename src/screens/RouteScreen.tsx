@@ -2,7 +2,7 @@ import { useTrip } from "../app/TripContext";
 import { shoppingDaysClosed } from "../domain/itinerary";
 import { rangeParts, shortDate, shortWeekday, weekdayName } from "../lib/dates";
 import { childLabel } from "../lib/format";
-import { hashFor } from "../lib/nav";
+import { hrefFor } from "../app/routing";
 import { Chip, Container, HeroTitle, Panel, StatTile } from "../components/ui";
 
 export function RouteScreen() {
@@ -14,7 +14,6 @@ export function RouteScreen() {
   return (
     <Container className="pt-6">
       <HeroTitle
-        id="page-title"
         eyebrow="משפחות ישראליות · אירופה בנהיגה"
         line1="החבר לדרך"
         line2="שמכיר את המקום"
@@ -98,7 +97,7 @@ export function RouteScreen() {
                   .map((day) => (
                     <li key={day.date}>
                       <a
-                        href={hashFor("day", day.index)}
+                        href={hrefFor({ tab: "day", day: day.index })}
                         className="tile flex min-h-[64px] items-center gap-3 px-3 py-3"
                       >
                         <span className="w-12 shrink-0 text-center">

@@ -3,15 +3,15 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-// Vite 8.4.1 (current 8.x). The PWA plugin emits the manifest and a precaching
-// service worker so a second load works with no network.
+// The PWA plugin emits the manifest and a precaching service worker so a second
+// load works with no network. A new version waits for the user (UpdatePrompt).
 export default defineConfig({
   base: "/",
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: "autoUpdate",
+      registerType: "prompt",
       includeAssets: [
         "favicon.svg",
         "icons/apple-touch-icon.png",
@@ -41,8 +41,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff,woff2,webmanifest}"],
         navigateFallback: "/index.html",
-        clientsClaim: true,
-        skipWaiting: true,
       },
     }),
   ],

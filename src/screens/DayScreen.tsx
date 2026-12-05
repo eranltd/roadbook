@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { hrefFor } from "../app/routing";
 import { useTrip } from "../app/TripContext";
 import { clampDayIndex } from "../domain/itinerary";
 import type { Drive, Nap } from "../domain/types";
@@ -35,7 +36,7 @@ function NapText({ nap }: { nap: Nap }) {
   );
 }
 
-export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) => void }) {
+export function DayScreen({ day }: { day: number }) {
   const { trip, itinerary } = useTrip();
   const index = clampDayIndex(day, itinerary);
   const current = itinerary.days[index];
@@ -43,7 +44,7 @@ export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) 
   const childrenById = new Map(trip.children.map((child) => [child.id, child]));
 
   useEffect(() => {
-    const el = rail.current?.querySelector<HTMLElement>("[data-current='true']");
+    const el = rail.current?.querySelector<HTMLElement>("[aria-current]");
     el?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [index]);
 
@@ -53,7 +54,6 @@ export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) 
     <Container className="pt-5">
       <SectionTitle
         as="h1"
-        id="page-title"
         eyebrow={current.base.name}
         title="סדר היום"
         size="lg"
@@ -69,19 +69,17 @@ export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) 
           const on = item.index === index;
           return (
             <li key={item.date} className="snap-start">
-              <button
-                type="button"
-                data-current={on ? "true" : "false"}
-                aria-pressed={on}
+              <a
+                href={hrefFor({ tab: "day", day: item.index })}
+                aria-current={on ? "date" : undefined}
                 aria-label={`${weekdayName(item.date)} ${shortDate(item.date)}`}
-                onClick={() => onDay(item.index)}
                 className={`grid h-[64px] w-[68px] place-items-center rounded-tile border ${on ? "border-desk bg-desk/10 text-ink" : "border-line bg-surface-2 text-ink-2"}`}
               >
                 <span className="font-num text-[15px] font-bold leading-none" dir="ltr">
                   {shortDate(item.date)}
                 </span>
                 <span className="text-[12px]">{shortWeekday(item.date)}</span>
-              </button>
+              </a>
             </li>
           );
         })}
@@ -124,7 +122,7 @@ export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) 
       </div>
 
       <section className="mt-5" aria-labelledby="naps-title">
-        <h3 id="naps-title" className="micro">
+        <h3 id="naps-title" className="section-label">
           שנת צהריים
         </h3>
         <ul className="mt-2 grid gap-2">
@@ -143,7 +141,7 @@ export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) 
       </section>
 
       <section className="mt-5" aria-labelledby="meals-title">
-        <h3 id="meals-title" className="micro">
+        <h3 id="meals-title" className="section-label">
           ארוחות
         </h3>
         <dl className="mt-2 tile px-3 py-1">

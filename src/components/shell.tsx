@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TAB_LABEL, TABS, type TabId } from "../lib/nav";
+import { TABS, type TabId } from "../app/routing";
 import type { ThemeName } from "../lib/theme";
 import { Container, IconButton } from "./ui";
 
@@ -15,7 +15,15 @@ export function Logo() {
       aria-hidden="true"
       className="relative grid size-8 shrink-0 place-items-center rounded-[9px] border border-desk/60 bg-desk/10 shadow-[0_0_20px_-4px_var(--desk-glow)]"
     >
-      <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="var(--desk)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 20 20"
+        className="size-[18px]"
+        fill="none"
+        stroke="var(--desk)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M10 16.5s4.4-3.7 4.4-7.1a4.4 4.4 0 1 0-8.8 0c0 3.4 4.4 7.1 4.4 7.1Z" />
         <circle cx="10" cy="9.3" r="1.35" fill="var(--desk)" stroke="none" />
       </svg>
@@ -33,7 +41,15 @@ export function Wordmark() {
 
 function SunIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="size-[17px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="4.5" />
       <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
     </svg>
@@ -42,7 +58,16 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="size-[17px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
     </svg>
   );
@@ -66,6 +91,13 @@ export function Header({ theme, onTheme }: { theme: ThemeName; onTheme: () => vo
     </header>
   );
 }
+
+const TAB_LABEL: Record<TabId, string> = {
+  route: "מסלול",
+  day: "יום",
+  places: "מקומות",
+  more: "עוד",
+};
 
 const ICONS: Record<TabId, ReactNode> = {
   route: (
@@ -96,38 +128,46 @@ const ICONS: Record<TabId, ReactNode> = {
   ),
 };
 
-export function BottomNav({ tab, onTab }: { tab: TabId; onTab: (id: TabId) => void }) {
+export function BottomNav({ current, links }: { current: TabId; links: Record<TabId, string> }) {
   return (
-    <nav aria-label="ניווט ראשי" className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line-2 bg-bg/90 backdrop-blur-xl">
-      <div className="grid grid-cols-4">
+    <nav
+      aria-label="ניווט ראשי"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line-2 bg-bg/90 backdrop-blur-xl"
+    >
+      <ul className="grid grid-cols-4">
         {TABS.map((id) => {
-          const on = tab === id;
+          const on = current === id;
           return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onTab(id)}
-              aria-current={on ? "page" : undefined}
-              className={`relative flex min-h-[60px] flex-col items-center justify-center gap-1 ${on ? "text-desk" : "text-ink-3"}`}
-            >
-              {on && <span aria-hidden="true" className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-desk shadow-[0_0_14px_var(--desk)]" />}
-              <svg
-                viewBox="0 0 24 24"
-                className={`size-[22px] ${on ? "drop-shadow-[0_0_8px_var(--desk-glow)]" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+            <li key={id}>
+              <a
+                href={links[id]}
+                aria-current={on ? "page" : undefined}
+                className={`relative flex min-h-[60px] flex-col items-center justify-center gap-1 ${on ? "text-desk" : "text-ink-3"}`}
               >
-                {ICONS[id]}
-              </svg>
-              <span className="font-display text-[13px] leading-none font-bold">{TAB_LABEL[id]}</span>
-            </button>
+                {on && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-5 top-0 h-[2px] rounded-b-full bg-desk shadow-[0_0_14px_var(--desk)]"
+                  />
+                )}
+                <svg
+                  viewBox="0 0 24 24"
+                  className={`size-[22px] ${on ? "drop-shadow-[0_0_8px_var(--desk-glow)]" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {ICONS[id]}
+                </svg>
+                <span className="font-display text-[13px] leading-none font-bold">{TAB_LABEL[id]}</span>
+              </a>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </nav>
   );
 }

@@ -129,10 +129,10 @@ function PlaceCard({ place, base, kids, asOf }: { place: Place; base: Base; kids
   );
 }
 
-export function PlacesScreen({ area, onArea }: { area: string | null; onArea: (baseId: string) => void }) {
+export function PlacesScreen({ baseId, onBase }: { baseId: string | null; onBase: (baseId: string) => void }) {
   const { trip, itinerary } = useTrip();
   const [active, setActive] = useState<PlaceFilter[]>([]);
-  const base = trip.bases.find((item) => item.id === area) ?? trip.bases[0];
+  const base = trip.bases.find((item) => item.id === baseId) ?? trip.bases[0];
   if (!base) return null;
 
   const childIds = trip.children.map((child) => child.id);
@@ -147,7 +147,6 @@ export function PlacesScreen({ area, onArea }: { area: string | null; onArea: (b
     <Container className="pt-6">
       <SectionTitle
         as="h1"
-        id="page-title"
         eyebrow="הבנק"
         title="בנק המקומות"
         size="lg"
@@ -166,7 +165,7 @@ export function PlacesScreen({ area, onArea }: { area: string | null; onArea: (b
               key={item.id}
               type="button"
               aria-pressed={on}
-              onClick={() => onArea(item.id)}
+              onClick={() => onBase(item.id)}
               className={`relative min-h-[44px] rounded-[9px] font-display text-[16px] font-bold ${on ? "bg-surface-3 text-ink" : "text-ink-3"}`}
             >
               {item.shortLabel}
@@ -206,12 +205,16 @@ export function PlacesScreen({ area, onArea }: { area: string | null; onArea: (b
         </li>
       </ul>
 
+      <h2 className="section-label mt-5">
+        {shown.length === 1 ? "מקום אחד" : `${shown.length} מקומות`} ב{base.name}
+      </h2>
+
       {shown.length === 0 ? (
-        <p className="tile mt-4 border-dashed px-4 py-8 text-center text-[15px] text-ink-2">
+        <p className="tile mt-2 border-dashed px-4 py-8 text-center text-[15px] text-ink-2">
           אין מקום שעומד בכל הסינונים באזור הזה.
         </p>
       ) : (
-        <ol className="mt-4 grid gap-3">
+        <ol className="mt-2 grid gap-3">
           {shown.map((place) => (
             <li key={place.id}>
               <PlaceCard place={place} base={base} kids={trip.children} asOf={itinerary.start} />
