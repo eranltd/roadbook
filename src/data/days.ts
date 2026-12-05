@@ -19,6 +19,8 @@ export type DayTemplate = {
   driveMinutes: number;
   /** When the day itself is the drive between bases. */
   transfer?: string;
+  /** A day that depends on shops being open. */
+  shops?: boolean;
 };
 
 const NAP = [
@@ -113,6 +115,7 @@ export const DAY_TEMPLATES: DayTemplate[] = [
   {
     baseId: "riva",
     driveMinutes: 0,
+    shops: true,
     main: {
       title: "יום שקט, וקניות לדרך",
       detail: "בוקר על הדשא. קונים אוכל להרים — ביום ראשון בהרים הסופרים סגורים.",
@@ -253,6 +256,11 @@ export function datedDays(startIso: string): DatedDay[] {
       baseName: base?.name ?? plan.baseId,
     };
   });
+}
+
+/** Shopping days that landed on an Italian Sunday after a date shift. */
+export function shoppingOnSunday(startIso: string): DatedDay[] {
+  return datedDays(startIso).filter((day) => day.shops && day.closure);
 }
 
 export function clampDay(index: number, count: number): number {

@@ -20,8 +20,8 @@ function Drive({ day }: { day: DatedDay }) {
   );
 }
 
-export function DayScreen({ day, onDay }: { day: number; onDay: (index: number) => void }) {
-  const plan = datedDays(SAMPLE_TRIP.start);
+export function DayScreen({ day, onDay, start }: { day: number; onDay: (index: number) => void; start: string }) {
+  const plan = datedDays(start);
   const index = clampDay(day, plan.length);
   const current = plan[index] ?? plan[0];
   const rail = useRef<HTMLOListElement>(null);

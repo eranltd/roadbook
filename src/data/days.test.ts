@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SAMPLE_TRIP } from "./sampleTrip";
-import { clampDay, datedDays, DAY_TEMPLATES } from "./days";
+import { clampDay, datedDays, DAY_TEMPLATES, shoppingOnSunday } from "./days";
 
 describe("sample days", () => {
   const days = datedDays(SAMPLE_TRIP.start);
@@ -34,6 +34,14 @@ describe("sample days", () => {
       expect(day.naps.map((n) => n.childId).sort()).toEqual(["age2", "age5"]);
       expect(day.meals.dinner.length).toBeGreaterThan(0);
     }
+  });
+
+  it("warns when the shopping day lands on Sunday", () => {
+    expect(shoppingOnSunday("2027-08-14")).toHaveLength(0);
+    const hit = shoppingOnSunday("2027-08-16");
+    expect(hit).toHaveLength(1);
+    expect(hit[0]?.iso).toBe("2027-08-22");
+    expect(hit[0]?.closure).toMatch(/ראשון/);
   });
 
   it("clamps a bad index", () => {

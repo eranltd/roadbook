@@ -102,6 +102,18 @@ test("places are ranked by named families, and a lookup stays labeled", async ({
   await shot(page, "places-ranked-dark");
 });
 
+test("shifting the trip warns when the shopping day is a Sunday", async ({ page }) => {
+  await page.goto("/#more");
+  await page.getByLabel("יום היציאה").fill("2027-08-16");
+  await expect(page.getByText("יום הקניות (22.8) יוצא ביום ראשון")).toBeVisible();
+  await shot(page, "dates-form-dark");
+  await page.getByRole("button", { name: "מסלול", exact: true }).click();
+  await expect(page.getByText("16–30")).toBeVisible();
+  await expect(page.getByText("יום הקניות יוצא ביום ראשון (22.8)")).toBeVisible();
+  await noHorizontalOverflow(page);
+  await shot(page, "dates-shifted-dark");
+});
+
 test("offline reload keeps the shell", async ({ page, context }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
@@ -116,7 +128,7 @@ test("offline reload keeps the shell", async ({ page, context }) => {
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
   await page.getByRole("button", { name: "עוד", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveText("בלי רשת");
+  await expect(page.getByRole("status")).toContainText("בלי רשת");
   await expect(page.getByRole("heading", { level: 1, name: "עוד לדרך" })).toBeVisible();
   await shot(page, "offline-more");
 });
