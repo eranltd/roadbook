@@ -1,0 +1,72 @@
+import { useEffect, useRef, useState } from "react";
+import { DayScreen } from "../features/day/DayScreen";
+import { MoreScreen } from "../features/more/MoreScreen";
+import { PlacesScreen } from "../features/places/PlacesScreen";
+import { RouteScreen } from "../features/route/RouteScreen";
+import { useOnline } from "../lib/online";
+import { applyTheme, readTheme, writeTheme, type ThemeName } from "../lib/theme";
+import { Notice } from "../ui/Notice";
+import { navigate, useRoute } from "./routing";
+import { Backdrop } from "./shell/Backdrop";
+import { BottomNav } from "./shell/BottomNav";
+import { Header } from "./shell/Header";
+import { useTrip } from "./TripContext";
+import { UpdatePrompt } from "./UpdatePrompt";
+import { useTabLinks } from "./useTabLinks";
+
+export function App() {
+  const { trip } = useTrip();
+  const route = useRoute();
+  const tabLinks = useTabLinks(route);
+  const [theme, setTheme] = useState<ThemeName>(readTheme);
+  const online = useOnline();
+  const main = useRef<HTMLElement>(null);
+  const shownTab = useRef(route.tab);
+
+  const focusPageTitle = () => main.current?.querySelector<HTMLElement>("h1")?.focus();
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  // Moving to another tab puts focus on its title, so screen readers announce the new screen.
+  useEffect(() => {
+    if (shownTab.current === route.tab) return;
+    shownTab.current = route.tab;
+    focusPageTitle();
+  }, [route.tab]);
+
+  const chooseTheme = (next: ThemeName) => {
+    setTheme(next);
+    writeTheme(next);
+  };
+
+  return (
+    <>
+      <Backdrop />
+      <button type="button" className="skip" onClick={focusPageTitle}>
+        לתוכן
+      </button>
+      <Header
+        theme={theme}
+        onToggleTheme={() => chooseTheme(theme === "dark" ? "light" : "dark")}
+        sample={trip.sample !== undefined}
+      />
+      {!online && (
+        <Notice bar role="status">
+          בלי רשת · המסלול שמור על המכשיר
+        </Notice>
+      )}
+      <main ref={main} className="pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
+        {route.tab === "route" && <RouteScreen />}
+        {route.tab === "day" && <DayScreen day={route.day} />}
+        {route.tab === "places" && (
+          <PlacesScreen baseId={route.baseId} onBase={(baseId) => navigate({ tab: "places", baseId })} />
+        )}
+        {route.tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
+      </main>
+      <UpdatePrompt />
+      <BottomNav current={route.tab} links={tabLinks} />
+    </>
+  );
+}

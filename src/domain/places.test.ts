@@ -11,9 +11,9 @@ describe("rankPlaces", () => {
     const near = { lat: 45.001, lng: 10 };
     const far = { lat: 45.1, lng: 10 };
     const places = [
-      makePlace({ id: "far-fits", location: far, fit: [{ childId: "kid", level: "green", note: "" }] }),
-      makePlace({ id: "near-fits", location: near, fit: [{ childId: "kid", level: "green", note: "" }] }),
-      makePlace({ id: "near-meh", location: near, fit: [{ childId: "kid", level: "yellow", note: "" }] }),
+      makePlace({ id: "far-fits", location: far, fit: [{ childId: "kid", level: "fits", note: "" }] }),
+      makePlace({ id: "near-fits", location: near, fit: [{ childId: "kid", level: "fits", note: "" }] }),
+      makePlace({ id: "near-meh", location: near, fit: [{ childId: "kid", level: "caveat", note: "" }] }),
       makePlace({ id: "one-family", location: far, sources: [family("a")] }),
       makePlace({ id: "two-families", location: far, sources: [family("a"), family("b")] }),
     ];

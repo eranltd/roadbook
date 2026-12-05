@@ -62,7 +62,7 @@ test("main screens in light and dark", async ({ page }) => {
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     }
     for (const tab of tabs) {
-      await page.getByRole("button", { name: tab.name, exact: true }).click();
+      await page.getByRole("link", { name: tab.name, exact: true }).click();
       await expect(page.getByRole("heading", { level: 1, name: tab.heading })).toBeVisible();
       await noHorizontalOverflow(page);
       await shot(page, `${tab.file}-${theme}`);
@@ -82,7 +82,7 @@ test("a day has a main plan, an alternative, rain, naps, and a Sunday warning", 
   await expect(page.getByText("בת 2")).toBeVisible();
   await expect(page.getByText("20 דק׳ משדה התעופה")).toBeVisible();
 
-  await page.getByRole("button", { name: "יום ראשון 15.8" }).click();
+  await page.getByRole("link", { name: "יום ראשון 15.8" }).click();
   await expect(page.getByText("חצר קסטלווקיו וגדת הנהר")).toBeVisible();
   await expect(page.getByText("פרראגוסטו, חג לאומי")).toBeVisible();
   await noHorizontalOverflow(page);
@@ -107,7 +107,7 @@ test("shifting the trip warns when the shopping day is a Sunday", async ({ page 
   await page.getByLabel("יום היציאה").fill("2027-08-16");
   await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
   await shot(page, "dates-form-dark");
-  await page.getByRole("button", { name: "מסלול", exact: true }).click();
+  await page.getByRole("link", { name: "מסלול", exact: true }).click();
   await expect(page.getByText("16–30")).toBeVisible();
   await expect(page.getByText("יום שני עד יום שני")).toBeVisible();
   await expect(page.getByText("יום הקניות יוצא ביום שהחנויות סגורות (22.8)")).toBeVisible();
@@ -119,16 +119,16 @@ test("offline reload keeps the shell", async ({ page, context }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
   // The worker installs on the first visit and controls the next one.
-  await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.getRegistration())?.active));
-  if (!(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)))) {
-    await page.reload();
-  }
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
 
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();
-  await page.getByRole("button", { name: "עוד", exact: true }).click();
+  await page.getByRole("link", { name: "עוד", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("בלי רשת");
   await expect(page.getByRole("heading", { level: 1, name: "עוד לדרך" })).toBeVisible();
   await shot(page, "offline-more");

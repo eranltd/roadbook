@@ -11,7 +11,7 @@ describe("validateTrip", () => {
   it("reports references to bases and children that do not exist", () => {
     const trip = makeTrip({
       days: [makeDay({ baseId: "ghost", naps: [{ childId: "nobody", note: "x" }] })],
-      places: [makePlace({ id: "p", fit: [{ childId: "nobody", level: "green", note: "" }] })],
+      places: [makePlace({ id: "p", fit: [{ childId: "nobody", level: "fits", note: "" }] })],
     });
     expect(validateTrip(trip)).toEqual([
       'day 0: unknown base "ghost"',

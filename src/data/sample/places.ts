@@ -17,8 +17,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "ספסלים בצל. לא חדר שקט.",
     fit: [
-      { childId: "older", level: "green", note: "רחבה פתוחה, אפשר לרוץ בלי להיכנס לזירה." },
-      { childId: "younger", level: "green", note: "עגלה לכל האורך." },
+      { childId: "older", level: "fits", note: "רחבה פתוחה, אפשר לרוץ בלי להיכנס לזירה." },
+      { childId: "younger", level: "fits", note: "עגלה לכל האורך." },
     ],
     sources: [
       { kind: "family", name: "משפחת כהן", quote: "סיבוב ערב עם העגלה, בלי כרטיס לזירה." },
@@ -38,8 +38,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "חצר מוצלת. חוזרים למלון לשינה אמיתית.",
     fit: [
-      { childId: "older", level: "green", note: "מקום לרוץ בלי כביש." },
-      { childId: "younger", level: "green", note: "החצר שטוחה. לא עולים על החומות." },
+      { childId: "older", level: "fits", note: "מקום לרוץ בלי כביש." },
+      { childId: "younger", level: "fits", note: "החצר שטוחה. לא עולים על החומות." },
     ],
     sources: [{ kind: "family", name: "משפחת כהן", quote: "חצי שעה הספיקה. לא נכנסנו למוזיאון." }],
     amenities: { playground: false, toilets: true, changingTable: true, parking: false, food: false },
@@ -55,8 +55,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "indoor",
     napNote: "שקט יחסית. בת 2 מתעייפת אחרי אולם אחד.",
     fit: [
-      { childId: "older", level: "green", note: "דינוזאורים. שעה, לא יותר." },
-      { childId: "younger", level: "yellow", note: "אפשר בעגלה, אבל חשוך וצפוף." },
+      { childId: "older", level: "fits", note: "דינוזאורים. שעה, לא יותר." },
+      { childId: "younger", level: "caveat", note: "אפשר בעגלה, אבל חשוך וצפוף." },
     ],
     sources: [
       { kind: "family", name: "משפחת לוי", quote: "יום גשם. יצאנו כשבת 2 ביקשה ידיים." },
@@ -75,8 +75,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "אין צל רצוף. לא מקום שינה.",
     fit: [
-      { childId: "older", level: "green", note: "הליכה קצרה לאורך המים." },
-      { childId: "younger", level: "green", note: "טיילת רחבה." },
+      { childId: "older", level: "fits", note: "הליכה קצרה לאורך המים." },
+      { childId: "younger", level: "fits", note: "טיילת רחבה." },
     ],
     sources: [{ kind: "unverified", note: "מופיע במפות כטיילת. אף משפחה בדוגמה לא כתבה עליו." }],
     amenities: { playground: true, toilets: false, changingTable: false, parking: false, food: false },
@@ -93,8 +93,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "מדרגות וצל. לא עם עגלה, ולא לשנת צהריים.",
     fit: [
-      { childId: "older", level: "yellow", note: "יפה, אבל העלייה לתצפית לא לילדים עייפים." },
-      { childId: "younger", level: "red", note: "מדרגות. אין מסלול עגלה." },
+      { childId: "older", level: "caveat", note: "יפה, אבל העלייה לתצפית לא לילדים עייפים." },
+      { childId: "younger", level: "noFit", note: "מדרגות. אין מסלול עגלה." },
     ],
     sources: [
       {
@@ -124,8 +124,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "דשא בקצה השקט. אפשר לפרוש שמיכה.",
     fit: [
-      { childId: "older", level: "green", note: "מגרש קטן על הדרך." },
-      { childId: "younger", level: "green", note: "שטוח לכל האורך." },
+      { childId: "older", level: "fits", note: "מגרש קטן על הדרך." },
+      { childId: "younger", level: "fits", note: "שטוח לכל האורך." },
     ],
     sources: [
       { kind: "family", name: "משפחת כהן", quote: "כל בוקר שהתחיל כאן היה בוקר טוב." },
@@ -145,8 +145,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "צל מתחת לעצים. חוזרים לריווה לשינה במיטה.",
     fit: [
-      { childId: "older", level: "green", note: "מדשאה בלי כביש." },
-      { childId: "younger", level: "green", note: "עגלה על השבילים הרחבים." },
+      { childId: "older", level: "fits", note: "מדשאה בלי כביש." },
+      { childId: "younger", level: "fits", note: "עגלה על השבילים הרחבים." },
     ],
     sources: [{ kind: "family", name: "משפחת כהן", quote: "רבע שעה נסיעה. שווה רק אם חוזרים לשנת הצהריים." }],
     amenities: { playground: true, toilets: true, changingTable: false, parking: true, food: false },
@@ -162,8 +162,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "indoor",
     napNote: "מקורה וקריר. בת 2 מחזיקה חצי שעה.",
     fit: [
-      { childId: "older", level: "green", note: "יום גשם אמיתי." },
-      { childId: "younger", level: "yellow", note: "עגלה נכנסת, התוכן פחות בשבילה." },
+      { childId: "older", level: "fits", note: "יום גשם אמיתי." },
+      { childId: "younger", level: "caveat", note: "עגלה נכנסת, התוכן פחות בשבילה." },
     ],
     sources: [{ kind: "family", name: "משפחת לוי", quote: "הגשם שלנו נגמר שם, לא בטיילת." }],
     amenities: { playground: false, toilets: true, changingTable: true, parking: false, food: false },
@@ -179,8 +179,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "both",
     napNote: "לח ורועש. לא ישנים שם.",
     fit: [
-      { childId: "older", level: "green", note: "קצר ומרשים, אם היא ערנית." },
-      { childId: "younger", level: "red", note: "מדרגות רטובות. אין עגלה." },
+      { childId: "older", level: "fits", note: "קצר ומרשים, אם היא ערנית." },
+      { childId: "younger", level: "noFit", note: "מדרגות רטובות. אין עגלה." },
     ],
     sources: [
       {
@@ -210,8 +210,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "חוזרים למלון. הגן לא מחליף מיטה.",
     fit: [
-      { childId: "older", level: "green", note: "גן במרכז, בלי נסיעה." },
-      { childId: "younger", level: "green", note: "רחובות שטוחים." },
+      { childId: "older", level: "fits", note: "גן במרכז, בלי נסיעה." },
+      { childId: "younger", level: "fits", note: "רחובות שטוחים." },
     ],
     sources: [
       { kind: "family", name: "משפחת כהן", quote: "יום ראשון בכפר, בלי רכבל, היה בדיוק נכון." },
@@ -231,8 +231,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "indoor",
     napNote: "שקט. קצר. מתאים לחלון שבין ארוחה לשינה.",
     fit: [
-      { childId: "older", level: "green", note: "עץ ופסלים, שעה." },
-      { childId: "younger", level: "yellow", note: "אפשר להיכנס, אין שם הרבה בשבילה." },
+      { childId: "older", level: "fits", note: "עץ ופסלים, שעה." },
+      { childId: "younger", level: "caveat", note: "אפשר להיכנס, אין שם הרבה בשבילה." },
     ],
     sources: [{ kind: "family", name: "משפחת לוי", quote: "יום הגשם בהרים. יצאנו לפני שהיא ביקשה לצאת." }],
     amenities: { playground: false, toilets: true, changingTable: false, parking: false, food: false },
@@ -248,8 +248,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "לא ישנים למעלה. יורדים לפני שתיים.",
     fit: [
-      { childId: "older", level: "green", note: "רק השטח ליד תחנת הרכבל, לא הלאה." },
-      { childId: "younger", level: "green", note: "עגלה על המדשאה השטוחה." },
+      { childId: "older", level: "fits", note: "רק השטח ליד תחנת הרכבל, לא הלאה." },
+      { childId: "younger", level: "fits", note: "עגלה על המדשאה השטוחה." },
     ],
     sources: [{ kind: "family", name: "משפחת כהן", quote: "רכבל, מדשאה, ירידה. מי שניסה שביל התחרט." }],
     amenities: { playground: false, toilets: true, changingTable: true, parking: true, food: true },
@@ -266,8 +266,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "הולכים רק עד שהשביל נהיה צר, וחוזרים לשינה.",
     fit: [
-      { childId: "older", level: "green", note: "ההתחלה רחבה וקלה." },
-      { childId: "younger", level: "yellow", note: "עגלה רק בקטע הראשון. אחר כך מנשא או חזרה." },
+      { childId: "older", level: "fits", note: "ההתחלה רחבה וקלה." },
+      { childId: "younger", level: "caveat", note: "עגלה רק בקטע הראשון. אחר כך מנשא או חזרה." },
     ],
     sources: [{ kind: "family", name: "משפחת לוי", quote: "פנינו אחורה ברגע שנגמרה הדרך הרחבה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: true, food: false },
@@ -284,8 +284,8 @@ export const SAMPLE_PLACES: Place[] = [
     setting: "outdoor",
     napNote: "לא נשארים לשנת צהריים. יורדים למלון.",
     fit: [
-      { childId: "older", level: "yellow", note: "חיות וספסל, אם פתוח באותו בוקר." },
-      { childId: "younger", level: "yellow", note: "תלוי בדרך העפר עד השולחנות." },
+      { childId: "older", level: "caveat", note: "חיות וספסל, אם פתוח באותו בוקר." },
+      { childId: "younger", level: "caveat", note: "תלוי בדרך העפר עד השולחנות." },
     ],
     sources: [{ kind: "unverified", note: "יש חוות פתוחות בעמק. לא נבדק איזו פתוחה באוגוסט 2027, ואין המלצת משפחה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: true, food: true },
