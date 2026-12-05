@@ -1,31 +1,42 @@
+import type { ComponentType, SVGProps } from "react";
 import { he } from "../../copy/he";
+import { CalendarDays, Ellipsis, MapPin, Route } from "../../ui/icons";
 import { TABS, type TabId } from "../routing";
-import { TabIcon } from "./TabIcon";
+
+const ICONS: Record<TabId, ComponentType<SVGProps<SVGSVGElement>>> = {
+  route: Route,
+  day: CalendarDays,
+  places: MapPin,
+  more: Ellipsis,
+};
 
 export function BottomNav({ current, links }: { current: TabId; links: Record<TabId, string> }) {
   return (
     <nav
       aria-label={he.nav.label}
-      className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line-2 bg-bg/90 backdrop-blur-xl"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/92 backdrop-blur-lg"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="mx-auto grid max-w-xl grid-cols-4">
         {TABS.map((tab) => {
           const active = tab === current;
+          const Icon = ICONS[tab];
           return (
             <li key={tab}>
               <a
                 href={links[tab]}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-15 flex-col items-center justify-center gap-1 ${active ? "text-brand" : "text-ink-3"}`}
+                className={`press flex min-h-16 flex-col items-center justify-center gap-1 transition-colors duration-200 ${active ? "text-brand" : "text-ink-3"}`}
               >
-                {active && (
+                <span className="relative grid h-8 w-14 place-items-center">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-5 top-0 h-0.5 rounded-b-full bg-brand shadow-[0_0_14px_var(--brand)]"
+                    className={`thumb absolute inset-0 rounded-chip bg-brand-soft ${active ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
                   />
-                )}
-                <TabIcon tab={tab} active={active} />
-                <span className="font-display text-caption leading-none font-bold">{he.nav.tabs[tab]}</span>
+                  <Icon className="relative size-5.5" strokeWidth={active ? 2.2 : 1.9} aria-hidden="true" />
+                </span>
+                <span className={`text-caption leading-none ${active ? "font-semibold" : "font-medium"}`}>
+                  {he.nav.tabs[tab]}
+                </span>
               </a>
             </li>
           );

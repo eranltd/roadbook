@@ -8,7 +8,6 @@ import { useOnline } from "../lib/online";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "../lib/theme";
 import { Notice } from "../ui/Notice";
 import { navigate, useRoute } from "./routing";
-import { Backdrop } from "./shell/Backdrop";
 import { BottomNav } from "./shell/BottomNav";
 import { Header } from "./shell/Header";
 import { useTrip } from "./TripContext";
@@ -44,7 +43,6 @@ export function App() {
 
   return (
     <>
-      <Backdrop />
       <button type="button" className="skip" onClick={focusPageTitle}>
         {he.app.skipToContent}
       </button>
@@ -58,13 +56,16 @@ export function App() {
           {he.app.offlineBar}
         </Notice>
       )}
-      <main ref={main} className="pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
-        {route.tab === "route" && <RouteScreen />}
-        {route.tab === "day" && <DayScreen day={route.day} />}
-        {route.tab === "places" && (
-          <PlacesScreen baseId={route.baseId} onBase={(baseId) => navigate({ tab: "places", baseId })} />
-        )}
-        {route.tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
+      <main ref={main} className="pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+        {/* Keyed by tab, so a new screen plays its entrance; a day or base change inside a tab does not. */}
+        <div key={route.tab} className="screen-enter">
+          {route.tab === "route" && <RouteScreen />}
+          {route.tab === "day" && <DayScreen day={route.day} />}
+          {route.tab === "places" && (
+            <PlacesScreen baseId={route.baseId} onBase={(baseId) => navigate({ tab: "places", baseId })} />
+          )}
+          {route.tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
+        </div>
       </main>
       <UpdatePrompt />
       <BottomNav current={route.tab} links={tabLinks} />

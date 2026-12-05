@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T21:30:00+02:00",
+  "title": "Design System: Roadbook",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px oklch(0.27 0.03 250 / 0.06), 0 10px 28px -14px oklch(0.27 0.04 250 / 0.22)",
+        "purpose": "Every card, segmented thumb and unselected filter chip."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px oklch(0.27 0.03 250 / 0.08), 0 18px 40px -18px oklch(0.27 0.04 250 / 0.32)",
+        "purpose": "The featured card and the selected day."
+      }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrances and state changes." },
+      { "name": "ease-in", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Exits (the lock screen leaving)." },
+      { "name": "t-state", "value": "180ms", "purpose": "Chips, thumbs, colours." },
+      { "name": "t-view", "value": "360ms", "purpose": "Screen entrance." }
+    ],
+    "breakpoints": [{ "name": "column", "value": "36rem" }]
+  },
+  "narrative": {
+    "northStar": "The Sunlit Roadbook",
+    "keyCharacteristics": [
+      "Light by default, composed evening theme",
+      "One rounded Hebrew family (Rubik)",
+      "Real credited photos; base colours carry meaning",
+      "One level of cards with soft offset shadows"
+    ],
+    "rules": [
+      {
+        "name": "The Base Colour Rule",
+        "body": "A base hue marks which part of the trip something belongs to; never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No zero-offset coloured shadows, text glows, halos or grid backdrops.",
+        "section": "elevation"
+      }
+    ]
+  }
+}

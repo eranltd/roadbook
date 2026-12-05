@@ -9,8 +9,8 @@ function themeHead(): Plugin {
   return {
     name: "roadbook-theme-head",
     transformIndexHtml: () => [
-      { tag: "meta", attrs: { name: "color-scheme", content: "dark" }, injectTo: "head" },
-      { tag: "meta", attrs: { name: "theme-color", content: THEME_COLOR.dark }, injectTo: "head" },
+      { tag: "meta", attrs: { name: "color-scheme", content: "light" }, injectTo: "head" },
+      { tag: "meta", attrs: { name: "theme-color", content: THEME_COLOR.light }, injectTo: "head" },
       { tag: "script", children: themeBootScript(), injectTo: "head" },
     ],
   };
@@ -40,8 +40,8 @@ export default defineConfig({
         id: base,
         display: "standalone",
         orientation: "portrait",
-        background_color: THEME_COLOR.dark,
-        theme_color: THEME_COLOR.dark,
+        background_color: THEME_COLOR.light,
+        theme_color: THEME_COLOR.light,
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -49,10 +49,22 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Fonts: only the Latin and Hebrew woff2 subsets. Every browser that runs the app reads woff2, and the
-        // other scripts (Cyrillic, Greek, Vietnamese) never appear in a Hebrew trip.
-        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}", "**/*-{latin,hebrew}-*.woff2"],
+        // Fonts: only the upright Latin and Hebrew woff2 files; the other scripts never appear in a Hebrew trip.
+        // Photos: the AVIF files are precached (every iPhone the app supports decodes AVIF, about 280 KB for all
+        // of them); the WebP fallbacks are fetched and cached only by a browser that asks for them.
+        globPatterns: [
+          "**/*.{js,css,html,svg,png,webmanifest}",
+          "**/*-{latin,hebrew}-wght-normal-*.woff2",
+          "photos/*.avif",
+        ],
         globIgnores: ["**/*-latin-ext-*"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes("/photos/") && url.pathname.endsWith(".webp"),
+            handler: "CacheFirst",
+            options: { cacheName: "photos-webp", expiration: { maxEntries: 40 } },
+          },
+        ],
         navigateFallback: `${base}index.html`,
       },
     }),

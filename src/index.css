@@ -1,75 +1,75 @@
-/* Roadbook design system, ported from the Stock Agent site (eranltd/stocks-brain): near-black canvas, hairline
-   panels, condensed headlines, mono numbers, one orange brand. Dark is the default (:root); light is opt-in via
-   data-theme="light". Components use the semantic Tailwind names below (bg-surface, text-ink-2, border-line,
-   text-brand, bg-warn/10 ...), never raw colours. */
+/* Roadbook design system: a sunlit Italian summer. Pale Dolomite-limestone ground (a breath of meadow green, not cream), slate ink, Garda teal for actions, and
+   one colour per base (Verona rose, Garda teal, Dolomites green). Light is the default (:root); dark is the evening
+   theme (data-theme="dark"), composed rather than inverted. Colours are OKLCH roles; components use the semantic
+   Tailwind names below (bg-surface, text-ink-2, text-brand ...), never raw colours. DESIGN.md documents the system. */
 
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  /* canvas: near-black, a faint 24px grid and a soft vignette (.backdrop) */
-  --bg: #07080a;
-  --grid: rgb(255 255 255 / 0.045);
-  --vignette: rgb(0 0 0 / 0.6);
-  /* surfaces: panel, raised (tiles, inputs), pressed */
-  --surface: #0d0f12;
-  --surface-2: #13161a;
-  --surface-3: #1b1f24;
-  /* hairlines */
-  --line: rgb(255 255 255 / 0.075);
-  --line-2: rgb(255 255 255 / 0.13);
-  --line-3: rgb(255 255 255 / 0.22);
-  --hl: rgb(255 255 255 / 0.05); /* a panel's lit top edge */
-  /* text */
-  --ink: #f5f6f4;
-  --ink-2: #a8aeb4;
-  --ink-3: #7d848c;
-  /* the orange brand: titles, the active tab, the hero panel; --brand-glow only in shadows */
-  --brand: #ff8a1f;
-  --brand-2: #ffb066;
-  --brand-glow: rgb(255 138 31 / 0.42);
-  /* status: fits / open, does not fit, a warning (closed shops, no network) */
-  --ok: #2fe38b;
-  --bad: #ff5a5f;
-  --warn: #f6b73c;
-  --ok-glow: rgb(47 227 139 / 0.35);
-  --warn-glow: rgb(246 183 60 / 0.35);
-  /* family recommendations */
-  --people: #e7b24c;
-  --r-panel: 14px;
-  --r-tile: 10px;
-  --r-chip: 8px;
-  --shadow-panel: inset 0 1px 0 0 var(--hl), 0 18px 40px -28px rgb(0 0 0 / 0.9);
-  --shadow-glow:
-    0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent), 0 0 46px -12px var(--brand-glow),
-    inset 0 0 44px -26px var(--brand-glow);
+  color-scheme: light;
+  --bg: oklch(0.972 0.006 130);
+  --surface: oklch(0.995 0.002 130);
+  --surface-2: oklch(0.95 0.007 130);
+  --surface-3: oklch(0.92 0.009 130);
+  --line: oklch(0.27 0.025 250 / 0.08);
+  --line-2: oklch(0.27 0.025 250 / 0.14);
+  --line-3: oklch(0.27 0.025 250 / 0.26);
+  --ink: oklch(0.27 0.025 250);
+  --ink-2: oklch(0.43 0.022 250);
+  --ink-3: oklch(0.52 0.018 250);
+  /* actions: Garda teal; text on a filled action */
+  --brand: oklch(0.5 0.095 205);
+  --brand-soft: oklch(0.5 0.095 205 / 0.1);
+  --on-brand: oklch(0.995 0.002 130);
+  /* one hue per base, for dots, the day rail and the route ribbon */
+  --base-1: oklch(0.52 0.13 15);
+  --base-2: oklch(0.5 0.095 205);
+  --base-3: oklch(0.5 0.11 150);
+  /* status */
+  --ok: oklch(0.5 0.12 150);
+  --bad: oklch(0.53 0.17 25);
+  --warn: oklch(0.52 0.13 50);
+  /* family recommendations: warm sun */
+  --people: oklch(0.49 0.12 70);
+  --r-card: 1.375rem;
+  --r-tile: 1rem;
+  --r-chip: 999px;
+  /* soft depth: a contact shadow and an ambient one, both offset downward */
+  --shadow-card: 0 1px 2px oklch(0.27 0.03 250 / 0.06), 0 10px 28px -14px oklch(0.27 0.04 250 / 0.22);
+  --shadow-lift: 0 2px 4px oklch(0.27 0.03 250 / 0.08), 0 18px 40px -18px oklch(0.27 0.04 250 / 0.32);
+  --scrim: oklch(0.2 0.02 250 / 0.62);
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --t-state: 180ms;
+  --t-view: 360ms;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f1f0ec;
-  --grid: rgb(0 0 0 / 0.05);
-  --vignette: rgb(60 40 20 / 0.07);
-  --surface: #ffffff;
-  --surface-2: #f7f6f3;
-  --surface-3: #edece7;
-  --line: rgb(0 0 0 / 0.08);
-  --line-2: rgb(0 0 0 / 0.14);
-  --line-3: rgb(0 0 0 / 0.26);
-  --hl: rgb(255 255 255 / 0.9);
-  --ink: #0b0c0d;
-  --ink-2: #474c52;
-  --ink-3: #6e747b;
-  --brand: #c25000;
-  --brand-2: #e2680f;
-  --brand-glow: rgb(255 122 26 / 0.26);
-  --ok: #0b8a4a;
-  --bad: #d02c33;
-  --warn: #9a6100;
-  --ok-glow: rgb(11 138 74 / 0.22);
-  --warn-glow: rgb(154 97 0 / 0.2);
-  --people: #9a6500;
-  --shadow-panel: inset 0 1px 0 0 var(--hl), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -24px rgb(0 0 0 / 0.25);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.2 0.018 250);
+  --surface: oklch(0.245 0.02 250);
+  --surface-2: oklch(0.29 0.02 250);
+  --surface-3: oklch(0.33 0.02 250);
+  --line: oklch(0.95 0.01 85 / 0.07);
+  --line-2: oklch(0.95 0.01 85 / 0.12);
+  --line-3: oklch(0.95 0.01 85 / 0.24);
+  --ink: oklch(0.95 0.008 85);
+  --ink-2: oklch(0.8 0.015 250);
+  --ink-3: oklch(0.7 0.015 250);
+  --brand: oklch(0.78 0.1 200);
+  --brand-soft: oklch(0.78 0.1 200 / 0.14);
+  --on-brand: oklch(0.2 0.018 250);
+  --base-1: oklch(0.76 0.1 15);
+  --base-2: oklch(0.78 0.1 200);
+  --base-3: oklch(0.78 0.12 150);
+  --ok: oklch(0.78 0.14 150);
+  --bad: oklch(0.72 0.15 25);
+  --warn: oklch(0.8 0.12 60);
+  --people: oklch(0.82 0.12 78);
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 30px -16px oklch(0.05 0.02 250 / 0.7);
+  --shadow-lift: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 20px 44px -18px oklch(0.05 0.02 250 / 0.85);
+  --scrim: oklch(0.12 0.02 250 / 0.66);
 }
 
 @theme inline {
@@ -84,35 +84,32 @@
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
   --color-ok: var(--ok);
   --color-bad: var(--bad);
   --color-warn: var(--warn);
   --color-people: var(--people);
-  --radius-panel: var(--r-panel);
+  --radius-card: var(--r-card);
   --radius-tile: var(--r-tile);
   --radius-chip: var(--r-chip);
-  /* Body text is Heebo (Hebrew and Latin in one face), headlines the condensed display face, numbers mono with
-     tabular figures. The Latin and Hebrew files are precached, so they work offline. */
+  /* One family for everything: Rubik, drawn for Hebrew and Latin together, with rounded corners that suit a
+     family app. Numbers use its tabular figures. The Latin and Hebrew files are precached, so they work offline. */
   --font-sans:
-    "Heebo Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
-    "Noto Sans Hebrew", sans-serif;
-  --font-display:
-    "Barlow Condensed", "Heebo Variable", "Arial Narrow", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Rubik Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew",
     sans-serif;
-  --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, system-ui, -apple-system, monospace;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, system-ui, -apple-system, monospace;
 }
 
-/* The type scale. Components use only these sizes (text-label … text-title); headlines use their own clamp(). */
+/* The type scale: fixed rem steps at about 1.2, for an app read at arm's length. */
 @theme {
-  --text-label: 0.6875rem; /* 11px: mono labels */
-  --text-caption: 0.8125rem; /* 13px: secondary lines, chips' neighbours */
-  --text-small: 0.875rem; /* 14px: details, notes */
-  --text-body: 0.9375rem; /* 15px: main reading text */
-  --text-control: 1rem; /* 16px: inputs and segmented buttons (no iOS zoom) */
-  --text-lead: 1.25rem; /* 20px: a status line */
-  --text-title-sm: 1.375rem; /* 22px: panel and card titles */
-  --text-title: 1.75rem; /* 28px: section headlines */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-small: 0.875rem; /* 14px */
+  --text-body: 1rem; /* 16px */
+  --text-control: 1rem; /* 16px: inputs (no iOS zoom) */
+  --text-lead: 1.1875rem; /* 19px */
+  --text-title-sm: 1.375rem; /* 22px */
+  --text-title: 1.625rem; /* 26px */
+  --text-display: 2rem; /* 32px */
 }
 
 @layer base {
@@ -120,33 +117,44 @@
     -webkit-text-size-adjust: 100%;
     background: var(--bg);
     -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--line-3) transparent;
   }
   body {
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    /* landscape notch on iPhone */
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    caret-color: var(--brand);
     transition:
-      background-color 500ms,
-      color 500ms;
+      background-color var(--t-view) var(--ease-out),
+      color var(--t-view) var(--ease-out);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
   ::selection {
-    background: var(--brand);
-    color: var(--bg);
+    background: color-mix(in oklch, var(--brand) 28%, transparent);
+    color: var(--ink);
   }
-  /* Focus ring: the brand orange, offset from the element so it reads on any fill. */
   :focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 2.5px solid var(--brand);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 0.75rem;
   }
   button {
     cursor: pointer;
@@ -155,6 +163,9 @@
   a {
     touch-action: manipulation;
   }
+  input {
+    accent-color: var(--brand);
+  }
   /* Grids without explicit columns get one shrinkable track, so nowrap content can't widen the page. */
   [class~="grid"] {
     grid-template-columns: minmax(0, 1fr);
@@ -162,120 +173,219 @@
 }
 
 @layer components {
-  /* the condensed display face: page and section headlines */
+  /* headlines: Rubik at a medium-bold weight; Hebrew needs the open line height */
   .headline {
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.005em;
-    line-height: 0.9;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    line-height: 1.18;
   }
-  /* condensed uppercase label in the brand colour, over a title */
-  .kicker {
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: var(--text-caption);
-    line-height: 1.1;
-    color: var(--brand);
-  }
-  /* a section heading inside a screen: the kicker's face in a quiet colour */
-  .section-label {
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: var(--text-caption);
-    line-height: 1.2;
-    color: var(--ink-2);
-  }
-  /* tiny mono uppercase label (tile labels, source kinds) */
-  .micro {
-    @apply font-mono text-label leading-tight font-semibold tracking-[0.14em] text-ink-3 uppercase;
-  }
-  /* wide letter-spaced subtitle under the hero title */
-  .spaced {
-    @apply text-label leading-[1.7] font-semibold tracking-[0.16em] text-ink-2 uppercase sm:text-caption sm:tracking-[0.2em];
+  .label {
+    @apply text-caption font-medium text-ink-3;
   }
   .font-num {
-    font-variant-numeric: tabular-nums slashed-zero;
-  }
-  .hero-glow {
-    text-shadow: 0 0 44px var(--brand-glow);
-  }
-  /* light: a blur on white reads as a smudge */
-  :root[data-theme="light"] .hero-glow {
-    text-shadow: none;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* a hairline box with a lit top edge */
-  .panel {
-    @apply relative min-w-0 rounded-panel border border-line-2 bg-surface transition-[border-color,box-shadow] duration-500;
-    box-shadow: var(--shadow-panel);
+  /* the one card: rounded, soft offset shadow, no border in light; a hairline in dark */
+  .card {
+    @apply relative min-w-0 rounded-card bg-surface;
+    box-shadow: var(--shadow-card);
   }
-  /* the panel that leads a screen: orange border, soft glow, a bright line along the top */
-  .panel-hero {
-    border-color: color-mix(in srgb, var(--brand) 60%, transparent);
-    box-shadow: var(--shadow-glow);
+  :root[data-theme="dark"] .card {
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
   }
-  .panel-hero::before {
-    content: "";
-    position: absolute;
-    inset: -1px 12% auto;
-    height: 1px;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--brand-2), transparent);
-  }
-  /* a raised tile inside a panel */
-  .tile {
-    @apply relative min-w-0 rounded-tile border border-line bg-surface-2;
+  /* a row inside a card: a quiet fill, no border, no shadow, so cards never nest */
+  .well {
+    @apply rounded-tile bg-surface-2;
   }
   .chip {
-    @apply inline-flex min-h-[26px] items-center gap-1.5 rounded-chip border px-2 font-mono text-label leading-none font-semibold tracking-[0.08em] whitespace-nowrap uppercase;
+    @apply inline-flex min-h-7 items-center gap-1.5 rounded-chip px-2.5 text-caption leading-none font-medium whitespace-nowrap;
+  }
+  /* a tappable thing that presses in a little: transform only */
+  .press {
+    transition: transform var(--t-state) var(--ease-out);
+  }
+  .press:active {
+    transform: scale(0.97);
   }
 
-  /* the canvas behind every screen: a faint 24px grid fading toward the edges, a warm glow, a vignette */
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: -10;
-    pointer-events: none;
-    background:
-      radial-gradient(70% 45% at 50% -8%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 70%),
-      radial-gradient(130% 95% at 50% 30%, transparent 55%, var(--vignette) 100%);
+  /* a photo with a rounded frame and a placeholder fill while it loads */
+  .photo {
+    @apply block overflow-hidden bg-surface-3;
   }
-  .backdrop::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
-    -webkit-mask-image: radial-gradient(120% 85% at 50% 0%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(120% 85% at 50% 0%, #000 35%, transparent 100%);
+  .photo img {
+    @apply block size-full object-cover;
   }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
-  /* the phone shell sits under the status bar and above the home indicator */
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
-
   .skip {
     @apply sr-only;
   }
   .skip:focus {
-    @apply not-sr-only absolute z-[80] m-3 rounded-tile border border-line-2 bg-surface px-3 py-2 text-ink;
+    @apply not-sr-only absolute z-[80] m-3 rounded-tile bg-surface px-3 py-2 text-ink shadow-lg;
+  }
+}
+
+/* ---- motion: transform and opacity only ---- */
+
+/* a screen arriving after a tab change */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.screen-enter {
+  animation: screen-in var(--t-view) var(--ease-out) both;
+}
+
+/* list items rising into place; the stagger is capped at six items (240ms) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+.rise {
+  animation: rise 420ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 40ms);
+}
+
+/* the lock screen opening: the shackle lifts, then the card rises and the screen fades out */
+@keyframes shackle-open {
+  to {
+    transform: translateY(-3px) rotate(-28deg);
+  }
+}
+@keyframes gate-out {
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.02);
+  }
+}
+@keyframes photo-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes nudge {
+  25% {
+    transform: translateX(6px);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+.gate-opening .shackle {
+  animation: shackle-open 260ms var(--ease-out) forwards;
+}
+.gate-opening .gate-card {
+  animation: gate-out 420ms var(--ease-in) 240ms forwards;
+}
+.gate-opening .gate-photo {
+  animation: photo-out 520ms var(--ease-in) 160ms forwards;
+}
+.gate-card.nudging {
+  animation: nudge 320ms var(--ease-out);
+}
+.shackle {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+}
+
+/* the theme toggle's icon turning in */
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.icon-swap {
+  animation: icon-swap 280ms var(--ease-out) both;
+}
+
+/* the day rail and segmented control: a selection that slides */
+.thumb {
+  transition:
+    transform 280ms var(--ease-out),
+    opacity var(--t-state) var(--ease-out);
+}
+.check-in {
+  transition:
+    transform var(--t-state) var(--ease-out),
+    opacity var(--t-state) var(--ease-out);
+}
+
+/* Reduced motion: no travel, no scale, no shake; state still changes visibly with short fades. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes gate-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes photo-out {
+    to {
+      opacity: 0;
+    }
+  }
+  .screen-enter {
+    animation-duration: 160ms;
+  }
+  .rise {
+    animation-duration: 160ms;
+    animation-delay: 0ms;
+  }
+  .gate-opening .shackle {
+    animation: none;
+  }
+  .gate-opening .gate-card,
+  .gate-opening .gate-photo {
+    animation-duration: 180ms;
+    animation-delay: 0ms;
+  }
+  .gate-card.nudging {
+    animation: none;
+  }
+  .icon-swap {
+    animation-name: fade-in;
+  }
+  .press:active {
+    transform: none;
+  }
+  .thumb,
+  .check-in {
+    transition-property: opacity;
   }
 }
 
@@ -293,27 +403,15 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 1ms !important;
-  }
+/* the segmented control's thumb: one option wide, moved by its index; RTL moves the other way */
+.seg-thumb {
+  width: calc((100% - 0.5rem - (var(--n) - 1) * 0.25rem) / var(--n));
+  transform: translateX(calc(var(--idx) * (100% + 0.25rem) * var(--flip, 1)));
+  box-shadow: var(--shadow-card);
 }
-
-/* Hebrew: the kit's Latin tracking and Barlow's 0.9 line-height pull Hebrew apart and clip it. Same faces, weights
-   and colours; only the metrics change. */
-html[lang="he"] .kicker,
-html[lang="he"] .section-label,
-html[lang="he"] .micro,
-html[lang="he"] .spaced {
-  letter-spacing: 0.02em;
+[dir="rtl"] .seg-thumb {
+  --flip: -1;
 }
-html[lang="he"] .headline {
-  letter-spacing: 0;
-  line-height: 1.12;
-}
-html[lang="he"] .chip {
-  letter-spacing: 0.01em;
-  text-transform: none;
+.segmented {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 }
