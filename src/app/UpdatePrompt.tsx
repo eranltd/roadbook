@@ -15,7 +15,7 @@ export function UpdatePrompt() {
   return (
     <div
       role="status"
-      className="fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-50 flex items-center gap-3 rounded-tile border border-line-2 bg-surface-2 px-4 py-3 shadow-2xl"
+      className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex items-center gap-3 rounded-tile border border-line-2 bg-surface-2 px-4 py-3 shadow-2xl"
     >
       <p className="flex-1 text-small text-ink">יש גרסה חדשה של Roadbook.</p>
       <button type="button" onClick={() => setNeedRefresh(false)} className="min-h-11 px-2 text-small text-ink-3">

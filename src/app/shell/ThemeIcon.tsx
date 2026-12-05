@@ -5,7 +5,7 @@ export function ThemeIcon({ target }: { target: ThemeName }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-[17px]"
+      className="size-[1.0625rem]"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"

@@ -57,7 +57,7 @@ export function App() {
           בלי רשת · המסלול שמור על המכשיר
         </Notice>
       )}
-      <main ref={main} className="pb-[calc(84px+env(safe-area-inset-bottom))]">
+      <main ref={main} className="pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
         {route.tab === "route" && <RouteScreen />}
         {route.tab === "day" && <DayScreen day={route.day} />}
         {route.tab === "places" && (

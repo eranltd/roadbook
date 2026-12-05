@@ -22,7 +22,7 @@ export function BottomNav({ current, links }: { current: TabId; links: Record<Ta
               <a
                 href={links[tab]}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-[60px] flex-col items-center justify-center gap-1 ${active ? "text-brand" : "text-ink-3"}`}
+                className={`relative flex min-h-15 flex-col items-center justify-center gap-1 ${active ? "text-brand" : "text-ink-3"}`}
               >
                 {active && (
                   <span

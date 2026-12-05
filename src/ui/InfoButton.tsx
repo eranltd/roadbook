@@ -19,7 +19,7 @@ export function InfoButton({ open, onClick, controls, label }: InfoButtonProps) 
     >
       <span
         aria-hidden="true"
-        className={`grid size-[22px] place-items-center rounded-full border font-display text-caption leading-none font-bold transition-colors ${open ? "border-brand bg-brand/15 text-brand" : "border-line-3"}`}
+        className={`grid size-5.5 place-items-center rounded-full border font-display text-caption leading-none font-bold transition-colors ${open ? "border-brand bg-brand/15 text-brand" : "border-line-3"}`}
       >
         i
       </span>

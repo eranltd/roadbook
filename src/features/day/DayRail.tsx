@@ -25,7 +25,7 @@ export function DayRail({ days, current }: { days: DatedDay[]; current: number }
               href={hrefFor({ tab: "day", day: day.index })}
               aria-current={isCurrent ? "date" : undefined}
               aria-label={`${weekdayName(day.date)} ${shortDate(day.date)}`}
-              className={`grid h-16 w-[68px] place-items-center rounded-tile border ${isCurrent ? "border-brand bg-brand/10 text-ink" : "border-line bg-surface-2 text-ink-2"}`}
+              className={`grid h-16 w-17 place-items-center rounded-tile border ${isCurrent ? "border-brand bg-brand/10 text-ink" : "border-line bg-surface-2 text-ink-2"}`}
             >
               <span className="font-num text-body leading-none font-bold" dir="ltr">
                 {shortDate(day.date)}

@@ -7,7 +7,7 @@ export function Logo() {
     >
       <svg
         viewBox="0 0 20 20"
-        className="size-[18px]"
+        className="size-4.5"
         fill="none"
         stroke="var(--brand)"
         strokeWidth="1.8"

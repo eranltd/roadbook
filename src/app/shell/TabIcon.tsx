@@ -35,7 +35,7 @@ export function TabIcon({ tab, active }: { tab: TabId; active: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={`size-[22px] ${active ? "drop-shadow-[0_0_8px_var(--brand-glow)]" : ""}`}
+      className={`size-5.5 ${active ? "drop-shadow-[0_0_8px_var(--brand-glow)]" : ""}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"

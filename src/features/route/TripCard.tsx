@@ -31,7 +31,7 @@ export function TripCard() {
         {trip.bases.map((base, index) => {
           const isLast = index === trip.bases.length - 1;
           return (
-            <li key={base.id} className="grid grid-cols-[22px_minmax(0,1fr)] gap-3">
+            <li key={base.id} className="grid grid-cols-[1.375rem_minmax(0,1fr)] gap-3">
               <div className="flex flex-col items-center">
                 <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-brand shadow-[0_0_10px_var(--brand-glow)]" />
                 {!isLast && <span className="my-1 w-px flex-1 bg-line-3" />}
