@@ -20,10 +20,16 @@ describe("tabFromHash", () => {
   });
 
   it("keeps a day index on the day tab", () => {
-    expect(parseHash("#day/4")).toEqual({ tab: "day", day: 4 });
-    expect(parseHash("#day/0")).toEqual({ tab: "day", day: 0 });
-    expect(parseHash("#day/nope")).toEqual({ tab: "day", day: 0 });
+    expect(parseHash("#day/4")).toEqual({ tab: "day", day: 4, area: "verona" });
+    expect(parseHash("#day/0")).toEqual({ tab: "day", day: 0, area: "verona" });
+    expect(parseHash("#day/nope")).toEqual({ tab: "day", day: 0, area: "verona" });
     expect(hashFor("day", 4)).toBe("#day/4");
     expect(hashFor("day", 0)).toBe("#day");
+  });
+
+  it("keeps the chosen area on the places tab", () => {
+    expect(parseHash("#places/riva").area).toBe("riva");
+    expect(parseHash("#places").area).toBe("verona");
+    expect(hashFor("places", 0, "dolomites")).toBe("#places/dolomites");
   });
 });
