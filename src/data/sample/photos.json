@@ -1,0 +1,149 @@
+{
+  "base:verona": {
+    "file": "File:Ponte Pietra and Verona Cathedral from above - 2026-09-12 - landscape view.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.55],
+    "page": "https://commons.wikimedia.org/wiki/File:Ponte_Pietra_and_Verona_Cathedral_from_above_-_2026-09-12_-_landscape_view.jpg",
+    "artist": "NorbertNagel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "ורונה מלמעלה: גשר האבן מעל האדיג'ה והקתדרלה"
+  },
+  "base:riva": {
+    "file": "File:ITA Harbour in Riva del Garda 07.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.36],
+    "page": "https://commons.wikimedia.org/wiki/File:ITA_Harbour_in_Riva_del_Garda_07.jpg",
+    "artist": "Wladyslaw Golinski",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "הנמל של ריווה דל גארדה, האגם והצוקים"
+  },
+  "base:dolomites": {
+    "file": "File:Sassolungo from Alpe di Siusi.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Sassolungo_from_Alpe_di_Siusi.jpg",
+    "artist": "Roberto Monti",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "מדשאות אלפה די סיוזי מול הסאסולונגו"
+  },
+  "place:piazza-bra": {
+    "file": "File:Verona Blick von der Arena auf die Piazza Bra 3.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Verona_Blick_von_der_Arena_auf_die_Piazza_Bra_3.jpg",
+    "artist": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "place:castelvecchio": {
+    "file": "File:Verona, Castelvecchio, the courtyard.jpg",
+    "kind": "thumb",
+    "focus": [0.45, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Verona,_Castelvecchio,_the_courtyard.jpg",
+    "artist": "Dguendel",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "place:verona-museum": {
+    "file": "File:Verona, museo civico di storia naturale, sale, zoologia 01.jpg",
+    "kind": "thumb",
+    "focus": [0.6, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Verona,_museo_civico_di_storia_naturale,_sale,_zoologia_01.jpg",
+    "artist": "Sailko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "place:adige": {
+    "file": "File:Ponte Pietra over the Adige, Verona - 2026-09-12 - 01.jpg",
+    "kind": "thumb",
+    "focus": [0.3, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Ponte_Pietra_over_the_Adige,_Verona_-_2026-09-12_-_01.jpg",
+    "artist": "NorbertNagel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "place:giusti": {
+    "file": "File:Garden entrance, Giardino Giusti, Verona, Italy, August 2025 01.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Garden_entrance,_Giardino_Giusti,_Verona,_Italy,_August_2025_01.jpg",
+    "artist": "Annika of Nine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "place:lungolago": {
+    "file": "File:ITA harbour in Riva del Garda 09.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.55],
+    "page": "https://commons.wikimedia.org/wiki/File:ITA_harbour_in_Riva_del_Garda_09.jpg",
+    "artist": "Maria Golinski",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "place:arco-park": {
+    "file": "File:Fonte Parco Arciducale Arco.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.45],
+    "page": "https://commons.wikimedia.org/wiki/File:Fonte_Parco_Arciducale_Arco.jpg",
+    "artist": "Robertk9410",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "place:mag": {
+    "file": "File:Rocca di Riva (sala preistorica).jpg",
+    "kind": "thumb",
+    "focus": [0.4, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Rocca_di_Riva_(sala_preistorica).jpg",
+    "artist": "ArcheoTrentino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "place:varone": {
+    "file": "File:Cascata del Varone (roccia).jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Cascata_del_Varone_(roccia).jpg",
+    "artist": "Airon90",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "place:ortisei": {
+    "file": "File:Italy Ortisei panorama.JPG",
+    "kind": "thumb",
+    "focus": [0.45, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_Ortisei_panorama.JPG",
+    "artist": "Pufacz",
+    "license": "Public domain",
+    "licenseUrl": null
+  },
+  "place:gherdeina": {
+    "file": "File:Museum Gherdeina Cesa di Ladins Urtijei.jpg",
+    "kind": "thumb",
+    "focus": [0.45, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Museum_Gherdeina_Cesa_di_Ladins_Urtijei.jpg",
+    "artist": "Moroder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "place:compatsch": {
+    "file": "File:Seiser Alm, Compatsch - panoramio.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.55],
+    "page": "https://commons.wikimedia.org/wiki/File:Seiser_Alm,_Compatsch_-_panoramio.jpg",
+    "artist": "Frans-Banja Mulder",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "place:vallunga": {
+    "file": "File:Vallunga val Gardena 2016.jpg",
+    "kind": "thumb",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Vallunga_val_Gardena_2016.jpg",
+    "artist": "Roberto P",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}
