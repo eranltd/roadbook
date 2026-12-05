@@ -35,11 +35,11 @@ export function fitFor(place: Place, childId: string): ChildFit | undefined {
   return place.fit.find((fit) => fit.childId === childId);
 }
 
-const FIT_SCORE: Record<FitLevel, number> = { green: 2, yellow: 1, red: 0 };
+const FIT_SCORE: Record<FitLevel, number> = { fits: 2, caveat: 1, noFit: 0 };
 
 /** Sum over the children. A child with no fit note counts as not fitting. */
 export function fitScore(place: Place, childIds: readonly string[]): number {
-  return childIds.reduce((sum, id) => sum + FIT_SCORE[fitFor(place, id)?.level ?? "red"], 0);
+  return childIds.reduce((sum, id) => sum + FIT_SCORE[fitFor(place, id)?.level ?? "noFit"], 0);
 }
 
 /** Named family sources first, then fit across the children, then distance from the base. */

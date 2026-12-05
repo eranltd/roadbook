@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { BottomNav, Field, Header } from "./components/shell";
-import { navigate, useRoute } from "./app/routing";
-import { UpdatePrompt } from "./app/UpdatePrompt";
-import { useTabLinks } from "./app/useTabLinks";
-import { applyTheme, readTheme, writeTheme, type ThemeName } from "./lib/theme";
-import { useOnline } from "./lib/online";
-import { DayScreen } from "./screens/DayScreen";
-import { MoreScreen } from "./screens/MoreScreen";
-import { PlacesScreen } from "./screens/PlacesScreen";
-import { RouteScreen } from "./screens/RouteScreen";
+import { DayScreen } from "../features/day/DayScreen";
+import { MoreScreen } from "../features/more/MoreScreen";
+import { PlacesScreen } from "../features/places/PlacesScreen";
+import { RouteScreen } from "../features/route/RouteScreen";
+import { useOnline } from "../lib/online";
+import { applyTheme, readTheme, writeTheme, type ThemeName } from "../lib/theme";
+import { Notice } from "../ui/Notice";
+import { navigate, useRoute } from "./routing";
+import { Backdrop } from "./shell/Backdrop";
+import { BottomNav } from "./shell/BottomNav";
+import { Header } from "./shell/Header";
+import { useTrip } from "./TripContext";
+import { UpdatePrompt } from "./UpdatePrompt";
+import { useTabLinks } from "./useTabLinks";
 
 export function App() {
+  const { trip } = useTrip();
   const route = useRoute();
   const tabLinks = useTabLinks(route);
-  const [theme, setTheme] = useState<ThemeName>(() => readTheme());
+  const [theme, setTheme] = useState<ThemeName>(readTheme);
   const online = useOnline();
   const main = useRef<HTMLElement>(null);
   const shownTab = useRef(route.tab);
@@ -38,18 +43,19 @@ export function App() {
 
   return (
     <>
-      <Field />
+      <Backdrop />
       <button type="button" className="skip" onClick={focusPageTitle}>
         לתוכן
       </button>
-      <Header theme={theme} onTheme={() => chooseTheme(theme === "dark" ? "light" : "dark")} />
+      <Header
+        theme={theme}
+        onToggleTheme={() => chooseTheme(theme === "dark" ? "light" : "dark")}
+        sample={trip.sample !== undefined}
+      />
       {!online && (
-        <p
-          role="status"
-          className="border-b border-wait/40 bg-wait/10 px-4 py-2 text-center text-[13.5px] font-semibold text-wait"
-        >
+        <Notice bar role="status">
           בלי רשת · המסלול שמור על המכשיר
-        </p>
+        </Notice>
       )}
       <main ref={main} className="pb-[calc(84px+env(safe-area-inset-bottom))]">
         {route.tab === "route" && <RouteScreen />}

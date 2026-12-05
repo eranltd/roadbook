@@ -66,7 +66,8 @@ export type DayPlan = {
   needsShops?: true;
 };
 
-export type FitLevel = "green" | "yellow" | "red";
+/** How well a place suits one child. */
+export type FitLevel = "fits" | "caveat" | "noFit";
 
 export type ChildFit = { childId: string; level: FitLevel; note: string };
 

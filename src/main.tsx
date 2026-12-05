@@ -7,7 +7,7 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "./index.css";
-import { App } from "./App";
+import { App } from "./app/App";
 import { TripProvider } from "./app/TripContext";
 import { SAMPLE_TRIP } from "./data/sample/trip";
 
