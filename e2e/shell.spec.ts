@@ -89,6 +89,19 @@ test("a day has a main plan, an alternative, rain, naps, and a Sunday warning", 
   await shot(page, "day-sunday-dark");
 });
 
+test("places are ranked by named families, and a lookup stays labeled", async ({ page }) => {
+  await page.goto("/#places");
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText("פיאצה ברה");
+  await expect(page.getByText("המליצו משפחת כהן, משפחת לוי")).toBeVisible();
+  await expect(page.getByText("נבדק · לא ממשפחה").first()).toBeVisible();
+  await page.getByRole("button", { name: "עגלה", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 3, name: "גן ג'וסטי" })).toHaveCount(0);
+  await page.getByRole("button", { name: "הרים", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 3 }).first()).toHaveText("הכפר והגן באורטייזי");
+  await noHorizontalOverflow(page);
+  await shot(page, "places-ranked-dark");
+});
+
 test("offline reload keeps the shell", async ({ page, context }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "החבר לדרך" })).toBeVisible();

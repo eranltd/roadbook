@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BottomNav, Field, Header } from "./components/shell";
-import { hashFor, parseHash, type TabId } from "./lib/nav";
+import { hashFor, parseHash, type AreaId, type TabId } from "./lib/nav";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "./lib/theme";
 import { DayScreen } from "./screens/DayScreen";
 import { MoreScreen } from "./screens/MoreScreen";
@@ -10,6 +10,7 @@ import { RouteScreen } from "./screens/RouteScreen";
 export function App() {
   const [tab, setTab] = useState<TabId>(() => parseHash(window.location.hash).tab);
   const [day, setDay] = useState(() => parseHash(window.location.hash).day);
+  const [area, setArea] = useState<AreaId>(() => parseHash(window.location.hash).area);
   const [theme, setTheme] = useState<ThemeName>(() => readTheme());
   const skipFocus = useRef(true);
 
@@ -18,6 +19,7 @@ export function App() {
       const next = parseHash(window.location.hash);
       setTab(next.tab);
       setDay(next.day);
+      setArea(next.area);
     };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -36,7 +38,7 @@ export function App() {
   }, [tab]);
 
   const go = (id: TabId) => {
-    const next = hashFor(id, id === "day" ? day : 0);
+    const next = hashFor(id, id === "day" ? day : 0, area);
     if (window.location.hash === next || (next === "#day" && (window.location.hash === "" || window.location.hash === "#day"))) {
       document.getElementById("page-title")?.focus();
       setTab(id);
@@ -47,6 +49,12 @@ export function App() {
 
   const openDay = (index: number) => {
     const next = hashFor("day", index);
+    if (window.location.hash === next) return;
+    window.location.hash = next;
+  };
+
+  const openArea = (nextArea: AreaId) => {
+    const next = hashFor("places", 0, nextArea);
     if (window.location.hash === next) return;
     window.location.hash = next;
   };
@@ -66,7 +74,7 @@ export function App() {
       <main id="main" className="pb-[calc(84px+env(safe-area-inset-bottom))]">
         {tab === "route" && <RouteScreen />}
         {tab === "day" && <DayScreen day={day} onDay={openDay} />}
-        {tab === "places" && <PlacesScreen />}
+        {tab === "places" && <PlacesScreen area={area} onArea={openArea} />}
         {tab === "more" && <MoreScreen theme={theme} onTheme={chooseTheme} />}
       </main>
       <BottomNav tab={tab} onTab={go} />
