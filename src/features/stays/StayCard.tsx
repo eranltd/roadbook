@@ -1,5 +1,5 @@
 import { he } from "../../copy/he";
-import type { Amenity, AmenityState, StayOption } from "../../data/research/stays";
+import { formatUsdPerNight, type Amenity, type AmenityState, type StayOption } from "../../data/research/stays";
 import { Check, CircleQuestionMark } from "../../ui/icons";
 
 const copy = he.stays;
@@ -56,12 +56,17 @@ export function StayCard({ stay }: { stay: StayOption }) {
           <>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-num font-serif text-title leading-none text-ink" dir="ltr">
-                {stay.price.perNight}
+                {formatUsdPerNight(stay.price)}
               </span>
               <span className="text-small text-ink-2">{copy.perNight}</span>
               {stay.price.estimate && <span className="chip border border-warn/50 text-warn">{copy.estimate}</span>}
             </p>
             <p className="mt-1 text-caption text-ink-3">{stay.price.basis}</p>
+            {stay.price.original.currency === "EUR" && "rate" in stay.price && (
+              <p className="mt-0.5 text-caption text-ink-3">
+                {copy.converted(stay.price.rate.usdPerUnit.toFixed(4), dayMonthYear(stay.price.rate.date))}
+              </p>
+            )}
             <a
               href={stay.price.sourceUrl}
               target="_blank"

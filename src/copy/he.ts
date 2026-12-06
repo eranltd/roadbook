@@ -86,6 +86,7 @@ export const he = {
     estimate: "הערכה",
     noPrice: "אין מחיר",
     checked: (source: string, date: string) => `${source} · נבדק ${date}`,
+    converted: (rate: string, date: string) => `הומר מיורו לפי שער ${rate}, ${date}`,
     amenity: {
       breakfast: "ארוחת בוקר",
       kitchen: "מטבח",
