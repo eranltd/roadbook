@@ -106,17 +106,14 @@ export function PlaceCard({ place, base, kids, asOf, tone }: PlaceCardProps) {
       </ul>
 
       <p className="mt-3 text-caption text-ink-3">
-        {he.places.minAge(place.minAge)}
-        <span className="mx-1.5">·</span>
-        {he.places.stroller(place.stroller)}
-        <span className="mx-1.5">·</span>
-        {place.napNote}
-        {opening && (
-          <>
-            <span className="mx-1.5">·</span>
-            {opening}
-          </>
-        )}
+        {[
+          place.minAge !== undefined ? he.places.minAge(place.minAge) : null,
+          he.places.stroller(place.stroller),
+          place.napNote || null,
+          opening,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
 
       <NavButtons to={place.location} name={place.name} />

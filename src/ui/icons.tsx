@@ -13,6 +13,7 @@ export {
   Camera,
   Car,
   Check,
+  ChevronDown,
   ChevronLeft,
   CircleQuestionMark,
   CloudRain,

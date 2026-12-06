@@ -658,3 +658,21 @@
     transition: none;
   }
 }
+
+/* the setup sheet rises from the bottom; a fade only with reduced motion */
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.sheet-in {
+  animation: sheet-in 320ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

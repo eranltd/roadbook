@@ -77,7 +77,9 @@ export function formatDuration(minutes: number): string {
 
 /** "בת 5" / "בן 3", as of a given day. */
 export function childLabel(child: Child, on: IsoDate): string {
-  return `${child.gender === "girl" ? "בת" : "בן"} ${ageOn(child.birthDate, on)}`;
+  const age = ageOn(child.birthDate, on);
+  if (child.gender === "any") return `ילד/ה בן/בת ${age}`;
+  return `${child.gender === "girl" ? "בת" : "בן"} ${age}`;
 }
 
 export function closureText(closure: Closure): string {

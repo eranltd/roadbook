@@ -1,9 +1,12 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { buildItinerary, type Itinerary } from "../domain/itinerary";
 import type { IsoDate, Trip } from "../domain/types";
+import type { TripEntry } from "../data/trips/types";
 import { readStart, writeStart } from "../lib/tripStart";
 
 type TripState = {
+  /** The open trip with its route, stays and maps. */
+  entry: TripEntry;
   trip: Trip;
   itinerary: Itinerary;
   /** Move the whole trip to a new first day, or back to the trip's own start with null. */
@@ -12,13 +15,15 @@ type TripState = {
 
 const TripContext = createContext<TripState | null>(null);
 
-export function TripProvider({ trip, children }: { trip: Trip; children: ReactNode }) {
+export function TripProvider({ entry, children }: { entry: TripEntry; children: ReactNode }) {
+  const { trip } = entry;
   const [shiftedStart, setShiftedStart] = useState(() => readStart(trip.id));
   const start = shiftedStart ?? trip.start;
   const itinerary = useMemo(() => buildItinerary(trip, start), [trip, start]);
 
   const value = useMemo<TripState>(
     () => ({
+      entry,
       trip,
       itinerary,
       setStart: (next) => {
@@ -27,7 +32,7 @@ export function TripProvider({ trip, children }: { trip: Trip; children: ReactNo
         writeStart(trip.id, shift);
       },
     }),
-    [trip, itinerary],
+    [entry, trip, itinerary],
   );
 
   return <TripContext.Provider value={value}>{children}</TripContext.Provider>;

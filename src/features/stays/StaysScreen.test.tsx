@@ -1,8 +1,13 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { he } from "../../copy/he";
 import { AREAS } from "../../data/research/stays";
+import { SAMPLE_TRIP } from "../../data/sample/trip";
+import { renderWithTrip } from "../../test/renderWithTrip";
 import { StaysScreen } from "./StaysScreen";
+
+const render = (ui: ReactElement) => renderWithTrip(ui, SAMPLE_TRIP);
 
 describe("StaysScreen", () => {
   it("shows the area from the URL, falling back to the first", () => {

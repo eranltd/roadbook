@@ -47,6 +47,39 @@ const LAYERS = {
     peaks: false,
   },
   dolomites: { roads: "trunk|primary|secondary|tertiary", water: '["natural"="water"]', river: "river", peaks: true },
+  austria: {
+    roads: "motorway",
+    // only the motorways the trip drives: a whole-country motorway query times out on public Overpass
+    roadTags: '["ref"~"^(A 1|A 10|A 9|A 4|M1|M7|M0)$"]',
+    water: '["natural"="water"]["water"="lake"]',
+    river: "river",
+    rivers: ["Donau", "Duna", "Enns", "Salzach", "Traun"],
+    lakes: ["Balaton", "Hallstätter See", "Traunsee", "Attersee", "Neusiedler See", "Fertő tó"],
+    tolerance: 1.5,
+    minorWidth: 1.2,
+    peaks: false,
+  },
+  balaton: {
+    roads: "trunk|primary|secondary|tertiary",
+    water: '["natural"="water"]',
+    river: "river",
+    lakes: ["Balaton"],
+    peaks: false,
+  },
+  salzkammergut: {
+    roads: "trunk|primary|secondary|tertiary|unclassified",
+    water: '["natural"="water"]',
+    river: "river",
+    lakes: ["Hallstätter See", "Grundlsee", "Altausseer See"],
+    peaks: true,
+  },
+  budapest: {
+    roads: "trunk|primary|secondary|tertiary",
+    water: null,
+    river: "river",
+    riverWidth: 6,
+    peaks: false,
+  },
 };
 
 async function overpass(name, query) {
@@ -228,7 +261,7 @@ for (const [name, frame] of Object.entries(FRAMES)) {
 
   const roads = await overpass(
     `${name}-roads`,
-    `[out:json][timeout:90];way["highway"~"^(${layer.roads})$"]${area};out geom qt;`,
+    `[out:json][timeout:90];way["highway"~"^(${layer.roads})$"]${layer.roadTags ?? ""}${area};out geom qt;`,
   );
   const major = new Set(["motorway", "trunk", "primary"]);
   const roadLines = (want) =>
@@ -292,7 +325,7 @@ for (const [name, frame] of Object.entries(FRAMES)) {
         xy,
         tolerance,
       ),
-      width: name === "verona" ? 0.9 : 0.7,
+      width: layer.minorWidth ?? (name === "verona" ? 0.9 : 0.7),
     },
     {
       d: pathOf(
@@ -307,7 +340,7 @@ for (const [name, frame] of Object.entries(FRAMES)) {
   const wet = svg(frame.width, height, [
     { d: lakeFill, fill: 0.4 },
     { d: pathOf(shores, xy, tolerance), width: 1.4 },
-    { d: pathOf(rivers, xy, tolerance), width: name === "verona" ? 5 : 1.2 },
+    { d: pathOf(rivers, xy, tolerance), width: layer.riverWidth ?? (name === "verona" ? 5 : 1.2) },
   ]);
   for (const [suffix, content] of [
     ["land", land],
