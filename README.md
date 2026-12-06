@@ -1,5 +1,7 @@
 # Roadbook
 
+**Live app:** https://eranltd.github.io/roadbook/ (password protected; add it to your iPhone home screen from Safari)
+
 החבר לדרך שמכיר את המקום. אפליקציית טיול משפחתית בעברית, מימין לשמאל, שעובדת גם בלי רשת.
 
 Beachhead: Israeli families on self-drive trips in Europe. AI organizes family recommendations into a plan. It does not invent places.
