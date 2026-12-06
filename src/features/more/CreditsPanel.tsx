@@ -46,7 +46,17 @@ export function CreditsPanel() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-caption text-ink-3">{credits.icons}</p>
+      <p className="mt-3 text-caption text-ink-3">
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-3"
+        >
+          {credits.maps}
+        </a>
+      </p>
+      <p className="mt-1 text-caption text-ink-3">{credits.icons}</p>
     </Section>
   );
 }

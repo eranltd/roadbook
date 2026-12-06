@@ -11,3 +11,6 @@ e2e/screenshots
 # Impeccable working files (surface briefs are committed)
 .impeccable/review/
 .impeccable/mocks/
+
+# raw Overpass answers for npm run maps
+scripts/maps/.cache/

@@ -122,6 +122,25 @@ test("the route is one table, and each area opens its stays to compare", async (
   await shot(page, testInfo, "stays-garda-light");
 });
 
+test("each area's map has a numbered pin per place, and a pin marks its card", async ({ page }) => {
+  for (const area of AREAS) {
+    await page.goto(`/#stays/${area.id}`);
+    const map = page.getByRole("group", { name: he.stays.map.label(area.name) });
+    const pins = map.getByRole("button");
+    await expect(pins).toHaveCount(area.stays.length);
+    await expectNoHorizontalOverflow(page);
+  }
+
+  const garda = AREAS[1];
+  const second = garda?.stays[1];
+  if (!garda || !second) throw new Error("the route needs a second area with two places");
+  await page.goto(`/#stays/${garda.id}`);
+  const pin = page.getByRole("button", { name: he.stays.map.pin(2, second.name, second.coords.approximate === true) });
+  await pin.click();
+  await expect(page.locator(`#stay-${second.id}`)).toHaveClass(/stay-highlight/);
+  await expect(page.locator(`#stay-${second.id}`)).toBeInViewport();
+});
+
 test("a day has a main plan, a fallback, rain, naps, and a holiday warning", async ({ page }, testInfo) => {
   const [first, second] = SAMPLE_TRIP.days;
   if (!first || !second) throw new Error("the sample trip needs two days");

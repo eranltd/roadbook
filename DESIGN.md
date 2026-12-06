@@ -142,6 +142,19 @@ Cards 1.25rem, tiles and inputs 0.875rem, chips and buttons fully round. The loc
 - **Lock screen:** an invitation card: inset hairline frame (an outline, not a nested box), arched photo,
   handwritten welcome, bold title, a hairline rule with the lock.
 
+## Maps
+
+A sense of place without a tile server: `npm run maps` (scripts/maps/build-maps.mjs) draws one-colour line
+SVGs per frame (region, Verona, Garda, Dolomites) from OpenStreetMap via Overpass (© OpenStreetMap
+contributors, ODbL), clipped, merged and simplified. The app paints them through CSS masks in theme colours
+(water sage, land ink-3), so one file serves both themes.
+
+- **Backdrop:** the frame for the current screen, blurred, 11–16% opacity, faded at the edges, drifting slower
+  than the page (off with reduced motion). Decorative (`aria-hidden`); cards stay opaque above it.
+- **Route map:** the route drawn in sage ink (stroke-dashoffset), Gveret Levin labels with the nights.
+- **Stays map:** numbered sage pins (numbers match the table, 44px tap area) that mark and scroll to the
+  card; dashed pins are village-level locations; landmarks are quiet grey dots.
+
 ## Motion
 
 - Entrances ease out (`cubic-bezier(0.16, 1, 0.3, 1)`); exits ease in and run faster.

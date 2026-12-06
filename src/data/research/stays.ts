@@ -86,6 +86,11 @@ export type StayOption = {
   kind: "hotel" | "house" | "resort";
   /** Town and street or neighbourhood. */
   location: string;
+  /**
+   * Where the pin goes. From OpenStreetMap (Nominatim, ODbL): the hotel itself where OSM has it.
+   * `approximate` means only the village is known (holiday rentals hide their exact address until booking).
+   */
+  coords: { lat: number; lng: number; approximate?: true };
   url: string;
   price: PriceInfo | null;
   /** Why there is no price, when there is none. */
@@ -127,6 +132,7 @@ export const AREAS: Area[] = [
         name: "Hotel Giulietta e Romeo",
         kind: "hotel",
         location: "ורונה, העיר העתיקה · Vicolo Tre Marchetti 3",
+        coords: { lat: 45.4402218, lng: 10.994694 },
         url: "https://www.giuliettaeromeo.it/en",
         price: {
           original: { currency: "USD", amount: 312, to: 820, nights: 1 },
@@ -154,6 +160,7 @@ export const AREAS: Area[] = [
         name: "Hotel Mastino",
         kind: "hotel",
         location: "ורונה, ליד פיאצה ברה · Corso Porta Nuova 16",
+        coords: { lat: 45.4372194, lng: 10.9907925 },
         url: "https://hotelmastino.it/en/room/quadruple-room/",
         price: {
           original: { currency: "EUR", amount: 164, to: 268, nights: 1 },
@@ -181,6 +188,7 @@ export const AREAS: Area[] = [
         name: "Hotel Europa",
         kind: "hotel",
         location: "ורונה, העיר העתיקה · Via Roma 8",
+        coords: { lat: 45.4388598, lng: 10.9905771 },
         url: "https://www.veronahoteleuropa.com/en/rooms/index.html",
         price: {
           original: { currency: "EUR", amount: 151, to: 347, nights: 1 },
@@ -216,6 +224,7 @@ export const AREAS: Area[] = [
         name: "Hotel Sole Relax & Panorama",
         kind: "hotel",
         location: "ריווה דל גארדה, מרכז, על האגם",
+        coords: { lat: 45.8844233, lng: 10.8399603 },
         url: "https://www.hotelsoleriva.it/en/",
         price: {
           original: { currency: "USD", amount: 375, nights: 1 },
@@ -243,6 +252,7 @@ export const AREAS: Area[] = [
         name: "Grand Hotel Riva",
         kind: "hotel",
         location: "ריווה דל גארדה, מרכז · Piazza Garibaldi 10",
+        coords: { lat: 45.8852342, lng: 10.8424915 },
         url: "https://www.grandhotelriva.it/en/",
         price: {
           original: { currency: "EUR", amount: 1103, nights: 3 },
@@ -270,6 +280,7 @@ export const AREAS: Area[] = [
         name: "Du Lac et Du Parc Grand Resort",
         kind: "resort",
         location: "ריווה דל גארדה, על האגם, מזרחית למרכז",
+        coords: { lat: 45.882238, lng: 10.8528287 },
         url: "https://dulacetduparc.com/en/resort-overview/",
         price: null,
         noPrice: "מנוע ההזמנה לא הציע חדר ל־2+2 ל־14–17.8.2027 (נבדק 5.12.2026). לשאול את המלון על קוטג׳.",
@@ -298,6 +309,7 @@ export const AREAS: Area[] = [
         name: "Transmontana",
         kind: "house",
         location: "פיה אלו שילאר (Völs am Schlern), ליד קסטלרוטו",
+        coords: { lat: 46.5177697, lng: 11.5027759, approximate: true },
         url: "https://www.airbnb.com/rooms/678174060256755574",
         price: {
           original: { currency: "USD", amount: 4847, nights: 8 },
@@ -325,6 +337,7 @@ export const AREAS: Area[] = [
         name: "House Flëures",
         kind: "house",
         location: "סלבה, ואל גארדנה",
+        coords: { lat: 46.5551877, lng: 11.7600992, approximate: true },
         url: "https://www.airbnb.com/rooms/20445096",
         price: {
           original: { currency: "USD", amount: 2772, nights: 8 },
@@ -351,6 +364,7 @@ export const AREAS: Area[] = [
         name: "Challet OS",
         kind: "house",
         location: "סן קסיאנו, אלטה באדיה",
+        coords: { lat: 46.5711429, lng: 11.9320941, approximate: true },
         url: "https://www.booking.com/hotel/it/camera-a-san-cassiano-san-cassiano3.html",
         price: {
           original: { currency: "USD", amount: 2899, nights: 8 },
@@ -377,6 +391,7 @@ export const AREAS: Area[] = [
         name: "Cyprianerhof Dolomit Resort",
         kind: "hotel",
         location: "טירס (Tiers), מול הרוזנגרטן",
+        coords: { lat: 46.4715927, lng: 11.5571182, approximate: true },
         url: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
         price: {
           original: { currency: "USD", amount: 3316, nights: 3 },

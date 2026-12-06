@@ -4,6 +4,7 @@ import { dateRange, weekdayName } from "../../copy/format";
 import { he } from "../../copy/he";
 import { AREAS } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
+import { RouteMap } from "../maps/RouteMap";
 import { ShoppingClosedNotice } from "../shared/ShoppingClosedNotice";
 
 const copy = he.route;
@@ -90,6 +91,8 @@ export function RouteScreen() {
           </tfoot>
         </table>
       </div>
+
+      <RouteMap />
 
       <a
         href={hrefFor({ tab: "stays", areaId: null })}

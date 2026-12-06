@@ -148,7 +148,7 @@
     overflow-x: hidden;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    background: var(--bg);
+    /* no background here: html paints the paper, so the place map (z-index -1) shows through */
     color: var(--ink);
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -493,4 +493,168 @@
 }
 .segmented {
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+
+/* Maps: one-colour SVGs from OpenStreetMap, painted through CSS masks so they follow the theme. */
+.map-layers {
+  position: relative;
+}
+.map-layers > span {
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+.map-fit > span {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+.map-cover > span {
+  mask-size: cover;
+  -webkit-mask-size: cover;
+}
+.map-water {
+  background-color: var(--brand);
+}
+.map-land {
+  background-color: var(--ink-3);
+}
+.map-strong .map-water {
+  opacity: 0.6;
+}
+.map-strong .map-land {
+  opacity: 0.32;
+}
+
+/* the faint place behind every screen: blurred, low, faded at the edges; cards stay opaque above it */
+.place-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, var(--ink) 18%, var(--ink) 78%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--ink) 18%, var(--ink) 78%, transparent);
+}
+.place-backdrop-drift {
+  position: absolute;
+  inset: -4% -6% -12%;
+  filter: blur(1.5px);
+  will-change: transform;
+}
+.place-backdrop .map-water {
+  opacity: 0.16;
+}
+.place-backdrop .map-land {
+  opacity: 0.11;
+}
+@keyframes map-in {
+  from {
+    opacity: 0;
+  }
+}
+.map-fade {
+  animation: map-in 600ms var(--ease-out) both;
+}
+
+/* the route, drawn like ink from Verona onwards */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1800ms cubic-bezier(0.45, 0, 0.2, 1) 300ms forwards;
+}
+
+/* stays map: landmarks are quiet dots, places are numbered sage pins (44px to tap) */
+.map-sight,
+.map-true-spot,
+.map-pin {
+  position: absolute;
+  translate: -50% -50%;
+}
+.map-sight {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  translate: -0.1875rem -50%;
+  font-size: var(--text-caption);
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+[dir="rtl"] .map-sight {
+  translate: 0.1875rem -50%;
+}
+.map-sight-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--ink-3);
+}
+.map-sight-name {
+  text-shadow:
+    0 0 3px var(--surface),
+    0 0 3px var(--surface),
+    0 0 6px var(--surface);
+}
+.map-true-spot {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--brand);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: scale var(--t-state) var(--ease-out);
+}
+.map-pin::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+.map-pin[data-approximate] {
+  background: var(--surface);
+  color: var(--brand);
+  border: 2px dashed var(--brand);
+}
+.map-pin[data-selected] {
+  scale: 1.18;
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.stay-highlight {
+  border-color: var(--brand);
+  box-shadow:
+    0 0 0 2px var(--brand),
+    var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .map-fade {
+    animation-duration: 160ms;
+  }
+  .map-pin {
+    transition: none;
+  }
 }
