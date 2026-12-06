@@ -75,7 +75,7 @@ export function RouteScreen() {
                   </span>
                 </th>
                 <td className="px-2 py-4 text-center">
-                  <span className="font-num font-serif text-title leading-none text-brand">{area.nights}</span>
+                  <span className="font-num text-title font-semibold leading-none text-brand">{area.nights}</span>
                 </td>
                 <td className="px-4 py-4 text-small text-ink-2">{area.reason}</td>
               </tr>

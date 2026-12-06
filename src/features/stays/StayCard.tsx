@@ -55,7 +55,7 @@ export function StayCard({ stay }: { stay: StayOption }) {
         {stay.price ? (
           <>
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-num font-serif text-title leading-none text-ink" dir="ltr">
+              <span className="font-num text-title font-semibold leading-none text-ink" dir="ltr">
                 {formatUsdPerNight(stay.price)}
               </span>
               <span className="text-small text-ink-2">{copy.perNight}</span>

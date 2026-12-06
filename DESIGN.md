@@ -19,14 +19,14 @@ colors:
   evening-sage: "oklch(0.8 0.06 150)"
 typography:
   display:
-    fontFamily: "Frank Ruhl Libre, Georgia, serif"
+    fontFamily: "Assistant, system-ui, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.15
   headline:
-    fontFamily: "Frank Ruhl Libre, Georgia, serif"
+    fontFamily: "Assistant, system-ui, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.2
   body:
     fontFamily: "Assistant, system-ui, sans-serif"
@@ -76,7 +76,7 @@ Source of truth for the values: `src/index.css`. Written December 2026.
 
 **Creative North Star: "The Invitation Card"** _(chosen by the autonomous run; confirm or rename)_
 
-Calm white paper, thin hairlines, a serif voice and one handwritten line per screen, like a wedding invitation
+Calm white paper, thin hairlines, one typeface throughout and one handwritten line per screen, like a wedding invitation
 for a family trip. The job is decisions, not browsing: short tables, one clear pick, every fact with its source.
 Impeccable Operate mode: fixed rem steps, standard controls, motion that explains state.
 
@@ -86,7 +86,7 @@ Impeccable Operate mode: fixed rem steps, standard controls, motion that explain
   shadow.
 - One accent, sage: the Dolomite meadows and Garda's olive groves. Dusty rose is the wedding cliché and gold
   cannot carry text at 4.5:1.
-- Frank Ruhl Libre headings, Assistant body, Gveret Levin handwriting for one short line per screen.
+- Assistant for headings and body (hierarchy from weight and size), Gveret Levin handwriting for one short line per screen.
 - Tables for comparison, cards for detail; never a card inside a card.
 - Light is the main theme; "evening" (dark) is a composed deep-ink variant, kept because tokens are roles.
 
@@ -103,14 +103,16 @@ Impeccable Operate mode: fixed rem steps, standard controls, motion that explain
 
 ## Typography
 
-- **Display** Frank Ruhl Libre 500, 2.25rem: screen titles.
-- **Headline** Frank Ruhl Libre 500, 1.5rem: card titles, place names, area names.
+- **Display** Assistant 700, 2.25rem / 1.15: screen titles.
+- **Headline** Assistant 600, 1.5rem / 1.2: card titles, place names, area names. No tracking: negative
+  letter-spacing crowds Hebrew.
+- **Figures** (nights, prices) Assistant 600 at the title size, tabular.
 - **Body** Assistant 400, 17px / 1.6; secondary text 15px; labels 13px.
 - **Script** Gveret Levin 400, 2.5rem (`text-script`): one line per screen (the start of the route, the area and
   its nights, the lock greeting, the day name). Its digits read like letters, so numbers inside it fall back to
-  the serif.
+  Assistant.
 
-All three are OFL-1.1, self-hosted as subsets made by `npm run fonts` (Hebrew plus basic Latin, about 68 KB in
+Both are OFL-1.1, self-hosted as subsets made by `npm run fonts` (Hebrew plus basic Latin, about 29 KB in
 all, precached). Numbers use tabular figures and run LTR inside RTL text.
 
 ## Layout
@@ -138,7 +140,7 @@ Cards 1.25rem, tiles and inputs 0.875rem, chips and buttons fully round. The loc
   demand, a link to the place's own site.
 - **Buttons:** sage fill, white text, fully round, 3rem; secondary outlined with a hairline.
 - **Lock screen:** an invitation card: inset hairline frame (an outline, not a nested box), arched photo,
-  handwritten welcome, serif title, a hairline rule with the lock.
+  handwritten welcome, bold title, a hairline rule with the lock.
 
 ## Motion
 

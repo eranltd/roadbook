@@ -1,26 +1,12 @@
 /* Roadbook design system: a calm white invitation. White paper with a breath of sage, hairlines instead of
    shadows, deep green-charcoal ink, and one muted accent, sage (the Dolomite meadows and Garda's olive groves;
-   dusty rose is the wedding cliche and gold cannot carry text at 4.5:1). Headings are Frank Ruhl Libre, body
-   text Assistant, and Gveret Levin's handwriting appears only as a few short accents. Light is the main theme;
+   dusty rose is the wedding cliche and gold cannot carry text at 4.5:1). Headings and body
+   are both Assistant (hierarchy from weight and size), and Gveret Levin's handwriting appears only as a few short accents. Light is the main theme;
    "evening" (data-theme="dark") is a composed deep-ink variant for reading in a dark room. Colours are OKLCH
    roles; components use the semantic Tailwind names below, never raw colours. DESIGN.md documents the system. */
 
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Frank Ruhl Libre";
-  src: url("./assets/fonts/serif-hebrew.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
-}
-@font-face {
-  font-family: "Frank Ruhl Libre";
-  src: url("./assets/fonts/serif-latin.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-201E, U+2026, U+2192, U+20AC;
-}
 @font-face {
   font-family: "Assistant";
   src: url("./assets/fonts/sans-hebrew.woff2") format("woff2");
@@ -132,8 +118,7 @@
   --radius-tile: var(--r-tile);
   --radius-chip: var(--r-chip);
   --font-sans: "Assistant", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", sans-serif;
-  --font-serif: "Frank Ruhl Libre", "Noto Serif Hebrew", "Times New Roman", serif;
-  --font-hand: "Gveret Levin", "Frank Ruhl Libre", cursive;
+  --font-hand: "Gveret Levin", "Assistant", cursive;
 }
 
 /* The type scale: fixed rem steps at about 1.2. Assistant runs small, so body text is 17px. */
@@ -210,12 +195,17 @@
 }
 
 @layer components {
-  /* headlines: the serif, at a calm weight; Hebrew needs the open line height */
+  /* headlines: the same face as the body, set apart by weight and size; Hebrew needs the open line height
+     and no tracking (negative tracking crowds Hebrew letters) */
   .headline {
-    font-family: var(--font-serif);
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 600;
     letter-spacing: 0;
     line-height: 1.2;
+  }
+  .headline.text-display {
+    font-weight: 700;
+    line-height: 1.15;
   }
   /* handwriting: a few short accents only (greetings, day names, notes, the lock screen) */
   .hand {

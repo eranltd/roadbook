@@ -16,13 +16,13 @@ its source and date. Constraint: Hebrew RTL, offline, AA, reduced motion, ADHD-f
 THESIS: Choosing should feel like reading an invitation, not a booking site. One table, one pick, one line of
 why; refuses the category default of endless listing grids, star ratings and urgency badges.
 
-OWN-WORLD: Calm white paper with hairlines, one sage accent, Frank Ruhl Libre headings, Assistant body, and a
+OWN-WORLD: Calm white paper with hairlines, one sage accent, Assistant headings and body, and a
 single Gveret Levin handwritten line per screen.
 
 STORY: Parents see the route as three rows (where, how many nights, why), tap an area, compare 3–4 real stays in
 a three-column table, and open the one card they care about.
 
-FIRST VIEWPORT: Serif title and dates; the handwritten "starting in Verona"; the route table with nights set
+FIRST VIEWPORT: Bold title and dates; the handwritten "starting in Verona"; the route table with nights set
 large in sage; a button to the stays.
 
 FORM: native mobile app, bottom tabs, tables of at most three columns, cards for detail. seed: none (unavailable)

@@ -1,11 +1,11 @@
-"""Subset the app's three OFL fonts into small woff2 files in src/assets/fonts.
+"""Subset the app's two OFL fonts into small woff2 files in src/assets/fonts.
 
     python3 -m venv .venv && .venv/bin/pip install fonttools brotli
     .venv/bin/python scripts/subset-fonts.py
 
 Sources are the Fontsource packages in node_modules (devDependencies). Each family keeps only the scripts and
 weights the app uses: Hebrew, plus basic Latin and punctuation for names like "Verona" and flight numbers. The
-handwriting face is Hebrew only (its digits read like letters, so numbers stay in the serif); it is used for a few short accents.
+handwriting face is Hebrew only (its digits read like letters, so numbers stay in Assistant); it is used for a few short accents.
 """
 
 from pathlib import Path
@@ -23,8 +23,6 @@ LATIN = "U+0020-007E,U+00AB,U+00BB,U+2190,U+00A0,U+00B7,U+00D7,U+2013-2014,U+201
 
 JOBS = [
     # (source, output, unicodes, weight range to keep or None for a static face)
-    (NM / "@fontsource-variable/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-wght-normal.woff2", "serif-hebrew.woff2", HEBREW, (400, 600)),
-    (NM / "@fontsource-variable/frank-ruhl-libre/files/frank-ruhl-libre-latin-wght-normal.woff2", "serif-latin.woff2", LATIN, (400, 600)),
     (NM / "@fontsource-variable/assistant/files/assistant-hebrew-wght-normal.woff2", "sans-hebrew.woff2", HEBREW, (300, 700)),
     (NM / "@fontsource-variable/assistant/files/assistant-latin-wght-normal.woff2", "sans-latin.woff2", LATIN, (300, 700)),
     (NM / "@fontsource/gveret-levin/files/gveret-levin-hebrew-400-normal.woff2", "hand-hebrew.woff2", HEBREW, None),
