@@ -6,8 +6,8 @@ export const THEME_KEY = "rb-theme";
 
 /** The canvas colour of each theme, for the browser chrome (theme-color) and the manifest. */
 export const THEME_COLOR: Record<ThemeName, string> = {
-  light: "#f4f7f2",
-  dark: "#10171e",
+  light: "#f9fbf8",
+  dark: "#141a16",
 };
 
 /** Anything other than an explicit "dark" stays on the light default. */

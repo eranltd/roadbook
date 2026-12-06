@@ -49,15 +49,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Fonts: only the upright Latin and Hebrew woff2 files; the other scripts never appear in a Hebrew trip.
+        // Fonts: our own subsets (scripts/subset-fonts.py), Hebrew and Latin only, about 68 KB for all three faces.
         // Photos: the AVIF files are precached (every iPhone the app supports decodes AVIF, about 280 KB for all
         // of them); the WebP fallbacks are fetched and cached only by a browser that asks for them.
-        globPatterns: [
-          "**/*.{js,css,html,svg,png,webmanifest}",
-          "**/*-{latin,hebrew}-wght-normal-*.woff2",
-          "photos/*.avif",
-        ],
-        globIgnores: ["**/*-latin-ext-*"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}", "assets/*.woff2", "photos/*.avif"],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.includes("/photos/") && url.pathname.endsWith(".webp"),

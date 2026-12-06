@@ -5,29 +5,26 @@ primary_target: "src/app/App.tsx"
 related_targets: ["src/app/Gate.tsx"]
 ---
 
-# Surface: the Roadbook app shell (route, day, places, more, lock)
+# Surface: the Roadbook app shell (route, stays, day, places, more, lock)
 
-Scope: the whole PWA, Operate mode. Audience: Israeli parents on a self-drive family trip, phone in hand.
-Job: today's plan, its fallbacks, naps, and family-recommended places. Proof: named sources, real photos of the
-real places. Constraint: Hebrew RTL, offline, AA, reduced motion.
+Scope: the whole PWA, Operate mode. Audience: Israeli parents planning a self-drive family trip, phone in hand,
+often tired and distracted. Job: decide the route and where to sleep, fast. Proof: real places, every price with
+its source and date. Constraint: Hebrew RTL, offline, AA, reduced motion, ADHD-friendly (short, scannable).
 
 ## Direction contract
 
-THESIS: The trip is a place, not a dashboard. Every screen is anchored in the landscape it describes; refuses the
-category default of stat tiles, metric heroes and a neutral card grid.
+THESIS: Choosing should feel like reading an invitation, not a booking site. One table, one pick, one line of
+why; refuses the category default of endless listing grids, star ratings and urgency badges.
 
-OWN-WORLD: Sunlit Italian summer. Pale Verona limestone ground, slate-blue ink, Garda lake teal as the action
-colour, and one hue per base (Verona marble rose, Garda teal, Dolomites meadow green) carried by dots, the day
-rail and the route ribbon. Soft rounded cards with offset shadows, pill chips, one rounded Hebrew face (Rubik).
+OWN-WORLD: Calm white paper with hairlines, one sage accent, Frank Ruhl Libre headings, Assistant body, and a
+single Gveret Levin handwritten line per screen.
 
-STORY: Parents see where they are going and recognise it, pick a day, see the plan and its fallbacks, then
-trust a place because a named family recommended it.
+STORY: Parents see the route as three rows (where, how many nights, why), tap an area, compare 3–4 real stays in
+a three-column table, and open the one card they care about.
 
-FIRST VIEWPORT: Header with mark and theme toggle; a two-line headline; the trip card opens with the route
-ribbon: three destination photos in order, joined by a coloured line, each with its dates. Primary action:
-tapping a base or a day.
+FIRST VIEWPORT: Serif title and dates; the handwritten "starting in Verona"; the route table with nights set
+large in sage; a button to the stays.
 
-FORM: native mobile app with a photo-led route ribbon as the signature move (first on the list: app shell with
-bottom tabs). seed: none (unavailable)
+FORM: native mobile app, bottom tabs, tables of at most three columns, cards for detail. seed: none (unavailable)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

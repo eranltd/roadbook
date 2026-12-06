@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../public/icons");
 
-// The mark from src/app/shell/Logo.tsx: a white pin on a road, on Garda teal (the light theme's --brand).
-const TEAL = "#00727d";
+// The mark from src/app/shell/Logo.tsx: a white pin on a road, on sage (the light theme's --brand).
+const TEAL = "#47634c";
 const WHITE = "#fefdfb";
 
 function svg(size, inset) {

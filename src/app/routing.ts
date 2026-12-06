@@ -5,12 +5,14 @@ import { useSyncExternalStore } from "react";
  * link and an offline start all land on the same screen.
  */
 
-export const TABS = ["route", "day", "places", "more"] as const;
+export const TABS = ["route", "stays", "day", "places", "more"] as const;
 
 export type TabId = (typeof TABS)[number];
 
 export type Route =
   | { tab: "route" }
+  /** `areaId` comes straight from the URL; the stays screen checks it against its areas. */
+  | { tab: "stays"; areaId: string | null }
   | { tab: "day"; day: number }
   /** `baseId` comes straight from the URL; the places screen checks it against the trip. */
   | { tab: "places"; baseId: string | null }
@@ -40,6 +42,8 @@ export function parseRoute(hash: string): Route {
     }
     case "places":
       return { tab, baseId: param || null };
+    case "stays":
+      return { tab, areaId: param || null };
     default:
       return { tab };
   }
@@ -51,6 +55,8 @@ export function hrefFor(route: Route): string {
       return route.day > 0 ? `#day/${route.day}` : "#day";
     case "places":
       return route.baseId ? `#places/${encodeURIComponent(route.baseId)}` : "#places";
+    case "stays":
+      return route.areaId ? `#stays/${encodeURIComponent(route.areaId)}` : "#stays";
     default:
       return `#${route.tab}`;
   }

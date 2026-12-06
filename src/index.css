@@ -1,75 +1,113 @@
-/* Roadbook design system: a sunlit Italian summer. Pale Dolomite-limestone ground (a breath of meadow green, not cream), slate ink, Garda teal for actions, and
-   one colour per base (Verona rose, Garda teal, Dolomites green). Light is the default (:root); dark is the evening
-   theme (data-theme="dark"), composed rather than inverted. Colours are OKLCH roles; components use the semantic
-   Tailwind names below (bg-surface, text-ink-2, text-brand ...), never raw colours. DESIGN.md documents the system. */
+/* Roadbook design system: a calm white invitation. White paper with a breath of sage, hairlines instead of
+   shadows, deep green-charcoal ink, and one muted accent, sage (the Dolomite meadows and Garda's olive groves;
+   dusty rose is the wedding cliche and gold cannot carry text at 4.5:1). Headings are Frank Ruhl Libre, body
+   text Assistant, and Gveret Levin's handwriting appears only as a few short accents. Light is the main theme;
+   "evening" (data-theme="dark") is a composed deep-ink variant for reading in a dark room. Colours are OKLCH
+   roles; components use the semantic Tailwind names below, never raw colours. DESIGN.md documents the system. */
 
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Frank Ruhl Libre";
+  src: url("./assets/fonts/serif-hebrew.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Frank Ruhl Libre";
+  src: url("./assets/fonts/serif-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-201E, U+2026, U+2192, U+20AC;
+}
+@font-face {
+  font-family: "Assistant";
+  src: url("./assets/fonts/sans-hebrew.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant";
+  src: url("./assets/fonts/sans-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+00D7, U+2013-2014, U+2018-201E, U+2026, U+2192, U+20AC;
+}
+@font-face {
+  font-family: "Gveret Levin";
+  src: url("./assets/fonts/hand-hebrew.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+2013-2014, U+2018-201E, U+2026;
+}
+
 :root {
   color-scheme: light;
-  --bg: oklch(0.972 0.006 130);
-  --surface: oklch(0.995 0.002 130);
-  --surface-2: oklch(0.95 0.007 130);
-  --surface-3: oklch(0.92 0.009 130);
-  --line: oklch(0.27 0.025 250 / 0.08);
-  --line-2: oklch(0.27 0.025 250 / 0.14);
-  --line-3: oklch(0.27 0.025 250 / 0.26);
-  --ink: oklch(0.27 0.025 250);
-  --ink-2: oklch(0.43 0.022 250);
-  --ink-3: oklch(0.52 0.018 250);
-  /* actions: Garda teal; text on a filled action */
-  --brand: oklch(0.5 0.095 205);
-  --brand-soft: oklch(0.5 0.095 205 / 0.1);
-  --on-brand: oklch(0.995 0.002 130);
-  /* one hue per base, for dots, the day rail and the route ribbon */
-  --base-1: oklch(0.52 0.13 15);
-  --base-2: oklch(0.5 0.095 205);
-  --base-3: oklch(0.5 0.11 150);
-  /* status */
-  --ok: oklch(0.5 0.12 150);
-  --bad: oklch(0.53 0.17 25);
-  --warn: oklch(0.52 0.13 50);
-  /* family recommendations: warm sun */
-  --people: oklch(0.49 0.12 70);
-  --r-card: 1.375rem;
-  --r-tile: 1rem;
+  --bg: oklch(0.985 0.004 135);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.006 135);
+  --surface-3: oklch(0.93 0.008 135);
+  --line: oklch(0.27 0.012 160 / 0.1);
+  --line-2: oklch(0.27 0.012 160 / 0.16);
+  --line-3: oklch(0.27 0.012 160 / 0.3);
+  --ink: oklch(0.27 0.012 160);
+  --ink-2: oklch(0.44 0.012 160);
+  --ink-3: oklch(0.53 0.01 160);
+  /* the one accent: sage */
+  --brand: oklch(0.49 0.05 150);
+  --brand-soft: oklch(0.49 0.05 150 / 0.09);
+  --on-brand: oklch(1 0 0);
+  /* one quiet hue per base, for dots and the route line */
+  --base-1: oklch(0.5 0.08 15);
+  --base-2: oklch(0.48 0.06 205);
+  --base-3: oklch(0.48 0.07 135);
+  /* status: booked (sage), to book (muted gold), a problem */
+  --ok: oklch(0.49 0.05 150);
+  --warn: oklch(0.5 0.085 75);
+  --bad: oklch(0.5 0.13 25);
+  /* family recommendations */
+  --people: oklch(0.5 0.085 75);
+  --r-card: 1.25rem;
+  --r-tile: 0.875rem;
   --r-chip: 999px;
-  /* soft depth: a contact shadow and an ambient one, both offset downward */
-  --shadow-card: 0 1px 2px oklch(0.27 0.03 250 / 0.06), 0 10px 28px -14px oklch(0.27 0.04 250 / 0.22);
-  --shadow-lift: 0 2px 4px oklch(0.27 0.03 250 / 0.08), 0 18px 40px -18px oklch(0.27 0.04 250 / 0.32);
-  --scrim: oklch(0.2 0.02 250 / 0.62);
+  /* paper barely lifts off the table: the hairline does the work */
+  --shadow-card: 0 1px 2px oklch(0.27 0.012 160 / 0.04), 0 12px 32px -24px oklch(0.27 0.012 160 / 0.18);
+  --shadow-lift: 0 2px 6px oklch(0.27 0.012 160 / 0.06), 0 20px 44px -26px oklch(0.27 0.012 160 / 0.26);
+  --scrim: oklch(0.2 0.01 160 / 0.55);
   /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --t-state: 180ms;
-  --t-view: 360ms;
+  --t-state: 200ms;
+  --t-view: 480ms;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: oklch(0.2 0.018 250);
-  --surface: oklch(0.245 0.02 250);
-  --surface-2: oklch(0.29 0.02 250);
-  --surface-3: oklch(0.33 0.02 250);
-  --line: oklch(0.95 0.01 85 / 0.07);
-  --line-2: oklch(0.95 0.01 85 / 0.12);
-  --line-3: oklch(0.95 0.01 85 / 0.24);
-  --ink: oklch(0.95 0.008 85);
-  --ink-2: oklch(0.8 0.015 250);
-  --ink-3: oklch(0.7 0.015 250);
-  --brand: oklch(0.78 0.1 200);
-  --brand-soft: oklch(0.78 0.1 200 / 0.14);
-  --on-brand: oklch(0.2 0.018 250);
-  --base-1: oklch(0.76 0.1 15);
-  --base-2: oklch(0.78 0.1 200);
-  --base-3: oklch(0.78 0.12 150);
-  --ok: oklch(0.78 0.14 150);
-  --bad: oklch(0.72 0.15 25);
-  --warn: oklch(0.8 0.12 60);
-  --people: oklch(0.82 0.12 78);
-  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 30px -16px oklch(0.05 0.02 250 / 0.7);
-  --shadow-lift: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 20px 44px -18px oklch(0.05 0.02 250 / 0.85);
-  --scrim: oklch(0.12 0.02 250 / 0.66);
+  --bg: oklch(0.21 0.012 160);
+  --surface: oklch(0.245 0.012 160);
+  --surface-2: oklch(0.28 0.012 160);
+  --surface-3: oklch(0.32 0.012 160);
+  --line: oklch(0.94 0.012 95 / 0.09);
+  --line-2: oklch(0.94 0.012 95 / 0.15);
+  --line-3: oklch(0.94 0.012 95 / 0.28);
+  --ink: oklch(0.94 0.012 95);
+  --ink-2: oklch(0.8 0.012 150);
+  --ink-3: oklch(0.7 0.012 150);
+  --brand: oklch(0.8 0.06 150);
+  --brand-soft: oklch(0.8 0.06 150 / 0.12);
+  --on-brand: oklch(0.21 0.012 160);
+  --base-1: oklch(0.8 0.07 15);
+  --base-2: oklch(0.8 0.06 205);
+  --base-3: oklch(0.8 0.07 135);
+  --ok: oklch(0.8 0.06 150);
+  --warn: oklch(0.83 0.08 80);
+  --bad: oklch(0.75 0.12 25);
+  --people: oklch(0.83 0.08 80);
+  --shadow-card: 0 14px 34px -24px oklch(0.05 0.01 160 / 0.8);
+  --shadow-lift: 0 22px 46px -24px oklch(0.05 0.01 160 / 0.9);
+  --scrim: oklch(0.12 0.01 160 / 0.6);
 }
 
 @theme inline {
@@ -93,23 +131,22 @@
   --radius-card: var(--r-card);
   --radius-tile: var(--r-tile);
   --radius-chip: var(--r-chip);
-  /* One family for everything: Rubik, drawn for Hebrew and Latin together, with rounded corners that suit a
-     family app. Numbers use its tabular figures. The Latin and Hebrew files are precached, so they work offline. */
-  --font-sans:
-    "Rubik Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew",
-    sans-serif;
+  --font-sans: "Assistant", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", sans-serif;
+  --font-serif: "Frank Ruhl Libre", "Noto Serif Hebrew", "Times New Roman", serif;
+  --font-hand: "Gveret Levin", "Frank Ruhl Libre", cursive;
 }
 
-/* The type scale: fixed rem steps at about 1.2, for an app read at arm's length. */
+/* The type scale: fixed rem steps at about 1.2. Assistant runs small, so body text is 17px. */
 @theme {
   --text-caption: 0.8125rem; /* 13px */
-  --text-small: 0.875rem; /* 14px */
-  --text-body: 1rem; /* 16px */
-  --text-control: 1rem; /* 16px: inputs (no iOS zoom) */
-  --text-lead: 1.1875rem; /* 19px */
-  --text-title-sm: 1.375rem; /* 22px */
-  --text-title: 1.625rem; /* 26px */
-  --text-display: 2rem; /* 32px */
+  --text-small: 0.9375rem; /* 15px */
+  --text-body: 1.0625rem; /* 17px */
+  --text-control: 1.0625rem; /* 17px: inputs (no iOS zoom) */
+  --text-lead: 1.25rem; /* 20px */
+  --text-title-sm: 1.5rem; /* 24px */
+  --text-title: 1.75rem; /* 28px */
+  --text-display: 2.25rem; /* 36px */
+  --text-script: 2.5rem; /* 40px: the handwriting, which runs small for its size */
 }
 
 @layer base {
@@ -121,6 +158,7 @@
   }
   body {
     margin: 0;
+    font-size: var(--text-body);
     min-height: 100dvh;
     overflow-x: hidden;
     padding-left: env(safe-area-inset-left);
@@ -128,7 +166,6 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
     line-height: 1.6;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
@@ -154,7 +191,7 @@
   :focus-visible {
     outline: 2.5px solid var(--brand);
     outline-offset: 2px;
-    border-radius: 0.75rem;
+    border-radius: var(--r-tile);
   }
   button {
     cursor: pointer;
@@ -173,11 +210,33 @@
 }
 
 @layer components {
-  /* headlines: Rubik at a medium-bold weight; Hebrew needs the open line height */
+  /* headlines: the serif, at a calm weight; Hebrew needs the open line height */
   .headline {
-    font-weight: 650;
-    letter-spacing: -0.005em;
-    line-height: 1.18;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  /* handwriting: a few short accents only (greetings, day names, notes, the lock screen) */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--brand);
+  }
+  /* a hairline rule with a small sage diamond in the middle, as on an invitation card */
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--brand);
+  }
+  .rule::before,
+  .rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line-2);
   }
   .label {
     @apply text-caption font-medium text-ink-3;
@@ -186,14 +245,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* the one card: rounded, soft offset shadow, no border in light; a hairline in dark */
+  /* the one card: white paper, a hairline edge, almost no shadow */
   .card {
-    @apply relative min-w-0 rounded-card bg-surface;
+    @apply relative min-w-0 rounded-card border border-line bg-surface;
     box-shadow: var(--shadow-card);
-  }
-  :root[data-theme="dark"] .card {
-    outline: 1px solid var(--line);
-    outline-offset: -1px;
   }
   /* a row inside a card: a quiet fill, no border, no shadow, so cards never nest */
   .well {
@@ -244,7 +299,7 @@
 @keyframes screen-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
 }
 .screen-enter {
@@ -255,12 +310,32 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.985);
+    transform: translateY(8px);
   }
 }
 .rise {
-  animation: rise 420ms var(--ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 6) * 40ms);
+  animation: rise 560ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 60ms);
+}
+
+/* handwriting written in: the line is uncovered from its start (the right, in Hebrew), like ink */
+@keyframes ink {
+  from {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.4;
+  }
+}
+.ink-reveal {
+  animation: ink 1100ms cubic-bezier(0.45, 0, 0.2, 1) 200ms both;
+}
+[dir="ltr"] .ink-reveal {
+  animation-name: ink-ltr;
+}
+@keyframes ink-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
 }
 
 /* the lock screen opening: the shackle lifts, then the card rises and the screen fades out */
@@ -361,6 +436,20 @@
   }
   .screen-enter {
     animation-duration: 160ms;
+  }
+  @keyframes ink {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes ink-ltr {
+    from {
+      opacity: 0;
+    }
+  }
+  .ink-reveal {
+    animation-duration: 240ms;
+    animation-delay: 0ms;
   }
   .rise {
     animation-duration: 160ms;

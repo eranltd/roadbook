@@ -1,6 +1,7 @@
 import type { TabId } from "../app/routing";
 import type { HolidayId } from "../domain/holidays";
 import type { PlaceFilter } from "../domain/places";
+import type { Amenity, AmenityState } from "../data/research/stays";
 import type { FitLevel, Meals, StrollerAccess } from "../domain/types";
 import type { ThemeName } from "../lib/theme";
 
@@ -20,7 +21,7 @@ export const he = {
   },
   nav: {
     label: "ניווט ראשי",
-    tabs: { route: "מסלול", day: "יום", places: "מקומות", more: "עוד" } satisfies Record<TabId, string>,
+    tabs: { route: "מסלול", stays: "לינה", day: "ימים", places: "מקומות", more: "עוד" } satisfies Record<TabId, string>,
   },
   header: {
     home: "למסלול",
@@ -34,6 +35,7 @@ export const he = {
     dayFooter: "תוכנית לדוגמה, לא המלצה של משפחה.",
   },
   gate: {
+    greeting: "ברוכים הבאים",
     title: "הטיול נעול",
     sub: "הסיסמה אצל ערן.",
     label: "סיסמה",
@@ -62,17 +64,45 @@ export const he = {
     stStephen: "יום סטפנוס הקדוש",
   } satisfies Record<HolidayId, string>,
   route: {
-    line1: "החבר לדרך",
-    line2: "שמכיר את המקום",
-    sub: "המלצה עם שם. תוכנית ליום, לגשם, ולשנת הצהריים.",
+    title: "המסלול",
+    sub: "מאיפה מתחילים, באיזה סדר, וכמה לילות. לשתי בנות, 2 ו־5.",
     weekdayRange: (from: string, to: string) => `${from} עד ${to}`,
-    ribbonTitle: "הדרך",
-    ribbonSub: "שלושה בסיסים, בסדר הנסיעה. לחיצה פותחת את המקומות שלו.",
-    baseDays: (count: number) => (count === 1 ? "יום אחד" : `${count} ימים`),
-    openPlaces: (name: string) => `המקומות ב${name}`,
-    photosLine: "הצילומים מוויקישיתוף, עם קרדיט מלא בלשונית «עוד».",
-    daysTitle: "הימים",
-    daysSub: "עיקרית בכל שורה. ביום עצמו יש גם חלופה וגשם.",
+    start: "מתחילים בוורונה",
+    tableLabel: "האזורים לפי הסדר",
+    cols: { area: "אזור", nights: "לילות", why: "למה" },
+    total: (nights: number) => `סה״כ ${nights} לילות`,
+    toStays: "איפה לישון",
+    note: "המלצה, לא הזמנה. ימי הדוגמה בלשונית «ימים» עדיין בחלוקה הישנה.",
+  },
+  stays: {
+    title: "איפה לישון",
+    sub: "מקומות אמיתיים בכל אזור, זה לצד זה.",
+    area: "אזור",
+    nights: (count: number) => (count === 1 ? "לילה אחד" : `${count} לילות`),
+    quickLabel: (area: string) => `השוואה מהירה: ${area}`,
+    cols: { name: "מקום", price: "ללילה", best: "הכי טוב ל" },
+    pick: "הבחירה",
+    perNight: "ללילה",
+    estimate: "הערכה",
+    noPrice: "אין מחיר",
+    checked: (source: string, date: string) => `${source} · נבדק ${date}`,
+    amenity: {
+      breakfast: "ארוחת בוקר",
+      kitchen: "מטבח",
+      pool: "בריכה",
+      parking: "חניה",
+      familyRoom: "חדר משפחה",
+    } satisfies Record<Amenity, string>,
+    state: { yes: "יש", paid: "בתשלום", no: "אין", unlisted: "לא צוין" } satisfies Record<
+      AmenityState["state"],
+      string
+    >,
+    distance: "מרחק",
+    kids: "לילדות",
+    details: "מה בדיוק",
+    site: "לאתר",
+    disclaimer:
+      "מקומות אמיתיים, שום דבר לא הוזמן. ליד כל מחיר כתוב המקור ומתי נבדק; «הערכה» היא טווח ממגמת מחירים, לא הצעה לתאריכים. «לא צוין» אומר שהמקור לא מזכיר.",
   },
   day: {
     title: "סדר היום",
@@ -154,7 +184,7 @@ export const he = {
       intro: "הצילומים מוויקישיתוף (Wikimedia Commons), ברישיון חופשי. נחתכו והוקטנו לאפליקציה.",
       photoBy: (artist: string) => `צילום: ${artist}`,
       source: "דף הקובץ",
-      icons: "אייקונים: Lucide, ברישיון ISC. גופן: Rubik, ברישיון OFL.",
+      icons: "אייקונים: Lucide (ISC). גופנים: Frank Ruhl Libre, Assistant ו־Gveret Levin (OFL).",
     },
   },
 } as const;

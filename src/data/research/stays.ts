@@ -1,0 +1,345 @@
+/**
+ * Where to sleep: the route split into areas, and real places to stay in each, for two adults and two girls aged
+ * 2 and 5, 14–28 August 2027.
+ *
+ * These are real public places, researched from their own sites, Airbnb, Booking.com and trivago. Nothing here is
+ * a booking. Every price names where it came from and the day it was read; a range read from a price trend for
+ * another year is marked as an estimate. An amenity the source does not mention is "unlisted", never guessed.
+ */
+
+export type Amenity = "breakfast" | "kitchen" | "pool" | "parking" | "familyRoom";
+
+/** yes: the source says so · paid: available at a charge · no: the source says it is not offered · unlisted. */
+export type AmenityState = { state: "yes" | "paid" | "no" | "unlisted"; note?: string };
+
+export type PriceInfo = {
+  /** As shown, in the source's currency, e.g. "$375". */
+  perNight: string;
+  /** One short line on what the number is: room, nights, what is in it. */
+  basis: string;
+  source: string;
+  sourceUrl: string;
+  /** ISO date the price was read. */
+  checked: string;
+  /** A trend or a range, not a quote for these dates and this family. */
+  estimate: boolean;
+};
+
+export type StayOption = {
+  id: string;
+  name: string;
+  kind: "hotel" | "house" | "resort";
+  /** Town and street or neighbourhood. */
+  location: string;
+  url: string;
+  price: PriceInfo | null;
+  /** Why there is no price, when there is none. */
+  noPrice?: string;
+  amenities: Record<Amenity, AmenityState>;
+  /** Distance to the centre and to the main sights, short. */
+  distance: string;
+  kidFit: string;
+  /** The one-line verdict. */
+  tldr: string;
+  /** Short "best for" label, e.g. "הכי משתלם". */
+  bestFor: string;
+  /** The one to choose in this area, if you choose nothing else. */
+  pick?: boolean;
+};
+
+export type Area = {
+  id: string;
+  name: string;
+  nights: number;
+  reason: string;
+  stays: StayOption[];
+};
+
+/** Where the trip starts: the flight lands at Verona. */
+export const START = "ורונה (שדה התעופה VRN)";
+
+const TRIVAGO_NOTE = "מגמת מחירים לאוגוסט 2026 בחיפוש ברירת מחדל, לא ל־2+2";
+
+export const AREAS: Area[] = [
+  {
+    id: "verona",
+    name: "ורונה",
+    nights: 1,
+    reason: "ערב הנחיתה: בלי עוד נסיעה עם ילדות עייפות.",
+    stays: [
+      {
+        id: "giulietta-e-romeo",
+        name: "Hotel Giulietta e Romeo",
+        kind: "hotel",
+        location: "ורונה, העיר העתיקה · Vicolo Tre Marchetti 3",
+        url: "https://www.giuliettaeromeo.it/en",
+        price: {
+          perNight: "$312–$820",
+          basis: TRIVAGO_NOTE,
+          source: "trivago",
+          sourceUrl: "https://www.trivago.com.au/en-AU/oar/hotel-giulietta-e-romeo-verona?search=100-20160",
+          checked: "2026-12-06",
+          estimate: true,
+        },
+        amenities: {
+          breakfast: { state: "unlisted" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "unlisted" },
+          parking: { state: "yes", note: "חניון פרטי שמור" },
+          familyRoom: { state: "yes", note: "16 מ״ר, זוגית ומיטת קומותיים" },
+        },
+        distance: "ארנה 30 שניות · בית ג׳ולייטה 4 דק׳ הליכה",
+        kidFit: "חדר משפחה עם מיטת קומותיים; לול 10 אירו ללילה",
+        tldr: "הכי קרוב לארנה, עם חניון. הכי פשוט ללילה אחד.",
+        bestFor: "הכי פשוט",
+        pick: true,
+      },
+      {
+        id: "mastino",
+        name: "Hotel Mastino",
+        kind: "hotel",
+        location: "ורונה, ליד פיאצה ברה · Corso Porta Nuova 16",
+        url: "https://hotelmastino.it/en/room/quadruple-room/",
+        price: {
+          perNight: "€164–€268",
+          basis: TRIVAGO_NOTE,
+          source: "trivago",
+          sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-mastino-verona?search=100-20165",
+          checked: "2026-12-06",
+          estimate: true,
+        },
+        amenities: {
+          breakfast: { state: "unlisted" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "unlisted" },
+          parking: { state: "yes", note: "לפי בקשה" },
+          familyRoom: { state: "yes", note: "חדר לארבעה: זוגית ושתי יחיד" },
+        },
+        distance: "ליד פיאצה ברה והארנה, בכביש נוח לרכב",
+        kidFit: "ארבע מיטות אמיתיות, בלי מיטה מתקפלת",
+        tldr: "הטווח הזול מהשלושה, וארבע מיטות נפרדות.",
+        bestFor: "הכי משתלם",
+      },
+      {
+        id: "europa-verona",
+        name: "Hotel Europa",
+        kind: "hotel",
+        location: "ורונה, העיר העתיקה · Via Roma 8",
+        url: "https://www.veronahoteleuropa.com/en/rooms/index.html",
+        price: {
+          perNight: "€151–€347",
+          basis: TRIVAGO_NOTE,
+          source: "trivago",
+          sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-europa-verona?search=100-20158",
+          checked: "2026-12-06",
+          estimate: true,
+        },
+        amenities: {
+          breakfast: { state: "unlisted" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "unlisted" },
+          parking: { state: "paid", note: "חניון מקורה צמוד, 27 אירו ליום" },
+          familyRoom: { state: "yes", note: "שני חדרים מחוברים" },
+        },
+        distance: "200 מ׳ מהארנה",
+        kidFit: "שני חדרים מחוברים: ההורים ערים כשהבנות ישנות",
+        tldr: "שני חדרים בלילה אחד, וחניה צמודה.",
+        bestFor: "הכי הרבה פרטיות",
+      },
+    ],
+  },
+  {
+    id: "garda",
+    name: "אגם גארדה (ריווה)",
+    nights: 3,
+    reason: "טיילת שטוחה לעגלה, חופים וגנים. שלושה לילות לפני שהחום מתיש.",
+    stays: [
+      {
+        id: "hotel-sole-riva",
+        name: "Hotel Sole Relax & Panorama",
+        kind: "hotel",
+        location: "ריווה דל גארדה, מרכז, על האגם",
+        url: "https://www.hotelsoleriva.it/en/",
+        price: {
+          perNight: "$375",
+          basis: "סוויטה לארבעה עם נוף לאגם, ארוחת בוקר, 14–17.8.2027, 2+2 (בנות 2 ו־5)",
+          source: "מנוע ההזמנה של המלון",
+          sourceUrl: "https://simplebooking.hotelsoleriva.it/ibe2/hotel/5520?lang=EN&cur=USD",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "yes" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "unlisted", note: "לא מפורסמת בריכה; ספא פרטי בתשלום" },
+          parking: { state: "paid", note: "חניון 150 מ׳, 10 אירו ללילה בהזמנה ישירה" },
+          familyRoom: { state: "yes", note: "סוויטה עם נוף לאגם, 30 מ״ר, עד 4" },
+        },
+        distance: "במרכז, מול הטיילת",
+        kidFit: "ילדים עד גיל 5 בחינם (לפי המלון); לול 10 אירו ללילה",
+        tldr: "על האגם, במרכז, והזול מהשלושה.",
+        bestFor: "הבחירה",
+        pick: true,
+      },
+      {
+        id: "grand-hotel-riva",
+        name: "Grand Hotel Riva",
+        kind: "hotel",
+        location: "ריווה דל גארדה, מרכז · Piazza Garibaldi 10",
+        url: "https://www.grandhotelriva.it/en/",
+        price: {
+          perNight: "€368",
+          basis: "ג׳וניור סוויטה 40 מ״ר, 1,103 אירו ל־3 לילות, 14–17.8.2027, 2+2",
+          source: "מנוע ההזמנה של המלון",
+          sourceUrl: "https://www.grandhotelriva.it/en/",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "yes" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "yes", note: "בריכת אינפיניטי על הגג" },
+          parking: { state: "paid", note: "חניון 10 אירו ליום, כ־300 מ׳, בלי הזמנה מראש" },
+          familyRoom: { state: "no", note: "חדר המשפחה ל־2+1; ל־4 רק ג׳וניור סוויטה" },
+        },
+        distance: "במרכז, ליד מבצר לה רוקה והאגם",
+        kidFit: "כיסא אוכל ולול לפי בקשה",
+        tldr: "בריכת גג מול האגם, אבל לארבעה יש רק סוויטה אחת.",
+        bestFor: "בריכה",
+      },
+      {
+        id: "du-lac-et-du-parc",
+        name: "Du Lac et Du Parc Grand Resort",
+        kind: "resort",
+        location: "ריווה דל גארדה, על האגם, מזרחית למרכז",
+        url: "https://dulacetduparc.com/en/resort-overview/",
+        price: null,
+        noPrice: "מנוע ההזמנה לא הציע חדר ל־2+2 ל־14–17.8.2027 (נבדק 5.12.2026). לשאול את המלון על קוטג׳.",
+        amenities: {
+          breakfast: { state: "unlisted" },
+          kitchen: { state: "yes", note: "מטבחון בבונגלו ובקוטג׳" },
+          pool: { state: "yes", note: "שתי בריכות חוץ, אחת לילדים, ובריכה מקורה" },
+          parking: { state: "yes", note: "חינם, במקום" },
+          familyRoom: { state: "yes", note: "קוטג׳ עם נוף לאגם, 48 מ״ר, עד 4" },
+        },
+        distance: "בפארק על האגם, מחוץ למרכז",
+        kidFit: "מועדון ילדים 3–10, פינת תינוקות 0–3, בריכת ילדים",
+        tldr: "הכי טוב לילדות, אם יש מקום. לשאול ישירות.",
+        bestFor: "הכי טוב לילדות",
+      },
+    ],
+  },
+  {
+    id: "dolomites",
+    name: "הדולומיטים",
+    nights: 10,
+    reason: "קריר באוגוסט, כרי דשא ורכבלים. בסיס אחד, בלי לארוז כל יומיים.",
+    stays: [
+      {
+        id: "transmontana",
+        name: "Transmontana",
+        kind: "house",
+        location: "פיה אלו שילאר (Völs am Schlern), ליד קסטלרוטו",
+        url: "https://www.airbnb.com/rooms/678174060256755574",
+        price: {
+          perNight: "$606",
+          basis: "בית שלם, $4,847 ל־8 לילות כולל עמלות, 17–25.8.2027, 2+2",
+          source: "Airbnb",
+          sourceUrl: "https://www.airbnb.com/rooms/678174060256755574",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "no", note: "בית בשירות עצמי" },
+          kitchen: { state: "unlisted" },
+          pool: { state: "unlisted" },
+          parking: { state: "yes", note: "שני מקומות במוסך" },
+          familyRoom: { state: "yes", note: "3 חדרי שינה, 2.5 חדרי רחצה" },
+        },
+        distance: "אלפה די סיוזי 21 דק׳ · סצ׳דה 32 דק׳ נסיעה · אגם פיה 15 דק׳ הליכה",
+        kidFit: "גינה ומדורה; סאונה פרטית ואח למבוגרים. 4.9 מתוך 39 ביקורות",
+        tldr: "הכי ״בקתה״: בית שלם עם סאונה ואח. הכי יקר מהבתים.",
+        bestFor: "הבחירה",
+        pick: true,
+      },
+      {
+        id: "house-fleures",
+        name: "House Flëures",
+        kind: "house",
+        location: "סלבה, ואל גארדנה",
+        url: "https://www.airbnb.com/rooms/20445096",
+        price: {
+          perNight: "$347",
+          basis: "בית שלם, $2,772 ל־8 לילות, 17–25.8.2027, 2+2",
+          source: "Airbnb",
+          sourceUrl: "https://www.airbnb.com/rooms/20445096",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "no", note: "בית בשירות עצמי" },
+          kitchen: { state: "yes", note: "מטבח מלא עם מדיח" },
+          pool: { state: "unlisted" },
+          parking: { state: "unlisted" },
+          familyRoom: { state: "yes", note: "3 חדרי שינה, 2 חדרי רחצה" },
+        },
+        distance: "הליכה למרכז סלבה · סצ׳דה 16 דק׳ · מעבר סלה 20 דק׳ נסיעה",
+        kidFit: "מרפסת עם נוף; הכי קרוב לרכבלים. 4.85 מתוך 75 ביקורות",
+        tldr: "הזול והקרוב לרכבלים. הבית לא ענק.",
+        bestFor: "הכי משתלם",
+      },
+      {
+        id: "challet-os",
+        name: "Challet OS",
+        kind: "house",
+        location: "סן קסיאנו, אלטה באדיה",
+        url: "https://www.booking.com/hotel/it/camera-a-san-cassiano-san-cassiano3.html",
+        price: {
+          perNight: "$362",
+          basis: "בית 158 מ״ר, $2,899 ל־8 לילות, ילדים בחינם, 17–25.8.2027",
+          source: "Booking.com",
+          sourceUrl: "https://www.booking.com/hotel/it/camera-a-san-cassiano-san-cassiano3.html",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "unlisted" },
+          kitchen: { state: "unlisted" },
+          pool: { state: "yes", note: "בריכה פרטית מקורה ומחוממת" },
+          parking: { state: "unlisted" },
+          familyRoom: { state: "yes", note: "4 חדרי שינה, 3 חדרי רחצה" },
+        },
+        distance: "מעבר סלה 41 דק׳ · סצ׳דה 59 דק׳ · אלפה די סיוזי 69 דק׳ נסיעה",
+        kidFit: "חדר משחקים, לול בחינם. רק 3 ביקורות",
+        tldr: "הכי הרבה מקום ובריכה פרטית. רחוק, ומעט ביקורות: לבקש תמונות.",
+        bestFor: "הכי מרווח",
+      },
+      {
+        id: "cyprianerhof",
+        name: "Cyprianerhof Dolomit Resort",
+        kind: "hotel",
+        location: "טירס (Tiers), מול הרוזנגרטן",
+        url: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
+        price: {
+          perNight: "$1,105",
+          basis: "חדר משפחה 42 מ״ר עם ארוחת בוקר, $3,316 ל־3 לילות, 25–28.8.2027, 2+2, לפני מע״מ ומס תיירות",
+          source: "Booking.com",
+          sourceUrl: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
+          checked: "2026-12-05",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "yes" },
+          kitchen: { state: "no", note: "חדר מלון" },
+          pool: { state: "unlisted" },
+          parking: { state: "unlisted" },
+          familyRoom: { state: "yes", note: "42 מ״ר, זוגית ומיטות קומותיים" },
+        },
+        distance: "בכפר טירס, בקצה הרוזנגרטן",
+        kidFit: "חדר משחקים עם פינת תינוקות, גן שעשועים, תוכנית ילדים ביולי–אוגוסט",
+        tldr: "פינוק לסוף הטיול, עם תוכנית ילדים. פי שלושה מבית.",
+        bestFor: "פינוק",
+      },
+    ],
+  },
+];

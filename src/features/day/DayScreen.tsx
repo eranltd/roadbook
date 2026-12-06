@@ -47,7 +47,7 @@ export function DayScreen({ day }: { day: number }) {
           <span aria-hidden="true" className="size-2.5 rounded-full bg-[var(--tone)]" />
           <span className="font-medium text-ink">{current.base.name}</span>
           <span className="text-ink-3">·</span>
-          {weekdayName(current.date)}
+          <span className="hand text-title-sm leading-none">{weekdayName(current.date)}</span>
           <span className="font-num" dir="ltr">
             {shortDate(current.date)}
           </span>

@@ -3,6 +3,7 @@ import { DayScreen } from "../features/day/DayScreen";
 import { MoreScreen } from "../features/more/MoreScreen";
 import { PlacesScreen } from "../features/places/PlacesScreen";
 import { RouteScreen } from "../features/route/RouteScreen";
+import { StaysScreen } from "../features/stays/StaysScreen";
 import { he } from "../copy/he";
 import { useOnline } from "../lib/online";
 import { applyTheme, readTheme, writeTheme, type ThemeName } from "../lib/theme";
@@ -60,6 +61,9 @@ export function App() {
         {/* Keyed by tab, so a new screen plays its entrance; a day or base change inside a tab does not. */}
         <div key={route.tab} className="screen-enter">
           {route.tab === "route" && <RouteScreen />}
+          {route.tab === "stays" && (
+            <StaysScreen areaId={route.areaId} onArea={(areaId) => navigate({ tab: "stays", areaId })} />
+          )}
           {route.tab === "day" && <DayScreen day={route.day} />}
           {route.tab === "places" && (
             <PlacesScreen baseId={route.baseId} onBase={(baseId) => navigate({ tab: "places", baseId })} />

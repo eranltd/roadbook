@@ -8,9 +8,9 @@ The live sample is a fictional trip, 14–28 August 2027: fly into Verona, Lake 
 
 ## Design system
 
-A sunlit, soft look built with the [Impeccable](https://github.com/pbakaus/impeccable) design guide: light by
-default with an evening (dark) theme, one rounded Hebrew face (Rubik), rounded cards, and real photos of the
-places. `DESIGN.md` documents it; `PRODUCT.md` holds the product context it was designed from.
+A calm white, invitation-card look built with the [Impeccable](https://github.com/pbakaus/impeccable) design
+guide: near-white paper, hairlines, one sage accent, Frank Ruhl Libre headings, Assistant body text and one
+handwritten Gveret Levin line per screen (all OFL, subset by `npm run fonts`), with an evening (dark) theme. `DESIGN.md` documents it; `PRODUCT.md` holds the product context it was designed from.
 
 Photos come from Wikimedia Commons under free licences and are credited in the app (More → Credits).
 `npm run photos` downloads them again, checks each licence and writes AVIF and WebP files to `public/photos`

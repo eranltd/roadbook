@@ -1,10 +1,11 @@
 import type { ComponentType, SVGProps } from "react";
 import { he } from "../../copy/he";
-import { CalendarDays, Ellipsis, MapPin, Route } from "../../ui/icons";
+import { Bed, CalendarDays, Ellipsis, MapPin, Route } from "../../ui/icons";
 import { TABS, type TabId } from "../routing";
 
 const ICONS: Record<TabId, ComponentType<SVGProps<SVGSVGElement>>> = {
   route: Route,
+  stays: Bed,
   day: CalendarDays,
   places: MapPin,
   more: Ellipsis,
@@ -16,7 +17,7 @@ export function BottomNav({ current, links }: { current: TabId; links: Record<Ta
       aria-label={he.nav.label}
       className="safe-bottom fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/92 backdrop-blur-lg"
     >
-      <ul className="mx-auto grid max-w-xl grid-cols-4">
+      <ul className="mx-auto grid max-w-xl grid-cols-5">
         {TABS.map((tab) => {
           const active = tab === current;
           const Icon = ICONS[tab];

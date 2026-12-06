@@ -60,29 +60,32 @@ function LockScreen({ hash, onUnlock }: LockScreenProps) {
 
   return (
     <div className={`min-h-dvh overflow-hidden ${opening ? "gate-opening" : ""}`}>
-      {photo && (
-        <PhotoImage
-          photo={photo}
-          width={1080}
-          height={608}
-          eager
-          className="gate-photo h-[42dvh] min-h-56 w-full rounded-b-[2rem]"
-        />
-      )}
-      <Container className="relative -mt-16 pb-10">
-        <div className={`gate-card card p-5 ${nudge ? "nudging" : ""}`} onAnimationEnd={() => setNudge(false)}>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <Logo />
-              <Wordmark />
-            </div>
-            <span className="grid size-12 place-items-center rounded-full bg-brand-soft text-brand">
-              <LockMark className="size-6 overflow-visible" />
-            </span>
+      <Container className="pt-[max(1.5rem,env(safe-area-inset-top))] pb-10">
+        {/* An invitation card: a hairline frame inside the paper, an arched photo, a handwritten welcome. */}
+        <div
+          className={`gate-card card mx-auto max-w-sm px-7 py-8 text-center outline outline-line-2 -outline-offset-8 ${nudge ? "nudging" : ""}`}
+          onAnimationEnd={() => setNudge(false)}
+        >
+          <div className="flex items-center justify-center gap-2.5">
+            <Logo />
+            <Wordmark />
           </div>
-          <h1 className="headline mt-6 text-title">{he.gate.title}</h1>
-          <p className="mt-1 text-body text-ink-2">{he.gate.sub}</p>
-          <form onSubmit={submit} className="mt-5 grid gap-3">
+          {photo && (
+            <PhotoImage
+              photo={photo}
+              width={1080}
+              height={608}
+              eager
+              className="gate-photo mx-auto mt-6 aspect-[4/5] max-h-[34dvh] w-3/4 rounded-t-full rounded-b-tile"
+            />
+          )}
+          <p className="hand ink-reveal mt-6 text-script">{he.gate.greeting}</p>
+          <h1 className="headline mt-1 text-title">{he.gate.title}</h1>
+          <div className="rule mx-auto mt-4 max-w-40" aria-hidden="true">
+            <LockMark className="size-4 overflow-visible" />
+          </div>
+          <p className="mt-3 text-body text-ink-2">{he.gate.sub}</p>
+          <form onSubmit={submit} className="mt-5 grid gap-3 text-start">
             <label htmlFor={inputId} className="text-small font-medium text-ink-2">
               {he.gate.label}
             </label>

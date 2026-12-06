@@ -20,6 +20,8 @@ describe("parseRoute", () => {
     expect(parseRoute("#places/riva?x=1")).toEqual({ tab: "places", baseId: "riva" });
     expect(parseRoute("#places")).toEqual({ tab: "places", baseId: null });
     expect(parseRoute("#more")).toEqual({ tab: "more" });
+    expect(parseRoute("#stays/garda")).toEqual({ tab: "stays", areaId: "garda" });
+    expect(parseRoute("#stays")).toEqual({ tab: "stays", areaId: null });
   });
 });
 
@@ -31,6 +33,8 @@ describe("hrefFor", () => {
       { tab: "day", day: 6 },
       { tab: "places", baseId: null },
       { tab: "places", baseId: "dolomites" },
+      { tab: "stays", areaId: null },
+      { tab: "stays", areaId: "dolomites" },
       { tab: "more" },
     ];
     for (const route of routes) expect(parseRoute(hrefFor(route))).toEqual(route);
