@@ -185,7 +185,7 @@ export const he = {
       intro: "הצילומים מוויקישיתוף (Wikimedia Commons), ברישיון חופשי. נחתכו והוקטנו לאפליקציה.",
       photoBy: (artist: string) => `צילום: ${artist}`,
       source: "דף הקובץ",
-      icons: "אייקונים: Lucide (ISC). גופנים: Frank Ruhl Libre, Assistant ו־Gveret Levin (OFL).",
+      icons: "אייקונים: Lucide (ISC). גופנים: Assistant ו־Gveret Levin (OFL).",
     },
   },
 } as const;

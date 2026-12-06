@@ -11,7 +11,7 @@ The live sample is a fictional trip, 14–28 August 2027: fly into Verona, Lake 
 ## Design system
 
 A calm white, invitation-card look built with the [Impeccable](https://github.com/pbakaus/impeccable) design
-guide: near-white paper, hairlines, one sage accent, Frank Ruhl Libre headings, Assistant body text and one
+guide: near-white paper, hairlines, one sage accent, Assistant for headings and body text (hierarchy by weight and size) and one
 handwritten Gveret Levin line per screen (all OFL, subset by `npm run fonts`), with an evening (dark) theme. `DESIGN.md` documents it; `PRODUCT.md` holds the product context it was designed from.
 
 Photos come from Wikimedia Commons under free licences and are credited in the app (More → Credits).
