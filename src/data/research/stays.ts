@@ -12,9 +12,37 @@ export type Amenity = "breakfast" | "kitchen" | "pool" | "parking" | "familyRoom
 /** yes: the source says so · paid: available at a charge · no: the source says it is not offered · unlisted. */
 export type AmenityState = { state: "yes" | "paid" | "no" | "unlisted"; note?: string };
 
-export type PriceInfo = {
-  /** As shown, in the source's currency, e.g. "$375". */
-  perNight: string;
+export type Currency = "USD" | "EUR";
+
+/** US dollars for one unit of a source currency, from a named day's published rate. */
+export type FxRate = {
+  usdPerUnit: number;
+  source: string;
+  sourceUrl: string;
+  /** ISO date the rate was published. */
+  date: string;
+};
+
+/**
+ * The ECB euro reference rate for 4 December 2026 (the latest working day as of 6 December:
+ * ECB does not publish on weekends). 1 EUR = 1.0801 USD, from the official daily feed.
+ */
+export const EUR_USD: FxRate = {
+  usdPerUnit: 1.0801,
+  source: "European Central Bank euro foreign exchange reference rate",
+  sourceUrl: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  date: "2026-12-04",
+};
+
+/** The figure as the source published it. `to` makes it a per-night range; `nights` is how many nights `amount` covers. */
+export type QuotedPrice = {
+  currency: Currency;
+  amount: number;
+  to?: number;
+  nights: number;
+};
+
+type PriceBase = {
   /** One short line on what the number is: room, nights, what is in it. */
   basis: string;
   source: string;
@@ -24,6 +52,33 @@ export type PriceInfo = {
   /** A trend or a range, not a quote for these dates and this family. */
   estimate: boolean;
 };
+
+export type PriceInfo =
+  | (PriceBase & { original: QuotedPrice & { currency: "USD" } })
+  | (PriceBase & { original: QuotedPrice & { currency: "EUR" }; rate: FxRate });
+
+function isEuro(price: PriceInfo): price is PriceBase & { original: QuotedPrice & { currency: "EUR" }; rate: FxRate } {
+  return price.original.currency === "EUR";
+}
+
+function toUsd(amount: number, price: PriceInfo): number {
+  return isEuro(price) ? amount * price.rate.usdPerUnit : amount;
+}
+
+/** Per-night USD, rounded to the nearest dollar. A range keeps both ends. */
+export function usdPerNight(price: PriceInfo): { from: number; to?: number } {
+  const nights = price.original.nights;
+  const from = Math.round(toUsd(price.original.amount, price) / nights);
+  if (price.original.to === undefined) return { from };
+  return { from, to: Math.round(toUsd(price.original.to, price) / nights) };
+}
+
+/** "$375" or "$177–$289", always USD, with a thousands separator. */
+export function formatUsdPerNight(price: PriceInfo): string {
+  const { from, to } = usdPerNight(price);
+  const one = (n: number) => `$${n.toLocaleString("en-US")}`;
+  return to === undefined ? one(from) : `${one(from)}–${one(to)}`;
+}
 
 export type StayOption = {
   id: string;
@@ -74,7 +129,7 @@ export const AREAS: Area[] = [
         location: "ורונה, העיר העתיקה · Vicolo Tre Marchetti 3",
         url: "https://www.giuliettaeromeo.it/en",
         price: {
-          perNight: "$312–$820",
+          original: { currency: "USD", amount: 312, to: 820, nights: 1 },
           basis: TRIVAGO_NOTE,
           source: "trivago",
           sourceUrl: "https://www.trivago.com.au/en-AU/oar/hotel-giulietta-e-romeo-verona?search=100-20160",
@@ -101,7 +156,8 @@ export const AREAS: Area[] = [
         location: "ורונה, ליד פיאצה ברה · Corso Porta Nuova 16",
         url: "https://hotelmastino.it/en/room/quadruple-room/",
         price: {
-          perNight: "€164–€268",
+          original: { currency: "EUR", amount: 164, to: 268, nights: 1 },
+          rate: EUR_USD,
           basis: TRIVAGO_NOTE,
           source: "trivago",
           sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-mastino-verona?search=100-20165",
@@ -127,7 +183,8 @@ export const AREAS: Area[] = [
         location: "ורונה, העיר העתיקה · Via Roma 8",
         url: "https://www.veronahoteleuropa.com/en/rooms/index.html",
         price: {
-          perNight: "€151–€347",
+          original: { currency: "EUR", amount: 151, to: 347, nights: 1 },
+          rate: EUR_USD,
           basis: TRIVAGO_NOTE,
           source: "trivago",
           sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-europa-verona?search=100-20158",
@@ -161,7 +218,7 @@ export const AREAS: Area[] = [
         location: "ריווה דל גארדה, מרכז, על האגם",
         url: "https://www.hotelsoleriva.it/en/",
         price: {
-          perNight: "$375",
+          original: { currency: "USD", amount: 375, nights: 1 },
           basis: "סוויטה לארבעה עם נוף לאגם, ארוחת בוקר, 14–17.8.2027, 2+2 (בנות 2 ו־5)",
           source: "מנוע ההזמנה של המלון",
           sourceUrl: "https://simplebooking.hotelsoleriva.it/ibe2/hotel/5520?lang=EN&cur=USD",
@@ -188,7 +245,8 @@ export const AREAS: Area[] = [
         location: "ריווה דל גארדה, מרכז · Piazza Garibaldi 10",
         url: "https://www.grandhotelriva.it/en/",
         price: {
-          perNight: "€368",
+          original: { currency: "EUR", amount: 1103, nights: 3 },
+          rate: EUR_USD,
           basis: "ג׳וניור סוויטה 40 מ״ר, 1,103 אירו ל־3 לילות, 14–17.8.2027, 2+2",
           source: "מנוע ההזמנה של המלון",
           sourceUrl: "https://www.grandhotelriva.it/en/",
@@ -242,7 +300,7 @@ export const AREAS: Area[] = [
         location: "פיה אלו שילאר (Völs am Schlern), ליד קסטלרוטו",
         url: "https://www.airbnb.com/rooms/678174060256755574",
         price: {
-          perNight: "$606",
+          original: { currency: "USD", amount: 4847, nights: 8 },
           basis: "בית שלם, $4,847 ל־8 לילות כולל עמלות, 17–25.8.2027, 2+2",
           source: "Airbnb",
           sourceUrl: "https://www.airbnb.com/rooms/678174060256755574",
@@ -269,7 +327,7 @@ export const AREAS: Area[] = [
         location: "סלבה, ואל גארדנה",
         url: "https://www.airbnb.com/rooms/20445096",
         price: {
-          perNight: "$347",
+          original: { currency: "USD", amount: 2772, nights: 8 },
           basis: "בית שלם, $2,772 ל־8 לילות, 17–25.8.2027, 2+2",
           source: "Airbnb",
           sourceUrl: "https://www.airbnb.com/rooms/20445096",
@@ -295,7 +353,7 @@ export const AREAS: Area[] = [
         location: "סן קסיאנו, אלטה באדיה",
         url: "https://www.booking.com/hotel/it/camera-a-san-cassiano-san-cassiano3.html",
         price: {
-          perNight: "$362",
+          original: { currency: "USD", amount: 2899, nights: 8 },
           basis: "בית 158 מ״ר, $2,899 ל־8 לילות, ילדים בחינם, 17–25.8.2027",
           source: "Booking.com",
           sourceUrl: "https://www.booking.com/hotel/it/camera-a-san-cassiano-san-cassiano3.html",
@@ -321,7 +379,7 @@ export const AREAS: Area[] = [
         location: "טירס (Tiers), מול הרוזנגרטן",
         url: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
         price: {
-          perNight: "$1,105",
+          original: { currency: "USD", amount: 3316, nights: 3 },
           basis: "חדר משפחה 42 מ״ר עם ארוחת בוקר, $3,316 ל־3 לילות, 25–28.8.2027, 2+2, לפני מע״מ ומס תיירות",
           source: "Booking.com",
           sourceUrl: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",

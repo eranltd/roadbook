@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { he } from "../../copy/he";
-import { AREAS } from "../../data/research/stays";
+import { AREAS, formatUsdPerNight } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
 import { Check } from "../../ui/icons";
 import { Segmented } from "../../ui/Segmented";
@@ -76,7 +76,7 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
                 <td className="px-2 py-3 text-small whitespace-nowrap text-ink">
                   {stay.price ? (
                     <span className="font-num" dir="ltr">
-                      {stay.price.perNight}
+                      {formatUsdPerNight(stay.price)}
                       {stay.price.estimate && <span className="text-warn">*</span>}
                     </span>
                   ) : (
