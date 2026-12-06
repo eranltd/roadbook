@@ -3,7 +3,7 @@ import type { ThemeName } from "../../lib/theme";
 import { Chip } from "../../ui/Chip";
 import { Container } from "../../ui/Container";
 import { IconButton } from "../../ui/IconButton";
-import { Moon, Sun } from "../../ui/icons";
+import { ChatPhone, Moon, Sun } from "../../ui/icons";
 import { Logo, Wordmark } from "./Logo";
 
 type HeaderProps = {
@@ -12,6 +12,9 @@ type HeaderProps = {
   /** Shows the "sample" tag next to the logo. */
   sample: boolean;
 };
+
+// Digits only, from a repo variable at build time; unset locally and in CI, which hides the pill.
+const WHATSAPP = (import.meta.env.VITE_CONTACT_WHATSAPP ?? "").replace(/\D/g, "");
 
 export function Header({ theme, onToggleTheme, sample }: HeaderProps) {
   const target: ThemeName = theme === "dark" ? "light" : "dark";
@@ -25,6 +28,18 @@ export function Header({ theme, onToggleTheme, sample }: HeaderProps) {
           <span className="sr-only">{he.header.home}</span>
         </a>
         <span className="ms-auto">{sample && <Chip tone="ghost">{he.sample.tag}</Chip>}</span>
+        {WHATSAPP && (
+          <a
+            href={`https://wa.me/${WHATSAPP}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={he.header.contactLabel}
+            className="press relative inline-flex h-9 shrink-0 items-center gap-1 rounded-chip border border-line-3 px-2.5 text-caption font-semibold text-brand before:absolute before:-inset-x-0.5 before:-inset-y-1 before:content-['']"
+          >
+            <ChatPhone className="size-4" aria-hidden="true" />
+            {he.header.contact}
+          </a>
+        )}
         <IconButton label={he.header.switchTo[target]} onClick={onToggleTheme}>
           <Icon key={target} className="icon-swap size-5" strokeWidth={2} aria-hidden="true" />
         </IconButton>

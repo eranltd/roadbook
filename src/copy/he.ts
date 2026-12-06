@@ -25,6 +25,8 @@ export const he = {
   },
   header: {
     home: "למסלול",
+    contact: "דברו עם ערן",
+    contactLabel: "דברו עם ערן בווטסאפ (נפתח בווטסאפ)",
     switchTo: { light: "מצב בהיר", dark: "מצב ערב" } satisfies Record<ThemeName, string>,
   },
   sample: {
