@@ -31,11 +31,14 @@ function AmenityChip({ amenity, value }: { amenity: Amenity; value: AmenityState
 }
 
 /** One place to stay: verdict first, then price with its source, what is included, distance, kid fit. */
-export function StayCard({ stay }: { stay: StayOption }) {
+export function StayCard({ stay, highlighted = false }: { stay: StayOption; highlighted?: boolean }) {
   const notes = AMENITIES.filter((amenity) => stay.amenities[amenity].note);
 
   return (
-    <article id={`stay-${stay.id}`} className={`card scroll-mt-24 p-5 ${stay.pick ? "border-brand/50" : ""}`}>
+    <article
+      id={`stay-${stay.id}`}
+      className={`card scroll-mt-24 p-5 ${stay.pick ? "border-brand/50" : ""} ${highlighted ? "stay-highlight" : ""}`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="headline text-title-sm text-ink" dir="ltr">

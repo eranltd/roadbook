@@ -102,6 +102,13 @@ export const he = {
     kids: "לילדות",
     details: "מה בדיוק",
     site: "לאתר",
+    map: {
+      label: (area: string) => `מפת המקומות: ${area}`,
+      pin: (n: number, name: string, approximate: boolean) =>
+        `${n}. ${name}${approximate ? " (מיקום משוער: הכפר)" : ""}, הצגת הכרטיס`,
+      legend: "המספרים כמו בטבלה. נגיעה במספר מראה את הכרטיס.",
+      approximate: "מסגרת מקווקוות: ידוע רק הכפר; דירות נופש חושפות כתובת רק אחרי הזמנה.",
+    },
     disclaimer:
       "מקומות אמיתיים, שום דבר לא הוזמן. ליד כל מחיר כתוב המקור ומתי נבדק; «הערכה» היא טווח ממגמת מחירים, לא הצעה לתאריכים. «לא צוין» אומר שהמקור לא מזכיר.",
   },
@@ -185,6 +192,7 @@ export const he = {
       intro: "הצילומים מוויקישיתוף (Wikimedia Commons), ברישיון חופשי. נחתכו והוקטנו לאפליקציה.",
       photoBy: (artist: string) => `צילום: ${artist}`,
       source: "דף הקובץ",
+      maps: "מפות: © OpenStreetMap contributors, ברישיון ODbL.",
       icons: "אייקונים: Lucide (ISC). גופנים: Assistant ו־Gveret Levin (OFL).",
     },
   },

@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { clampDayIndex } from "../domain/itinerary";
+import { AREA_FRAME, BASE_FRAME } from "../data/maps/places";
+import type { FrameId } from "../data/maps/project";
+import { PlaceBackdrop } from "../features/maps/PlaceBackdrop";
 import { DayScreen } from "../features/day/DayScreen";
 import { MoreScreen } from "../features/more/MoreScreen";
 import { PlacesScreen } from "../features/places/PlacesScreen";
@@ -16,7 +20,7 @@ import { UpdatePrompt } from "./UpdatePrompt";
 import { useTabLinks } from "./useTabLinks";
 
 export function App() {
-  const { trip } = useTrip();
+  const { trip, itinerary } = useTrip();
   const route = useRoute();
   const tabLinks = useTabLinks(route);
   const [theme, setTheme] = useState<ThemeName>(readTheme);
@@ -37,6 +41,17 @@ export function App() {
     focusPageTitle();
   }, [route.tab]);
 
+  // The faint map behind the screen follows where the screen is about.
+  const backdrop: FrameId = (() => {
+    if (route.tab === "stays") return AREA_FRAME[route.areaId ?? ""] ?? "verona";
+    if (route.tab === "day") {
+      const base = itinerary.days[clampDayIndex(route.day, itinerary)]?.base.id;
+      return BASE_FRAME[base ?? ""] ?? "region";
+    }
+    if (route.tab === "places") return BASE_FRAME[route.baseId ?? trip.bases[0]?.id ?? ""] ?? "region";
+    return "region";
+  })();
+
   const chooseTheme = (next: ThemeName) => {
     setTheme(next);
     writeTheme(next);
@@ -44,6 +59,7 @@ export function App() {
 
   return (
     <>
+      <PlaceBackdrop frame={backdrop} />
       <button type="button" className="skip" onClick={focusPageTitle}>
         {he.app.skipToContent}
       </button>

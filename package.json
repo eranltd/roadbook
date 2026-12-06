@@ -17,6 +17,7 @@
     "icons": "node scripts/raster-icons.mjs",
     "photos": "node scripts/photos.mjs",
     "format": "prettier --write .",
+    "maps": "node scripts/maps/build-maps.mjs",
     "format:check": "prettier --check .",
     "fonts": "python3 scripts/subset-fonts.py"
   },

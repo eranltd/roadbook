@@ -1,9 +1,10 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { he } from "../../copy/he";
 import { AREAS, formatUsdPerNight } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
 import { Check } from "../../ui/icons";
 import { Segmented } from "../../ui/Segmented";
+import { StaysMap } from "../maps/StaysMap";
 import { StayCard } from "./StayCard";
 
 const copy = he.stays;
@@ -16,13 +17,17 @@ type StaysScreenProps = {
 
 /** Places to stay per area: a three-column glance, then one card per place with the facts behind it. */
 export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
+  const [selected, setSelected] = useState<string | null>(null);
   const area = AREAS.find((item) => item.id === areaId) ?? AREAS[0];
   if (!area) return null;
 
-  const show = (id: string) =>
+  // Scrolls to a place's card and marks it, from the table or a map pin.
+  const show = (id: string) => {
+    setSelected(id);
     document.getElementById(`stay-${id}`)?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
+  };
 
   return (
     <Container className="pt-8">
@@ -35,7 +40,10 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
         <Segmented
           label={copy.area}
           value={area.id}
-          onChange={onArea}
+          onChange={(next) => {
+            setSelected(null);
+            onArea(next);
+          }}
           options={AREAS.map((item) => ({ value: item.id, label: item.name.split(" (")[0] ?? item.name }))}
         />
       </div>
@@ -61,17 +69,25 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {area.stays.map((stay) => (
+            {area.stays.map((stay, index) => (
               <tr key={stay.id} className={stay.pick ? "bg-brand-soft" : undefined}>
                 <th scope="row" className="px-4 py-3 text-start font-normal">
-                  <button
-                    type="button"
-                    onClick={() => show(stay.id)}
-                    className="text-right text-small text-ink underline decoration-line-3 underline-offset-4"
-                    dir="ltr"
-                  >
-                    {stay.name}
-                  </button>
+                  <span className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="font-num mt-px grid size-5 shrink-0 place-items-center rounded-full border border-line-3 text-caption text-ink-2"
+                    >
+                      {index + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => show(stay.id)}
+                      className="text-right text-small text-ink underline decoration-line-3 underline-offset-4"
+                      dir="ltr"
+                    >
+                      {stay.name}
+                    </button>
+                  </span>
                 </th>
                 <td className="px-2 py-3 text-small whitespace-nowrap text-ink">
                   {stay.price ? (
@@ -100,10 +116,12 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
         </p>
       )}
 
+      <StaysMap key={area.id} area={area} selected={selected} onPick={show} />
+
       <ol className="mt-6 grid gap-4">
         {area.stays.map((stay, index) => (
           <li key={`${area.id}-${stay.id}`} className="rise" style={{ "--i": index } as CSSProperties}>
-            <StayCard stay={stay} />
+            <StayCard stay={stay} highlighted={selected === stay.id} />
           </li>
         ))}
       </ol>
