@@ -3,7 +3,8 @@ import type { ThemeName } from "../../lib/theme";
 import { Chip } from "../../ui/Chip";
 import { Container } from "../../ui/Container";
 import { IconButton } from "../../ui/IconButton";
-import { ChatPhone, Moon, Sun } from "../../ui/icons";
+import { ChatPhone, ChevronDown, Moon, Sun } from "../../ui/icons";
+import { openPicker } from "../tripChoice";
 import { Logo, Wordmark } from "./Logo";
 
 type HeaderProps = {
@@ -11,12 +12,14 @@ type HeaderProps = {
   onToggleTheme: () => void;
   /** Shows the "sample" tag next to the logo. */
   sample: boolean;
+  tripTitle: string;
+  tripShort: string;
 };
 
 // Digits only, from a repo variable at build time; unset locally and in CI, which hides the pill.
 const WHATSAPP = (import.meta.env.VITE_CONTACT_WHATSAPP ?? "").replace(/\D/g, "");
 
-export function Header({ theme, onToggleTheme, sample }: HeaderProps) {
+export function Header({ theme, onToggleTheme, sample, tripTitle, tripShort }: HeaderProps) {
   const target: ThemeName = theme === "dark" ? "light" : "dark";
   const Icon = target === "dark" ? Moon : Sun;
   return (
@@ -24,9 +27,20 @@ export function Header({ theme, onToggleTheme, sample }: HeaderProps) {
       <Container className="flex h-15 items-center gap-2.5">
         <a href="#route" className="flex min-w-0 items-center gap-2.5 rounded-tile">
           <Logo />
-          <Wordmark />
-          <span className="sr-only">{he.header.home}</span>
+          <span className="sr-only">
+            <Wordmark />
+            {he.header.home}
+          </span>
         </a>
+        <button
+          type="button"
+          onClick={openPicker}
+          aria-label={he.picker.switchLabel(tripTitle)}
+          className="press inline-flex min-h-11 shrink-0 items-center gap-1 rounded-chip px-1.5 text-small font-semibold text-ink"
+        >
+          {tripShort}
+          <ChevronDown className="size-4 text-ink-3" aria-hidden="true" />
+        </button>
         <span className="ms-auto">{sample && <Chip tone="ghost">{he.sample.tag}</Chip>}</span>
         {WHATSAPP && (
           <a

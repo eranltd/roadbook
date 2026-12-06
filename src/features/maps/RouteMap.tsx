@@ -1,21 +1,22 @@
 import type { CSSProperties } from "react";
 import { he } from "../../copy/he";
-import { ROUTE_STOPS } from "../../data/maps/places";
+import { useTrip } from "../../app/TripContext";
 import { frameSize, project, toPercent } from "../../data/maps/project";
-import { AREAS } from "../../data/research/stays";
 import { MapLayers } from "./MapLayers";
 
-const FRAME = "region";
-
 // Where each label sits around its stop, so none covers the line or the lake.
-const LABEL_SIDE: Record<string, string> = {
-  verona: "translate(12px, -50%)",
-  garda: "translate(12px, -50%)",
-  dolomites: "translate(-50%, 10px)",
-};
+const LABEL_SIDE = {
+  east: "translate(12px, -50%)",
+  west: "translate(calc(-100% - 12px), -50%)",
+  below: "translate(-50%, 10px)",
+} as const;
 
 /** The route drawn in ink over the region: Verona, Riva, the Dolomites, with the nights at each. */
 export function RouteMap() {
+  const { entry } = useTrip();
+  const AREAS = entry.areas;
+  const ROUTE_STOPS = entry.map.stops;
+  const FRAME = entry.map.region;
   const { width, height } = frameSize(FRAME);
   const points = ROUTE_STOPS.map((stop) => project(FRAME, stop.at));
   // A gentle curve through the stops, bowing to one side like a hand-drawn line.
@@ -30,7 +31,7 @@ export function RouteMap() {
     .join("");
 
   return (
-    <figure aria-hidden="true" className="route-map relative mx-auto mt-6 w-full max-w-[21rem]">
+    <figure aria-hidden="true" className="route-map relative mx-auto mt-6 mb-20 w-full max-w-[21rem]">
       <MapLayers frame={FRAME} className="map-strong" />
       <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 size-full overflow-visible">
         <path
@@ -64,7 +65,7 @@ export function RouteMap() {
           <span
             key={stop.areaId}
             className="absolute whitespace-nowrap"
-            style={{ left: `${left}%`, top: `${top}%`, transform: LABEL_SIDE[stop.areaId] }}
+            style={{ left: `${left}%`, top: `${top}%`, transform: LABEL_SIDE[stop.label] }}
           >
             <span
               className="hand ink-reveal block text-title leading-none"

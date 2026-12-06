@@ -1,5 +1,5 @@
 import { he } from "../../copy/he";
-import { AREA_FRAME, SIGHTS } from "../../data/maps/places";
+import { useTrip } from "../../app/TripContext";
 import { frameSize, project } from "../../data/maps/project";
 import { spread } from "../../data/maps/spread";
 import type { Area } from "../../data/research/stays";
@@ -15,7 +15,8 @@ type StaysMapProps = {
 
 /** A small map of the area: a numbered pin per place to stay (numbers match the table) and a few landmarks. */
 export function StaysMap({ area, selected, onPick }: StaysMapProps) {
-  const frame = AREA_FRAME[area.id];
+  const { map } = useTrip().entry;
+  const frame = map.areaFrame[area.id];
   if (!frame) return null;
   const { width, height } = frameSize(frame);
   const pct = (x: number, y: number) => ({ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` });
@@ -30,7 +31,7 @@ export function StaysMap({ area, selected, onPick }: StaysMapProps) {
       <div className="card relative overflow-hidden" role="group" aria-label={copy.label(area.name)}>
         <MapLayers frame={frame} className="map-strong" />
         <div aria-hidden="true">
-          {SIGHTS[frame].map((sight) => {
+          {(map.sights[frame] ?? []).map((sight) => {
             const { x, y } = project(frame, sight.at);
             return (
               <span key={sight.id} className="map-sight" style={pct(x, y)}>

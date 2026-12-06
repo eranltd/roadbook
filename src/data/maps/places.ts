@@ -7,8 +7,7 @@ export const BASE_FRAME: Record<string, FrameId> = { verona: "verona", riva: "ga
 export type Sight = { id: string; name: string; at: LatLng };
 
 /** Two or three landmarks per area, so the stays map reads at a glance. Coordinates from OpenStreetMap. */
-export const SIGHTS: Record<FrameId, Sight[]> = {
-  region: [],
+export const SIGHTS: Partial<Record<FrameId, Sight[]>> = {
   verona: [
     { id: "arena", name: "הארנה", at: { lat: 45.4391, lng: 10.9945 } },
     { id: "castelvecchio", name: "קסטלווקיו", at: { lat: 45.4404, lng: 10.9878 } },
@@ -27,8 +26,8 @@ export const SIGHTS: Record<FrameId, Sight[]> = {
 };
 
 /** The drawn route: where each leg sleeps, in order. */
-export const ROUTE_STOPS: { areaId: string; at: LatLng }[] = [
-  { areaId: "verona", at: { lat: 45.4384, lng: 10.9916 } },
-  { areaId: "garda", at: { lat: 45.8852, lng: 10.8412 } },
-  { areaId: "dolomites", at: { lat: 46.576, lng: 11.672 } },
+export const ROUTE_STOPS: { areaId: string; at: LatLng; label: "east" | "west" | "below" }[] = [
+  { areaId: "verona", at: { lat: 45.4384, lng: 10.9916 }, label: "east" },
+  { areaId: "garda", at: { lat: 45.8852, lng: 10.8412 }, label: "east" },
+  { areaId: "dolomites", at: { lat: 46.576, lng: 11.672 }, label: "below" },
 ];

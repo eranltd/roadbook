@@ -112,9 +112,9 @@ export function matchesFilter(place: Place, filter: PlaceFilter): boolean {
     case "stroller":
       return place.stroller === "yes";
     case "indoor":
-      return place.setting !== "outdoor";
+      return place.setting === "indoor" || place.setting === "both";
     case "outdoor":
-      return place.setting !== "indoor";
+      return place.setting === "outdoor" || place.setting === "both";
     case "openSaturday":
       return openOnWeekday(place, 6) === true;
     case "openSunday":

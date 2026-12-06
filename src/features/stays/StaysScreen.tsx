@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { he } from "../../copy/he";
-import { AREAS, formatUsdPerNight } from "../../data/research/stays";
+import { useTrip } from "../../app/TripContext";
+import { formatUsdPerNight } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
 import { Check } from "../../ui/icons";
 import { Segmented } from "../../ui/Segmented";
@@ -18,6 +19,7 @@ type StaysScreenProps = {
 /** Places to stay per area: a three-column glance, then one card per place with the facts behind it. */
 export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  const AREAS = useTrip().entry.areas;
   const area = AREAS.find((item) => item.id === areaId) ?? AREAS[0];
   if (!area) return null;
 

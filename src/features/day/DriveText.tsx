@@ -14,5 +14,7 @@ export function DriveText({ drive }: { drive: Drive }) {
           {formatDuration(drive.minutes)} {drive.route}
         </span>
       );
+    case "unlisted":
+      return <span>{he.day.driveUnlisted}</span>;
   }
 }

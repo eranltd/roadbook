@@ -14,6 +14,14 @@ const pageTitle = (page: Page, name: string) => page.getByRole("heading", { leve
 const shoppingWarning = (...dates: Parameters<typeof shortDate>[0][]) =>
   he.shopping.closedOnShoppingDay(dates.map(shortDate).join(", "));
 
+// These tests open the Dolomites trip with saved details; the setup sheet has its own spec.
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => {
+    if (!localStorage.getItem("rb-prefs"))
+      localStorage.setItem("rb-prefs", JSON.stringify({ v: 1, slug: "dolomites", adults: 2, childAges: [5, 2] }));
+  });
+});
+
 /** Screenshots are for people reviewing a run (CI uploads them); nothing compares them. */
 async function shot(page: Page, testInfo: TestInfo, name: string) {
   const dir = `e2e/screenshots/${testInfo.project.name}`;
@@ -110,7 +118,7 @@ test("the route is one table, and each area opens its stays to compare", async (
   const garda = AREAS[1];
   if (!garda) throw new Error("the route needs a second area");
   await table.getByRole("link", { name: garda.name }).click();
-  await expect(page).toHaveURL(new RegExp(`#stays/${garda.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/stays/${garda.id}$`));
   await expect(pageTitle(page, he.stays.title)).toBeVisible();
   const quick = page.getByRole("table", { name: he.stays.quickLabel(garda.name) });
   await expect(quick.getByRole("row")).toHaveCount(garda.stays.length + 1);
@@ -178,7 +186,7 @@ test("places put family recommendations first, and filters narrow the list", asy
   const mountains = SAMPLE_TRIP.bases[2];
   if (!mountains) throw new Error("the sample trip needs a third base");
   await page.getByRole("button", { name: mountains.shortLabel, exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`#places/${mountains.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/places/${mountains.id}$`));
   await expectNoHorizontalOverflow(page);
   await shot(page, testInfo, "places-mountains-light");
 });

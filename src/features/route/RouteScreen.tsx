@@ -2,7 +2,6 @@ import { hrefFor } from "../../app/routing";
 import { useTrip } from "../../app/TripContext";
 import { dateRange, weekdayName } from "../../copy/format";
 import { he } from "../../copy/he";
-import { AREAS } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
 import { RouteMap } from "../maps/RouteMap";
 import { ShoppingClosedNotice } from "../shared/ShoppingClosedNotice";
@@ -11,7 +10,8 @@ const copy = he.route;
 
 /** The whole route in one table: the order of the areas, the nights in each, and why. */
 export function RouteScreen() {
-  const { itinerary } = useTrip();
+  const { itinerary, entry } = useTrip();
+  const AREAS = entry.areas;
   const { start, end } = itinerary;
   const { days, rest } = dateRange(start, end);
   const total = AREAS.reduce((sum, area) => sum + area.nights, 0);
@@ -39,7 +39,7 @@ export function RouteScreen() {
 
       <ShoppingClosedNotice />
 
-      <p className="hand ink-reveal mt-8 text-script">{copy.start}</p>
+      <p className="hand ink-reveal mt-8 text-script">{entry.startLine}</p>
       <div className="card mt-3 overflow-hidden">
         <table className="w-full text-start">
           <caption className="sr-only">{copy.tableLabel}</caption>

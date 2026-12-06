@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hrefFor, parseRoute, type Route } from "./routing";
+import { hrefFor, parseRoute, setTripSlugs, slugOf, type Route } from "./routing";
 
 describe("parseRoute", () => {
   it("opens the route tab for an empty or unknown hash", () => {
@@ -38,5 +38,17 @@ describe("hrefFor", () => {
       { tab: "more" },
     ];
     for (const route of routes) expect(parseRoute(hrefFor(route))).toEqual(route);
+  });
+});
+
+describe("trip slugs", () => {
+  it("reads the route under a known slug and writes links inside the open trip", () => {
+    setTripSlugs(["austria", "dolomites"], "austria");
+    expect(slugOf("#austria/stays/budapest")).toBe("austria");
+    expect(slugOf("#stays/budapest")).toBeNull();
+    expect(parseRoute("#austria/stays/budapest")).toEqual({ tab: "stays", areaId: "budapest" });
+    expect(hrefFor({ tab: "day", day: 2 })).toBe("#austria/day/2");
+    expect(parseRoute(hrefFor({ tab: "places", baseId: "balaton" }))).toEqual({ tab: "places", baseId: "balaton" });
+    setTripSlugs([], null);
   });
 });

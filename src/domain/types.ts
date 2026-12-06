@@ -19,11 +19,13 @@ export type ClockTime = string;
 
 export type LatLng = { lat: number; lng: number };
 
-export type CountryCode = "IT";
+/** "AT-HU" is a trip across Austria and Hungary; no holiday calendar is loaded for it yet. */
+export type CountryCode = "IT" | "AT-HU";
 
 export type Child = {
   id: string;
-  gender: "girl" | "boy";
+  /** "any" when the family gave only an age: labelled "ילד/ה בן/בת 5". */
+  gender: "girl" | "boy" | "any";
   birthDate: IsoDate;
 };
 
@@ -50,7 +52,9 @@ export type Drive =
   | { kind: "walk" }
   | { kind: "local"; minutes: number }
   /** The day itself is the drive, e.g. between bases or to the airport. */
-  | { kind: "transfer"; minutes: number; route: string };
+  | { kind: "transfer"; minutes: number; route: string }
+  /** No source gives the time; shown as unknown, never guessed. */
+  | { kind: "unlisted" };
 
 export type Meals = { breakfast: string; lunch: string; dinner: string };
 
@@ -90,7 +94,8 @@ export type Opening =
   /** Read from the lookup source with this URL, which must be in the place's sources. */
   | { kind: "listed"; closedWeekdays: Weekday[]; closedDates: MonthDay[]; sourceUrl: string };
 
-export type StrollerAccess = "yes" | "partial" | "no";
+/** "unknown" when no source says: shown as unknown, and never passes the stroller filter. */
+export type StrollerAccess = "yes" | "partial" | "no" | "unknown";
 
 export type Amenities = {
   playground: boolean;
@@ -106,10 +111,12 @@ export type Place = {
   name: string;
   local: string;
   location: LatLng;
-  minAge: number;
+  /** Unset when no source gives one. */
+  minAge?: number;
   stroller: StrollerAccess;
-  setting: "indoor" | "outdoor" | "both";
-  napNote: string;
+  /** "unknown" passes neither the indoor nor the outdoor filter. */
+  setting: "indoor" | "outdoor" | "both" | "unknown";
+  napNote?: string;
   fit: ChildFit[];
   sources: Source[];
   amenities: Amenities;

@@ -145,5 +145,35 @@
     "artist": "Roberto P",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "base:balaton": {
+    "file": "File:View of Lake Balaton from Siófok 2010.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Lake_Balaton_from_Si%C3%B3fok_2010.jpg",
+    "artist": "Gothika",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "אגם בלטון מסיופוק: מים רחבים וחוף"
+  },
+  "base:salzkammergut": {
+    "file": "File:Hallstatt Panorama.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Hallstatt_Panorama.jpg",
+    "artist": "Sergey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "הלשטט על שפת האגם, בין ההרים"
+  },
+  "base:budapest": {
+    "file": "File:Hungarian Parliament Building 2023-9.jpg",
+    "kind": "hero",
+    "focus": [0.5, 0.5],
+    "page": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg",
+    "artist": "Pierre Blaché",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "alt": "בניין הפרלמנט בבודפשט על הדנובה"
   }
 }

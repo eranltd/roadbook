@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AREAS } from "../research/stays";
-import { AREA_FRAME, SIGHTS } from "./places";
+import { TRIPS } from "../trips";
 import frames from "./frames.json";
 import { frameSize, inFrame, toPercent } from "./project";
 import { spread } from "./spread";
@@ -21,13 +20,16 @@ describe("map projection", () => {
     expect(height).toBeLessThan(400);
   });
 
-  it("has every place to stay and every landmark inside its area's map", () => {
-    for (const area of AREAS) {
-      const frame = AREA_FRAME[area.id];
-      expect(frame, area.id).toBeDefined();
-      if (!frame) continue;
-      for (const stay of area.stays) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
-      for (const sight of SIGHTS[frame]) expect(inFrame(frame, sight.at), sight.id).toBe(true);
+  it("has every place to stay, landmark and route stop inside its map, in every trip", () => {
+    for (const { slug, areas, map } of TRIPS) {
+      for (const stop of map.stops) expect(inFrame(map.region, stop.at), `${slug} ${stop.areaId}`).toBe(true);
+      for (const area of areas) {
+        const frame = map.areaFrame[area.id];
+        expect(frame, `${slug} ${area.id}`).toBeDefined();
+        if (!frame) continue;
+        for (const stay of area.stays) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
+        for (const sight of map.sights[frame] ?? []) expect(inFrame(frame, sight.at), sight.id).toBe(true);
+      }
     }
   });
 });

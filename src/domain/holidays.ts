@@ -55,5 +55,8 @@ export function publicHoliday(iso: IsoDate, country: CountryCode): HolidayId | n
       const year = Number(iso.slice(0, 4));
       return iso === addDays(easterSunday(year), 1) ? "easterMonday" : null;
     }
+    case "AT-HU":
+      // No sourced calendar yet: say nothing rather than guess.
+      return null;
   }
 }
