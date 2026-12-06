@@ -1,4 +1,4 @@
-import { distanceKm, fitFor } from "../../domain/places";
+import { distanceKm, fitFor, roughMinutes } from "../../domain/places";
 import type { Base, Child, IsoDate, Place } from "../../domain/types";
 import { childLabel, formatKm, weekdayNameOf } from "../../copy/format";
 import { he } from "../../copy/he";
@@ -7,6 +7,7 @@ import { Landmark, Trees } from "../../ui/icons";
 import { PhotoImage } from "../../ui/PhotoImage";
 import { FIT_DOT_CLASS } from "./fitDot";
 import { PlaceSources } from "./PlaceSources";
+import { NavButtons } from "../shared/NavButtons";
 
 /** Null for a public space, where opening hours do not apply. */
 function openingText(place: Place): string | null {
@@ -15,6 +16,16 @@ function openingText(place: Place): string | null {
   if (opening.kind === "public") return null;
   if (opening.closedWeekdays.length === 0) return he.places.openEveryDay;
   return he.places.closedOn(opening.closedWeekdays.map(weekdayNameOf).join(", "));
+}
+
+/** A sourced closing only: today first, then the weekend days families plan around. */
+function closedFlag(place: Place, today: number): string | null {
+  const { opening } = place;
+  if (opening?.kind !== "listed") return null;
+  if (opening.closedWeekdays.includes(today as 0)) return he.places.closedToday;
+  if (opening.closedWeekdays.includes(0)) return he.places.closedSunday;
+  if (opening.closedWeekdays.includes(6)) return he.places.closedSaturday;
+  return null;
 }
 
 type PlaceCardProps = {
@@ -47,21 +58,29 @@ function PlaceThumb({ place, tone }: { place: Place; tone: string }) {
 
 export function PlaceCard({ place, base, kids, asOf, tone }: PlaceCardProps) {
   const opening = openingText(place);
+  const km = distanceKm(base.location, place.location);
+  const rough = roughMinutes(km);
+  const closed = closedFlag(place, new Date().getDay());
 
   return (
-    <article className="card p-4">
+    <article id={`place-${place.id}`} className="card scroll-mt-28 p-4">
       <div className="flex items-start gap-3.5">
         <PlaceThumb place={place} tone={tone} />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <h3 className="headline text-lead text-ink">{place.name}</h3>
             <span className="chip shrink-0 bg-surface-2 text-ink-2">
-              <span className="font-num">{formatKm(distanceKm(base.location, place.location))}</span>
+              <span className="font-num">{formatKm(km)}</span>
+              <span className="sr-only"> {he.places.airDistance}</span>
             </span>
           </div>
           <p className="mt-0.5 text-caption text-ink-3" dir="ltr">
             {place.local}
           </p>
+          <p className="mt-1 text-caption text-ink-3">
+            {he.places.airDistance} · {he.places.estimate(rough.minutes, rough.walk)}
+          </p>
+          {closed && <p className="chip mt-1.5 bg-surface-2 text-caption font-semibold text-warn">{closed}</p>}
         </div>
       </div>
 
@@ -99,6 +118,8 @@ export function PlaceCard({ place, base, kids, asOf, tone }: PlaceCardProps) {
           </>
         )}
       </p>
+
+      <NavButtons to={place.location} name={place.name} />
 
       <PlaceSources place={place} />
     </article>

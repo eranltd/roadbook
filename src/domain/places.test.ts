@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { filterPlaces, matchesFilter, openOnWeekday, rankPlaces } from "./places";
+import {
+  filterPlaces,
+  matchesFilter,
+  openOnWeekday,
+  rankPlaces,
+  roughMinutes,
+  sortPlaces,
+  type PlaceSort,
+} from "./places";
 import { makePlace } from "./test/makeTrip";
 import type { FamilySource } from "./types";
 
@@ -62,5 +70,32 @@ describe("filters", () => {
       }),
     ];
     expect(filterPlaces(places, ["playground", "indoor"]).map((place) => place.id)).toEqual(["both"]);
+  });
+});
+
+describe("sortPlaces and roughMinutes", () => {
+  const origin = { lat: 45, lng: 10 };
+  const near = makePlace({
+    id: "near",
+    location: { lat: 45.001, lng: 10 },
+    fit: [{ childId: "kid", level: "caveat", note: "" }],
+  });
+  const far = makePlace({
+    id: "far",
+    location: { lat: 45.05, lng: 10 },
+    fit: [{ childId: "kid", level: "fits", note: "" }],
+    sources: [{ kind: "family", name: "x", quote: "y" }],
+  });
+
+  it("sorts by recommendation, by distance, or by fit for the kids", () => {
+    const ids = (sort: PlaceSort) => sortPlaces([near, far], sort, origin, ["kid"]).map((place) => place.id);
+    expect(ids("recommended")).toEqual(["far", "near"]);
+    expect(ids("closest")).toEqual(["near", "far"]);
+    expect(ids("kids")).toEqual(["far", "near"]);
+  });
+
+  it("walks short distances and drives longer ones", () => {
+    expect(roughMinutes(1)).toEqual({ minutes: 17, walk: true });
+    expect(roughMinutes(15)).toEqual({ minutes: 26, walk: false });
   });
 });

@@ -54,6 +54,35 @@ export function rankPlaces(places: readonly Place[], origin: LatLng, childIds: r
   return keyed.map((entry) => entry.place);
 }
 
+export type PlaceSort = "recommended" | "closest" | "kids";
+
+/** Recommended is `rankPlaces`; closest is distance only; kids is fit across the children, then distance. */
+export function sortPlaces(
+  places: readonly Place[],
+  sort: PlaceSort,
+  origin: LatLng,
+  childIds: readonly string[],
+): Place[] {
+  if (sort === "recommended") return rankPlaces(places, origin, childIds);
+  const keyed = places.map((place) => ({
+    place,
+    fit: fitScore(place, childIds),
+    km: distanceKm(origin, place.location),
+  }));
+  keyed.sort((a, b) => (sort === "kids" ? b.fit - a.fit || a.km - b.km : a.km - b.km));
+  return keyed.map((entry) => entry.place);
+}
+
+/**
+ * A rough time from the base, always shown as an estimate: walking under 1.5 km (4.5 km/h), otherwise driving
+ * (45 km/h); both add 30% for roads not being straight lines.
+ */
+export function roughMinutes(km: number): { minutes: number; walk: boolean } {
+  const walk = km < 1.5;
+  const minutes = Math.max(1, Math.round(((km * 1.3) / (walk ? 4.5 : 45)) * 60));
+  return { minutes, walk };
+}
+
 /** True or false only when a source says so; null when nobody checked. */
 export function openOnWeekday(place: Place, weekday: Weekday): boolean | null {
   const opening = place.opening;

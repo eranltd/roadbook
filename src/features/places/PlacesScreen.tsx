@@ -1,18 +1,41 @@
 import { useState } from "react";
+import { matchesQuery } from "../../domain/search";
 import { useTrip } from "../../app/TripContext";
 import { he } from "../../copy/he";
-import { filterPlaces, rankPlaces, type PlaceFilter } from "../../domain/places";
+import {
+  filterPlaces,
+  matchesFilter,
+  PLACE_FILTERS,
+  sortPlaces,
+  type PlaceFilter,
+  type PlaceSort,
+} from "../../domain/places";
+import type { Base, Place } from "../../domain/types";
 import type { CSSProperties } from "react";
 import { basePhoto } from "../../data/photos";
 import { Chip } from "../../ui/Chip";
 import { Container } from "../../ui/Container";
-import { BadgeCheck, CircleQuestionMark, HandHeart } from "../../ui/icons";
+import { BadgeCheck, CircleQuestionMark, HandHeart, Search, X } from "../../ui/icons";
 import { PhotoImage } from "../../ui/PhotoImage";
 import { baseTone } from "../shared/baseTone";
 import { SectionTitle } from "../../ui/SectionTitle";
 import { Segmented } from "../../ui/Segmented";
 import { FilterBar } from "./FilterBar";
 import { PlaceCard } from "./PlaceCard";
+
+/** Everything a search may match: names in both scripts, the town, the type, and the facts the chips filter on. */
+function searchFields(place: Place, base: Base): string[] {
+  return [
+    place.name,
+    place.local,
+    base.name,
+    base.local,
+    he.places.setting[place.setting],
+    ...PLACE_FILTERS.filter((filter) => matchesFilter(place, filter)).map((filter) => he.places.filters[filter]),
+  ];
+}
+
+const SORTS: readonly PlaceSort[] = ["recommended", "closest", "kids"];
 
 type PlacesScreenProps = {
   /** From the URL; an unknown id falls back to the first base. */
@@ -23,12 +46,20 @@ type PlacesScreenProps = {
 export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
   const { trip, itinerary } = useTrip();
   const [active, setActive] = useState<PlaceFilter[]>([]);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<PlaceSort>("recommended");
   const base = trip.bases.find((item) => item.id === baseId) ?? trip.bases[0];
   if (!base) return null; // a trip with no bases; validateTrip reports it
 
   const childIds = trip.children.map((child) => child.id);
   const inBase = trip.places.filter((place) => place.baseId === base.id);
-  const shown = rankPlaces(filterPlaces(inBase, active), base.location, childIds);
+  const shown = sortPlaces(
+    filterPlaces(inBase, active).filter((place) => matchesQuery(query, searchFields(place, base))),
+    sort,
+    base.location,
+    childIds,
+  );
+  const narrowed = query.trim() !== "" || active.length > 0;
 
   const photo = basePhoto(base.id);
   const tone = { "--tone": baseTone(trip, base.id) } as CSSProperties;
@@ -62,7 +93,45 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
         />
       )}
 
+      <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 -mx-4 mt-4 bg-bg/95 px-4 py-2 backdrop-blur-sm">
+        <label className="relative block">
+          <span className="sr-only">{he.places.search}</span>
+          <Search
+            className="pointer-events-none absolute start-3.5 top-1/2 size-4.5 -translate-y-1/2 text-ink-3"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={he.places.searchPlaceholder}
+            enterKeyHint="search"
+            autoComplete="off"
+            className="min-h-12 w-full rounded-chip border border-line-2 bg-surface ps-11 pe-12 text-control text-ink placeholder:text-ink-3 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label={he.places.clear}
+              className="absolute end-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-2"
+            >
+              <X className="size-4.5" aria-hidden="true" />
+            </button>
+          )}
+        </label>
+      </div>
+
       <FilterBar active={active} onToggle={toggle} />
+
+      <div className="mt-3">
+        <Segmented
+          label={he.places.sort}
+          value={sort}
+          onChange={setSort}
+          options={SORTS.map((value) => ({ value, label: he.places.sorts[value] }))}
+        />
+      </div>
 
       <ul className="mt-3 flex flex-wrap gap-2" aria-label={he.places.sourceKindsLabel}>
         <li>
@@ -89,13 +158,26 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
         <span aria-hidden="true" className="size-2.5 rounded-full bg-[var(--tone)]" />
         {he.places.count(shown.length, base.name)}
       </h2>
+      <p className="sr-only" role="status">
+        {narrowed ? he.places.results(shown.length) : ""}
+      </p>
 
       {shown.length === 0 ? (
-        <p className="mt-3 rounded-card border-2 border-dashed border-line-2 px-4 py-8 text-center text-body text-ink-2">
-          {he.places.empty}
-        </p>
+        <div className="mt-3 rounded-card border-2 border-dashed border-line-2 px-4 py-8 text-center text-body text-ink-2">
+          <p>{query.trim() ? he.places.noResults(query.trim()) : he.places.empty}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setActive([]);
+            }}
+            className="press mt-4 min-h-11 rounded-chip border border-line-3 px-4 text-small font-medium text-brand"
+          >
+            {he.places.clearAll}
+          </button>
+        </div>
       ) : (
-        <ol key={`${base.id}:${active.join(",")}`} className="mt-3 grid gap-3">
+        <ol key={`${base.id}:${active.join(",")}:${sort}`} className="mt-3 grid gap-3">
           {shown.map((place, index) => (
             <li key={place.id} className="rise" style={{ "--i": index } as CSSProperties}>
               <PlaceCard
