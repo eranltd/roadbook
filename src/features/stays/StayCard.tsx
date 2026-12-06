@@ -1,6 +1,7 @@
 import { he } from "../../copy/he";
 import { formatUsdPerNight, type Amenity, type AmenityState, type StayOption } from "../../data/research/stays";
 import { Check, CircleQuestionMark } from "../../ui/icons";
+import { NavButtons } from "../shared/NavButtons";
 
 const copy = he.stays;
 const AMENITIES: readonly Amenity[] = ["breakfast", "kitchen", "pool", "parking", "familyRoom"];
@@ -121,15 +122,13 @@ export function StayCard({ stay, highlighted = false }: { stay: StayOption; high
         ) : (
           <span />
         )}
-        <a
-          href={stay.url}
-          target="_blank"
-          rel="noreferrer"
-          className="press shrink-0 self-start rounded-chip border border-line-3 px-4 py-2 text-small font-medium text-brand"
-        >
-          {copy.site} ↗
-        </a>
       </div>
+      <NavButtons
+        to={stay.coords}
+        name={stay.name}
+        approximate={stay.coords.approximate === true}
+        site={{ url: stay.url, label: copy.site }}
+      />
     </article>
   );
 }

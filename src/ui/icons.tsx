@@ -24,6 +24,9 @@ export {
   Landmark,
   MapPin,
   Moon,
+  Navigation,
+  Search,
+  X,
   Route,
   Share,
   Signpost,
@@ -89,6 +92,16 @@ export function LockMark(props: IconProps) {
       <rect x="3" y="11" width="18" height="11" rx="3" />
       <path className="shackle" d="M7 11V7a5 5 0 0 1 10 0v4" />
       <path d="M12 15.5v2" />
+    </Svg>
+  );
+}
+
+/** A chat bubble with a handset, read as WhatsApp without copying its mark. */
+export function ChatPhone(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z" />
+      <path d="M9.2 8.6c0-.3.3-.6.6-.6h.8l.8 1.9-.7.6a5 5 0 0 0 2.3 2.3l.6-.7 1.9.8v.8c0 .3-.3.6-.6.6A5.9 5.9 0 0 1 9.2 8.6z" />
     </Svg>
   );
 }

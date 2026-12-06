@@ -25,6 +25,8 @@ export const he = {
   },
   header: {
     home: "למסלול",
+    contact: "דברו עם ערן",
+    contactLabel: "דברו עם ערן בווטסאפ (נפתח בווטסאפ)",
     switchTo: { light: "מצב בהיר", dark: "מצב ערב" } satisfies Record<ThemeName, string>,
   },
   sample: {
@@ -155,7 +157,28 @@ export const he = {
     closedOn: (weekdays: string) => `סגור ב${weekdays} לפי האתר`,
     recommendedBy: (names: string) => `המליצו ${names}`,
     lookupSource: "נבדק · לא ממשפחה",
+    search: "חיפוש מקום",
+    searchPlaceholder: "שם, עיר, סוג… (גם באנגלית)",
+    clear: "ניקוי החיפוש",
+    results: (count: number) => (count === 1 ? "תוצאה אחת" : `${count} תוצאות`),
+    noResults: (query: string) => `אין מקום שמתאים ל«${query}» עם הסינונים האלה.`,
+    clearAll: "ניקוי חיפוש וסינונים",
+    sort: "מיון",
+    sorts: { recommended: "מומלץ", closest: "הכי קרוב", kids: "לבנות" },
+    airDistance: "בקו אוויר",
+    estimate: (minutes: number, walk: boolean) => `כ־${minutes} דק׳ ${walk ? "הליכה" : "נסיעה"} (הערכה)`,
+    closedToday: "סגור היום",
+    closedSunday: "סגור בראשון",
+    closedSaturday: "סגור בשבת",
+    setting: { indoor: "מקורה", outdoor: "בחוץ", both: "מקורה ובחוץ" },
     unverifiedSource: "לא אומת",
+  },
+  navigate: {
+    google: "נווט",
+    googleApprox: "נווט לכפר",
+    googleLabel: (name: string, approximate: boolean) =>
+      `נווט אל ${name} בגוגל מפות${approximate ? " (לכפר, המיקום המדויק לא ידוע)" : ""}`,
+    wazeLabel: (name: string) => `נווט אל ${name} בווייז`,
   },
   more: {
     title: "עוד לדרך",

@@ -218,3 +218,25 @@ test("offline reload keeps the shell", async ({ page, context }, testInfo) => {
   await expect(pageTitle(page, he.more.title)).toBeVisible();
   await shot(page, testInfo, "offline-more");
 });
+
+test("searching places filters the cards, and each card navigates with Google Maps and Waze", async ({ page }) => {
+  await page.goto("/#places/verona");
+  const cards = page.getByRole("article");
+  const all = await cards.count();
+  expect(all).toBeGreaterThan(1);
+
+  const search = page.getByRole("searchbox", { name: he.places.search });
+  await search.fill("GIUSTI");
+  await expect(cards).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 3, name: "גן ג'וסטי" })).toBeVisible();
+
+  const google = cards.first().getByRole("link", { name: /גוגל מפות/ });
+  await expect(google).toHaveAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=45.4455,11.0012");
+  const waze = cards.first().getByRole("link", { name: /ווייז/ });
+  await expect(waze).toHaveAttribute("href", "https://waze.com/ul?ll=45.4455,11.0012&navigate=yes");
+
+  await search.fill("zzzz");
+  await expect(cards).toHaveCount(0);
+  await page.getByRole("button", { name: he.places.clearAll }).click();
+  await expect(cards).toHaveCount(all);
+});

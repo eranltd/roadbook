@@ -22,6 +22,8 @@ jobs:
       BASE_PATH: /roadbook/
       # SHA-1 of the lock-screen password. Only the hash lives in the repo.
       VITE_GATE_SHA1: 1bf47e02caf6a6d9720ee97ec54ecdae4fc7c254
+      # WhatsApp number for the header pill: a repo variable, so it never lands in the code. Unset hides the pill.
+      VITE_CONTACT_WHATSAPP: ${{ vars.VITE_CONTACT_WHATSAPP }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
