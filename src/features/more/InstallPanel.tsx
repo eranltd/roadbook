@@ -1,5 +1,6 @@
 import { he } from "../../copy/he";
 import { useInstalled } from "../../lib/useInstalled";
+import { Smartphone } from "../../ui/icons";
 import { Section } from "../../ui/Section";
 
 const { install } = he.more;
@@ -9,16 +10,21 @@ export function InstallPanel() {
   const installed = useInstalled();
 
   return (
-    <Section title={install.title} framed className="mt-3">
+    <Section title={install.title} icon={Smartphone} framed className="mt-3">
       {installed ? (
-        <p className="mt-3 text-body leading-relaxed text-ink">{install.installed}</p>
+        <p className="mt-3 text-body text-ink">{install.installed}</p>
       ) : (
         <>
-          <p className="mt-3 text-small leading-relaxed text-ink-2">{install.intro}</p>
-          <ol className="mt-3 grid gap-2 text-body leading-snug text-ink">
+          <p className="mt-3 text-small text-ink-2">{install.intro}</p>
+          <ol className="mt-3 grid gap-2.5 text-body text-ink">
             {install.steps.map((step, index) => (
-              <li key={step} className="flex gap-2">
-                <span className="font-num text-brand">{String(index + 1).padStart(2, "0")}</span>
+              <li key={step} className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="font-num grid size-6 shrink-0 place-items-center rounded-full bg-brand-soft text-caption font-semibold text-brand"
+                >
+                  {index + 1}
+                </span>
                 <span>{step}</span>
               </li>
             ))}

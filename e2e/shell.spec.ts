@@ -2,6 +2,7 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { shortDate, weekdayName } from "../src/copy/format";
 import { he } from "../src/copy/he";
+import { AREAS } from "../src/data/research/stays";
 import { SAMPLE_TRIP } from "../src/data/sample/trip";
 
 // Text comes from the app's own copy and sample data, so a copy edit changes the app and the test together. What the
@@ -31,11 +32,11 @@ test("shell is Hebrew, RTL, and installable on the iPhone", async ({ page }, tes
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
-  await expect(pageTitle(page, he.route.line1)).toBeVisible();
+  await expect(pageTitle(page, he.route.title)).toBeVisible();
   await expect(page.getByRole("navigation", { name: he.nav.label })).toBeVisible();
   await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute(
     "content",
-    "black-translucent",
+    "default",
   );
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-touch-icon/);
 
@@ -48,22 +49,43 @@ test("shell is Hebrew, RTL, and installable on the iPhone", async ({ page }, tes
   expect(manifest).toMatchObject({ lang: "he", dir: "rtl", display: "standalone" });
 
   await expectNoHorizontalOverflow(page);
-  await shot(page, testInfo, "route-dark");
+  await shot(page, testInfo, "route-light");
 });
 
-test("every tab, in dark and light, and the choice survives a reload", async ({ page }, testInfo) => {
+test("photos come from the app itself and load, with credits on the more tab", async ({ page }) => {
+  await page.goto("/#places");
+  const first = page.locator("main img").first();
+  await expect(first).toBeVisible();
+  await expect.poll(() => first.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const sources = await page
+    .locator("main img")
+    .evaluateAll((imgs) =>
+      imgs.map((img) => new URL((img as HTMLImageElement).currentSrc || (img as HTMLImageElement).src).origin),
+    );
+  expect(new Set(sources)).toEqual(new Set([new URL(page.url()).origin]));
+
+  await tab(page, "more").click();
+  await expect(page.getByRole("heading", { name: he.more.credits.title })).toBeVisible();
+  await expect(page.getByRole("link", { name: he.more.credits.source }).first()).toHaveAttribute(
+    "href",
+    /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+  );
+});
+
+test("every tab, in light and dark, and the choice survives a reload", async ({ page }, testInfo) => {
   await page.goto("/");
   const screens = [
-    { id: "route", title: he.route.line1 },
+    { id: "route", title: he.route.title },
+    { id: "stays", title: he.stays.title },
     { id: "day", title: he.day.title },
     { id: "places", title: he.places.title },
     { id: "more", title: he.more.title },
   ] as const;
 
-  for (const theme of ["dark", "light"] as const) {
-    if (theme === "light") {
-      await page.getByRole("button", { name: he.header.switchTo.light }).click();
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  for (const theme of ["light", "dark"] as const) {
+    if (theme === "dark") {
+      await page.getByRole("button", { name: he.header.switchTo.dark }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     }
     for (const screen of screens) {
       await tab(page, screen.id).click();
@@ -75,7 +97,29 @@ test("every tab, in dark and light, and the choice survives a reload", async ({ 
   }
 
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the route is one table, and each area opens its stays to compare", async ({ page }, testInfo) => {
+  await page.goto("/");
+  const table = page.getByRole("table", { name: he.route.tableLabel });
+  await expect(table.getByRole("row")).toHaveCount(AREAS.length + 2); // head, areas, total
+  await expect(page.getByText(he.route.total(AREAS.reduce((sum, area) => sum + area.nights, 0)))).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+
+  const garda = AREAS[1];
+  if (!garda) throw new Error("the route needs a second area");
+  await table.getByRole("link", { name: garda.name }).click();
+  await expect(page).toHaveURL(new RegExp(`#stays/${garda.id}$`));
+  await expect(pageTitle(page, he.stays.title)).toBeVisible();
+  const quick = page.getByRole("table", { name: he.stays.quickLabel(garda.name) });
+  await expect(quick.getByRole("row")).toHaveCount(garda.stays.length + 1);
+  await expect(page.getByRole("article")).toHaveCount(garda.stays.length);
+  for (const stay of garda.stays) {
+    await expect(page.getByRole("heading", { level: 3, name: stay.name })).toBeVisible();
+  }
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "stays-garda-light");
 });
 
 test("a day has a main plan, a fallback, rain, naps, and a holiday warning", async ({ page }, testInfo) => {
@@ -95,7 +139,7 @@ test("a day has a main plan, a fallback, rain, naps, and a holiday warning", asy
   await expect(page.getByRole("heading", { level: 2, name: second.main.title })).toBeVisible();
   await expect(page.getByText(he.shopping.holiday(he.holidays.ferragosto))).toBeVisible();
   await expectNoHorizontalOverflow(page);
-  await shot(page, testInfo, "day-holiday-dark");
+  await shot(page, testInfo, "day-holiday-light");
 });
 
 test("places put family recommendations first, and filters narrow the list", async ({ page }, testInfo) => {
@@ -117,7 +161,7 @@ test("places put family recommendations first, and filters narrow the list", asy
   await page.getByRole("button", { name: mountains.shortLabel, exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`#places/${mountains.id}$`));
   await expectNoHorizontalOverflow(page);
-  await shot(page, testInfo, "places-mountains-dark");
+  await shot(page, testInfo, "places-mountains-light");
 });
 
 test("moving the trip moves every weekday, and warns when the shopping day lands on a closure", async ({
@@ -128,18 +172,18 @@ test("moving the trip moves every weekday, and warns when the shopping day lands
   await page.goto("/#more");
   await page.getByLabel(he.more.dates.start).fill(start);
   await expect(page.getByText(shoppingWarning("2027-08-22"))).toBeVisible();
-  await shot(page, testInfo, "dates-form-dark");
+  await shot(page, testInfo, "dates-form-light");
 
   await tab(page, "route").click();
   await expect(page.getByText(he.route.weekdayRange(weekdayName(start), weekdayName(end)))).toBeVisible();
   await expect(page.getByText(shoppingWarning("2027-08-22"))).toBeVisible();
   await expectNoHorizontalOverflow(page);
-  await shot(page, testInfo, "dates-shifted-dark");
+  await shot(page, testInfo, "dates-shifted-light");
 });
 
 test("offline reload keeps the shell", async ({ page, context }, testInfo) => {
   await page.goto("/");
-  await expect(pageTitle(page, he.route.line1)).toBeVisible();
+  await expect(pageTitle(page, he.route.title)).toBeVisible();
   // The worker installs on the first visit and controls the next one.
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -149,7 +193,7 @@ test("offline reload keeps the shell", async ({ page, context }, testInfo) => {
 
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(pageTitle(page, he.route.line1)).toBeVisible();
+  await expect(pageTitle(page, he.route.title)).toBeVisible();
   await tab(page, "more").click();
   await expect(page.getByRole("status")).toContainText(he.more.network.offline);
   await expect(pageTitle(page, he.more.title)).toBeVisible();

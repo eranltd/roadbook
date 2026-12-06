@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { THEME_COLOR, THEME_KEY, applyTheme, readTheme, themeBootScript, writeTheme } from "./theme";
 
 function headWithThemeMetas() {
-  document.head.innerHTML = `<meta name="theme-color" content="${THEME_COLOR.dark}"><meta name="color-scheme" content="dark">`;
+  document.head.innerHTML = `<meta name="theme-color" content="${THEME_COLOR.light}"><meta name="color-scheme" content="light">`;
 }
 
 const meta = (name: string) => document.querySelector(`meta[name="${name}"]`)?.getAttribute("content");
@@ -14,38 +14,38 @@ afterEach(() => {
 });
 
 describe("theme choice", () => {
-  it("stays dark unless light was chosen on this device", () => {
-    expect(readTheme()).toBe("dark");
-    localStorage.setItem(THEME_KEY, "something else");
-    expect(readTheme()).toBe("dark");
-    writeTheme("light");
+  it("stays light unless dark was chosen on this device", () => {
     expect(readTheme()).toBe("light");
+    localStorage.setItem(THEME_KEY, "something else");
+    expect(readTheme()).toBe("light");
+    writeTheme("dark");
+    expect(readTheme()).toBe("dark");
   });
 
   it("paints the page and the browser chrome", () => {
     headWithThemeMetas();
-    applyTheme("light");
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(meta("theme-color")).toBe(THEME_COLOR.light);
-    expect(meta("color-scheme")).toBe("light");
+    applyTheme("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(meta("theme-color")).toBe(THEME_COLOR.dark);
+    expect(meta("color-scheme")).toBe("dark");
   });
 });
 
 describe("the inline head script", () => {
   const runBootScript = () => new Function(themeBootScript())();
 
-  it("applies a saved light choice before the app loads", () => {
+  it("applies a saved dark choice before the app loads", () => {
     headWithThemeMetas();
-    localStorage.setItem(THEME_KEY, "light");
+    localStorage.setItem(THEME_KEY, "dark");
     runBootScript();
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(meta("theme-color")).toBe(THEME_COLOR.light);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(meta("theme-color")).toBe(THEME_COLOR.dark);
   });
 
-  it("leaves the dark default alone", () => {
+  it("leaves the light default alone", () => {
     headWithThemeMetas();
     runBootScript();
     expect(document.documentElement.dataset.theme).toBeUndefined();
-    expect(meta("theme-color")).toBe(THEME_COLOR.dark);
+    expect(meta("theme-color")).toBe(THEME_COLOR.light);
   });
 });

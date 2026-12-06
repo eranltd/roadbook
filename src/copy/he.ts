@@ -1,6 +1,7 @@
 import type { TabId } from "../app/routing";
 import type { HolidayId } from "../domain/holidays";
 import type { PlaceFilter } from "../domain/places";
+import type { Amenity, AmenityState } from "../data/research/stays";
 import type { FitLevel, Meals, StrollerAccess } from "../domain/types";
 import type { ThemeName } from "../lib/theme";
 
@@ -20,21 +21,21 @@ export const he = {
   },
   nav: {
     label: "ניווט ראשי",
-    tabs: { route: "מסלול", day: "יום", places: "מקומות", more: "עוד" } satisfies Record<TabId, string>,
+    tabs: { route: "מסלול", stays: "לינה", day: "ימים", places: "מקומות", more: "עוד" } satisfies Record<TabId, string>,
   },
   header: {
     home: "למסלול",
-    switchTo: { light: "מצב בהיר", dark: "מצב כהה" } satisfies Record<ThemeName, string>,
+    switchTo: { light: "מצב בהיר", dark: "מצב ערב" } satisfies Record<ThemeName, string>,
   },
   sample: {
     tag: "דוגמה",
     data: "נתוני דוגמה",
-    tripEyebrow: "טיול לדוגמה",
     whatIsIt: "מה זה נתוני הדוגמה",
     routeFooter: "נתוני דוגמה · לא משפחה אמיתית. הבינה מסדרת. היא לא ממציאה.",
     dayFooter: "תוכנית לדוגמה, לא המלצה של משפחה.",
   },
   gate: {
+    greeting: "ברוכים הבאים",
     title: "הטיול נעול",
     sub: "הסיסמה אצל ערן.",
     label: "סיסמה",
@@ -63,22 +64,53 @@ export const he = {
     stStephen: "יום סטפנוס הקדוש",
   } satisfies Record<HolidayId, string>,
   route: {
-    eyebrow: "משפחות ישראליות · אירופה בנהיגה",
-    line1: "החבר לדרך",
-    line2: "שמכיר את המקום",
-    sub: "המלצה עם שם. תוכנית ליום, לגשם, ולשנת הצהריים.",
+    title: "המסלול",
+    sub: "מאיפה מתחילים, באיזה סדר, וכמה לילות. לשתי בנות, 2 ו־5.",
     weekdayRange: (from: string, to: string) => `${from} עד ${to}`,
-    stats: { days: "ימים", bases: "בסיסים", children: "ילדים" },
-    daysTitle: "הימים",
-    daysSub: "עיקרית בכל שורה. ביום עצמו יש גם חלופה וגשם.",
+    start: "מתחילים בוורונה",
+    tableLabel: "האזורים לפי הסדר",
+    cols: { area: "אזור", nights: "לילות", why: "למה" },
+    total: (nights: number) => `סה״כ ${nights} לילות`,
+    toStays: "איפה לישון",
+    note: "המלצה, לא הזמנה. ימי הדוגמה בלשונית «ימים» עדיין בחלוקה הישנה.",
+  },
+  stays: {
+    title: "איפה לישון",
+    sub: "מקומות אמיתיים בכל אזור, זה לצד זה.",
+    area: "אזור",
+    nights: (count: number) => (count === 1 ? "לילה אחד" : `${count} לילות`),
+    quickLabel: (area: string) => `השוואה מהירה: ${area}`,
+    cols: { name: "מקום", price: "ללילה", best: "הכי טוב ל" },
+    pick: "הבחירה",
+    perNight: "ללילה",
+    estimate: "הערכה",
+    noPrice: "אין מחיר",
+    checked: (source: string, date: string) => `${source} · נבדק ${date}`,
+    amenity: {
+      breakfast: "ארוחת בוקר",
+      kitchen: "מטבח",
+      pool: "בריכה",
+      parking: "חניה",
+      familyRoom: "חדר משפחה",
+    } satisfies Record<Amenity, string>,
+    state: { yes: "יש", paid: "בתשלום", no: "אין", unlisted: "לא צוין" } satisfies Record<
+      AmenityState["state"],
+      string
+    >,
+    distance: "מרחק",
+    kids: "לילדות",
+    details: "מה בדיוק",
+    site: "לאתר",
+    disclaimer:
+      "מקומות אמיתיים, שום דבר לא הוזמן. ליד כל מחיר כתוב המקור ומתי נבדק; «הערכה» היא טווח ממגמת מחירים, לא הצעה לתאריכים. «לא צוין» אומר שהמקור לא מזכיר.",
   },
   day: {
     title: "סדר היום",
     sub: "עיקרית, חלופה, וגשם. ארוחת הערב במקום שבו היום נגמר.",
     railLabel: "ימי הטיול",
-    main: { eyebrow: "התוכנית", title: "עיקרית" },
-    alt: { eyebrow: "אם לא", title: "חלופה" },
-    rain: { eyebrow: "אם יורד", title: "גשם" },
+    main: { title: "התוכנית" },
+    alt: { title: "אם לא מסתדר" },
+    rain: { title: "אם יורד גשם" },
     drive: "נסיעה",
     walk: "ברגל מהבסיס",
     fromBase: (duration: string) => `${duration} מהבסיס`,
@@ -87,7 +119,6 @@ export const he = {
     meal: { breakfast: "בוקר", lunch: "צהריים", dinner: "ערב" } satisfies Record<keyof Meals, string>,
   },
   places: {
-    eyebrow: "הבנק",
     title: "בנק המקומות",
     sub: "קודם אזור. בתוכו: מי המליץ, אחר כך ההתאמה, אחר כך המרחק.",
     area: "אזור",
@@ -119,9 +150,8 @@ export const he = {
     unverifiedSource: "לא אומת",
   },
   more: {
-    eyebrow: "הטיול",
     title: "עוד לדרך",
-    sub: "תאריכים, מסך הבית, ורשת. הטיול עצמו נשאר במסלול.",
+    sub: "תאריכים, מסך הבית, רשת וקרדיטים. הטיול עצמו נשאר במסלול.",
     dates: {
       title: "התאריכים",
       start: "יום היציאה",
@@ -146,8 +176,15 @@ export const he = {
     },
     theme: {
       title: "מראה",
-      names: { dark: "כהה", light: "בהיר" } satisfies Record<ThemeName, string>,
-      note: "כהה הוא ברירת המחדל. בהיר נשמר על המכשיר.",
+      names: { light: "בהיר", dark: "ערב" } satisfies Record<ThemeName, string>,
+      note: "בהיר הוא ברירת המחדל, לאור יום. ערב נשמר על המכשיר.",
+    },
+    credits: {
+      title: "קרדיטים",
+      intro: "הצילומים מוויקישיתוף (Wikimedia Commons), ברישיון חופשי. נחתכו והוקטנו לאפליקציה.",
+      photoBy: (artist: string) => `צילום: ${artist}`,
+      source: "דף הקובץ",
+      icons: "אייקונים: Lucide (ISC). גופנים: Frank Ruhl Libre, Assistant ו־Gveret Levin (OFL).",
     },
   },
 } as const;

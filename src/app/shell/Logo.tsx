@@ -1,30 +1,27 @@
-/** Same mark as the home-screen icon: an orange pin in a glowing square. */
+/** Same mark as the home-screen icon: a white pin on a road, in a teal rounded square. */
 export function Logo() {
   return (
     <span
       aria-hidden="true"
-      className="relative grid size-8 shrink-0 place-items-center rounded-[0.5625rem] border border-brand/60 bg-brand/10 shadow-[0_0_20px_-4px_var(--brand-glow)]"
+      className="grid size-9 shrink-0 place-items-center rounded-[0.8rem] bg-brand text-on-brand"
     >
       <svg
-        viewBox="0 0 20 20"
-        className="size-4.5"
+        viewBox="0 0 24 24"
+        className="size-5.5"
         fill="none"
-        stroke="var(--brand)"
-        strokeWidth="1.8"
+        stroke="currentColor"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M10 16.5s4.4-3.7 4.4-7.1a4.4 4.4 0 1 0-8.8 0c0 3.4 4.4 7.1 4.4 7.1Z" />
-        <circle cx="10" cy="9.3" r="1.35" fill="var(--brand)" stroke="none" />
+        <path d="M12 15.5s4.5-3.8 4.5-7.3a4.5 4.5 0 1 0-9 0c0 3.5 4.5 7.3 4.5 7.3Z" />
+        <circle cx="12" cy="8.2" r="1.4" fill="currentColor" stroke="none" />
+        <path d="M5 20.5c2.5-1.6 4.8-1.6 7 0s4.5 1.6 7 0" />
       </svg>
     </span>
   );
 }
 
 export function Wordmark() {
-  return (
-    <span className="font-display text-title-sm leading-none font-extrabold tracking-[0.04em] text-ink uppercase">
-      road<span className="text-brand">book</span>
-    </span>
-  );
+  return <span className="text-title-sm leading-none font-semibold tracking-[-0.01em] text-ink">Roadbook</span>;
 }

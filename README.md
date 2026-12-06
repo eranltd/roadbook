@@ -8,7 +8,13 @@ The live sample is a fictional trip, 14–28 August 2027: fly into Verona, Lake 
 
 ## Design system
 
-Ported from [stocks-brain](https://github.com/eranltd/stocks-brain) `site/src/index.css`, `site/src/components/ui.jsx`, and `site/src/components/shell.jsx`. There is no standalone package there. Dark is the default; light is opt-in. Hebrew uses Heebo for glyphs the Latin faces (Inter, Barlow Condensed, JetBrains Mono) do not cover, with tighter tracking so the same weights stay readable.
+A calm white, invitation-card look built with the [Impeccable](https://github.com/pbakaus/impeccable) design
+guide: near-white paper, hairlines, one sage accent, Frank Ruhl Libre headings, Assistant body text and one
+handwritten Gveret Levin line per screen (all OFL, subset by `npm run fonts`), with an evening (dark) theme. `DESIGN.md` documents it; `PRODUCT.md` holds the product context it was designed from.
+
+Photos come from Wikimedia Commons under free licences and are credited in the app (More → Credits).
+`npm run photos` downloads them again, checks each licence and writes AVIF and WebP files to `public/photos`
+(needs ffmpeg with libaom-av1 and libwebp). Icons are Lucide (ISC).
 
 ## Scripts
 

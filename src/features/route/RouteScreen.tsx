@@ -1,40 +1,104 @@
+import { hrefFor } from "../../app/routing";
 import { useTrip } from "../../app/TripContext";
+import { dateRange, weekdayName } from "../../copy/format";
 import { he } from "../../copy/he";
+import { AREAS } from "../../data/research/stays";
 import { Container } from "../../ui/Container";
-import { HeroTitle } from "../../ui/HeroTitle";
-import { StatTile } from "../../ui/StatTile";
 import { ShoppingClosedNotice } from "../shared/ShoppingClosedNotice";
-import { DayList } from "./DayList";
-import { TripCard } from "./TripCard";
 
+const copy = he.route;
+
+/** The whole route in one table: the order of the areas, the nights in each, and why. */
 export function RouteScreen() {
-  const { trip, itinerary } = useTrip();
+  const { itinerary } = useTrip();
+  const { start, end } = itinerary;
+  const { days, rest } = dateRange(start, end);
+  const total = AREAS.reduce((sum, area) => sum + area.nights, 0);
 
   return (
-    <Container className="pt-6">
-      <HeroTitle eyebrow={he.route.eyebrow} line1={he.route.line1} line2={he.route.line2} sub={he.route.sub} />
-
-      <div className="mt-6">
-        <TripCard />
-      </div>
+    <Container className="pt-8">
+      <header className="text-center">
+        <h1 className="headline text-display">{copy.title}</h1>
+        <p className="mt-3 text-lead text-ink">
+          {days && (
+            <>
+              <span className="font-num" dir="ltr">
+                {days}
+              </span>{" "}
+            </>
+          )}
+          {rest}
+        </p>
+        <p className="mt-1 text-small text-ink-2">{copy.weekdayRange(weekdayName(start), weekdayName(end))}</p>
+        <div className="rule mx-auto mt-5 max-w-56" aria-hidden="true">
+          <span className="size-1.5 rotate-45 border border-current" />
+        </div>
+        <p className="mt-4 text-small text-ink-2">{copy.sub}</p>
+      </header>
 
       <ShoppingClosedNotice />
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        <StatTile label={he.route.stats.days} value={String(itinerary.days.length)} />
-        <StatTile label={he.route.stats.bases} value={String(trip.bases.length)} />
-        <StatTile label={he.route.stats.children} value={String(trip.children.length)} />
+      <p className="hand ink-reveal mt-8 text-script">{copy.start}</p>
+      <div className="card mt-3 overflow-hidden">
+        <table className="w-full text-start">
+          <caption className="sr-only">{copy.tableLabel}</caption>
+          <thead>
+            <tr className="border-b border-line text-caption text-ink-3">
+              <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                {copy.cols.area}
+              </th>
+              <th scope="col" className="px-2 py-2.5 text-center font-medium">
+                {copy.cols.nights}
+              </th>
+              <th scope="col" className="px-4 py-2.5 text-start font-medium">
+                {copy.cols.why}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {AREAS.map((area, index) => (
+              <tr key={area.id} className="align-top">
+                <th scope="row" className="px-4 py-4 text-start font-normal">
+                  <span className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-num mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-line-3 text-caption text-ink-2"
+                    >
+                      {index + 1}
+                    </span>
+                    <a
+                      href={hrefFor({ tab: "stays", areaId: area.id })}
+                      className="headline text-lead text-ink underline decoration-line-3 underline-offset-4"
+                    >
+                      {area.name}
+                    </a>
+                  </span>
+                </th>
+                <td className="px-2 py-4 text-center">
+                  <span className="font-num font-serif text-title leading-none text-brand">{area.nights}</span>
+                </td>
+                <td className="px-4 py-4 text-small text-ink-2">{area.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-line">
+              <td colSpan={3} className="px-4 py-3 text-center text-small text-ink">
+                {copy.total(total)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
 
-      <section className="mt-16" aria-labelledby="days-title">
-        <h2 id="days-title" className="headline text-title">
-          {he.route.daysTitle}
-        </h2>
-        <p className="mt-1.5 text-small leading-snug text-ink-2">{he.route.daysSub}</p>
-        <DayList />
-      </section>
+      <a
+        href={hrefFor({ tab: "stays", areaId: null })}
+        className="press mt-6 flex min-h-12 items-center justify-center rounded-chip bg-brand px-5 text-body font-semibold text-on-brand"
+      >
+        {copy.toStays}
+      </a>
 
-      {trip.sample && <p className="mt-6 mb-2 text-caption leading-relaxed text-ink-3">{he.sample.routeFooter}</p>}
+      <p className="mt-8 mb-2 text-center text-caption text-ink-3">{copy.note}</p>
     </Container>
   );
 }

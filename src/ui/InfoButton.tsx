@@ -1,3 +1,5 @@
+import { Info } from "./icons";
+
 type InfoButtonProps = {
   open: boolean;
   onClick: () => void;
@@ -15,14 +17,9 @@ export function InfoButton({ open, onClick, controls, label }: InfoButtonProps) 
       aria-controls={controls}
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:text-ink"
+      className={`press -mt-1 -me-2 grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-200 ${open ? "text-brand" : "text-ink-3 hover:text-ink"}`}
     >
-      <span
-        aria-hidden="true"
-        className={`grid size-5.5 place-items-center rounded-full border font-display text-caption leading-none font-bold transition-colors ${open ? "border-brand bg-brand/15 text-brand" : "border-line-3"}`}
-      >
-        i
-      </span>
+      <Info className="size-5" strokeWidth={2} aria-hidden="true" />
     </button>
   );
 }

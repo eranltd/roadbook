@@ -5,16 +5,18 @@ import { SectionTitle } from "../../ui/SectionTitle";
 import { DatesPanel } from "./DatesPanel";
 import { InstallPanel } from "./InstallPanel";
 import { NetworkPanel } from "./NetworkPanel";
+import { CreditsPanel } from "./CreditsPanel";
 import { ThemePanel } from "./ThemePanel";
 
 export function MoreScreen({ theme, onTheme }: { theme: ThemeName; onTheme: (theme: ThemeName) => void }) {
   return (
     <Container className="pt-6">
-      <SectionTitle as="h1" eyebrow={he.more.eyebrow} title={he.more.title} size="lg" sub={he.more.sub} />
+      <SectionTitle as="h1" title={he.more.title} size="lg" sub={he.more.sub} />
       <DatesPanel />
       <InstallPanel />
       <NetworkPanel />
       <ThemePanel theme={theme} onTheme={onTheme} />
+      <CreditsPanel />
     </Container>
   );
 }

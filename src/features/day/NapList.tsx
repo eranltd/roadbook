@@ -18,12 +18,12 @@ function NapWhen({ nap }: { nap: Nap }) {
 export function NapList({ naps, kids, asOf }: { naps: Nap[]; kids: Child[]; asOf: IsoDate }) {
   const kidsById = new Map(kids.map((child) => [child.id, child]));
   return (
-    <ul className="mt-2 grid gap-2">
+    <ul className="card mt-3 divide-y divide-line px-4">
       {naps.map((nap) => {
         const child = kidsById.get(nap.childId);
         return (
-          <li key={nap.childId} className="tile flex items-center justify-between gap-3 px-3 py-3">
-            <span className="text-body font-semibold text-ink">{child ? childLabel(child, asOf) : nap.childId}</span>
+          <li key={nap.childId} className="flex items-center justify-between gap-3 py-3.5">
+            <span className="text-body font-medium text-ink">{child ? childLabel(child, asOf) : nap.childId}</span>
             <NapWhen nap={nap} />
           </li>
         );
