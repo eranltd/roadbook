@@ -676,3 +676,38 @@
     }
   }
 }
+
+/* turning a chapter: the next page arrives from the left (RTL), the previous from the right; a fade with reduced motion */
+@keyframes turn-next {
+  from {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+}
+@keyframes turn-prev {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+}
+.chapter-turn[data-turn="next"] {
+  animation: turn-next 280ms var(--ease-out) both;
+}
+.chapter-turn[data-turn="prev"] {
+  animation: turn-prev 280ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-turn[data-turn] {
+    animation-name: sheet-fade;
+  }
+  @keyframes sheet-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* keep focused and scrolled-to controls clear of the fixed tab bar */
+html {
+  scroll-padding-bottom: 6rem;
+}

@@ -12,24 +12,63 @@ import { PhotoImage } from "../../ui/PhotoImage";
 import { Section } from "../../ui/Section";
 import { SectionTitle } from "../../ui/SectionTitle";
 import { baseTone } from "../shared/baseTone";
+import { hrefFor } from "../../app/routing";
+import { BookOpen, CalendarDays } from "../../ui/icons";
+import { ChapterScreen } from "./ChapterScreen";
 import { DayRail } from "./DayRail";
 import { MealList } from "./MealList";
 import { NapList } from "./NapList";
 import { PlanPanels } from "./PlanPanels";
 
-export function DayScreen({ day }: { day: number }) {
-  const { trip, itinerary } = useTrip();
+/** Plan or chapters: two ways to read the same days, kept on the same day when switching. */
+function ModeSwitch({ day, read }: { day: number; read: boolean }) {
+  const item =
+    "press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-chip text-small font-medium";
+  return (
+    <nav aria-label={he.day.modes.label} className="mt-4 flex gap-1 rounded-chip bg-surface-2 p-1">
+      <a
+        href={hrefFor({ tab: "day", day })}
+        aria-current={read ? undefined : "page"}
+        className={`${item} ${read ? "text-ink-2" : "bg-surface text-ink shadow-[var(--shadow-lift)]"}`}
+      >
+        <CalendarDays className="size-4" aria-hidden="true" />
+        {he.day.modes.plan}
+      </a>
+      <a
+        href={hrefFor({ tab: "day", day, read: true })}
+        aria-current={read ? "page" : undefined}
+        className={`${item} ${read ? "bg-surface text-ink shadow-[var(--shadow-lift)]" : "text-ink-2"}`}
+      >
+        <BookOpen className="size-4" aria-hidden="true" />
+        {he.day.modes.read}
+      </a>
+    </nav>
+  );
+}
+
+export function DayScreen({ day, read = false }: { day: number; read?: boolean }) {
+  const { itinerary } = useTrip();
   const index = clampDayIndex(day, itinerary);
   const current = itinerary.days[index];
   if (!current) return null; // a trip with no days; validateTrip reports it
 
-  const photo = basePhoto(current.base.id);
-  const tone = { "--tone": baseTone(trip, current.base.id) } as CSSProperties;
-
   return (
     <Container className="pt-5">
       <SectionTitle as="h1" title={he.day.title} size="lg" sub={he.day.sub} />
+      <ModeSwitch day={index} read={read} />
+      {read ? <ChapterScreen index={index} /> : <DayPlanView index={index} />}
+    </Container>
+  );
+}
 
+function DayPlanView({ index }: { index: number }) {
+  const { trip, itinerary } = useTrip();
+  const current = itinerary.days[index];
+  if (!current) return null;
+  const photo = basePhoto(current.base.id);
+  const tone = { "--tone": baseTone(trip, current.base.id) } as CSSProperties;
+  return (
+    <>
       <DayRail days={itinerary.days} current={index} />
 
       <div className="mt-5" style={tone}>
@@ -73,6 +112,6 @@ export function DayScreen({ day }: { day: number }) {
           {he.sample.dayFooter}
         </p>
       )}
-    </Container>
+    </>
   );
 }
