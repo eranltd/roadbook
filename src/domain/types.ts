@@ -40,7 +40,8 @@ export type Base = {
   location: LatLng;
 };
 
-export type PlanStop = { title: string; detail: string };
+/** `placeIds` names the trip's places this stop visits, so a chapter can tell about them. */
+export type PlanStop = { title: string; detail: string; placeIds?: string[] };
 
 export type Nap = {
   childId: string;

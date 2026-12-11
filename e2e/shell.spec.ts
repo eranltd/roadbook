@@ -248,3 +248,41 @@ test("searching places filters the cards, and each card navigates with Google Ma
   await page.getByRole("button", { name: he.places.clearAll }).click();
   await expect(cards).toHaveCount(all);
 });
+
+test("the days read as chapters: open one, turn to the next, jump from the index", async ({ page }, testInfo) => {
+  const chapter = he.chapter;
+  await page.goto("/#dolomites/day");
+  await page
+    .getByRole("navigation", { name: he.day.modes.label })
+    .getByRole("link", { name: he.day.modes.read })
+    .click();
+  await expect(page).toHaveURL(/\/day\/0\/read$/);
+  const title = page.locator("#chapter-title");
+  await expect(title).toContainText(chapter.number(1));
+  await expect(page.getByRole("heading", { name: he.chapter.timeline })).toBeVisible();
+
+  await page.getByRole("link", { name: chapter.next }).click();
+  await expect(page).toHaveURL(/\/day\/1\/read$/);
+  await expect(title).toContainText(chapter.number(2));
+  // A described place shows its source; an undescribed one says so.
+  await expect(page.getByRole("link", { name: "Wikipedia: Castelvecchio (Verona)" })).toBeVisible();
+  await expect(page.getByText(chapter.noAbout)).toBeVisible();
+  await shot(page, testInfo, "chapter");
+
+  await page.getByText(chapter.index).click();
+  await page.getByRole("link", { name: /^5\b/ }).click();
+  await expect(page).toHaveURL(/\/day\/4\/read$/);
+  await expect(title).toContainText(chapter.number(5));
+
+  // The plan view stays one tap away.
+  await page.getByRole("link", { name: chapter.alsoOpen }).click();
+  await expect(page).toHaveURL(/\/day\/4$/);
+  await expect(page.getByRole("list", { name: he.day.railLabel })).toBeVisible();
+});
+
+test("Austria has chapters too, with its places described from their sources", async ({ page }) => {
+  await page.goto("/#austria/day/2/read");
+  await expect(page.locator("#chapter-title")).toContainText(he.chapter.number(3));
+  await expect(page.getByRole("heading", { name: "Hallstatt", level: 3 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Wikipedia: Hallstatt" })).toHaveAttribute("href", /wikipedia\.org/);
+});
