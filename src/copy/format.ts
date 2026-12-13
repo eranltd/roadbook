@@ -12,6 +12,7 @@ const weekdayNarrow = new Intl.DateTimeFormat(LOCALE, { weekday: "narrow" });
 const dayMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "numeric" });
 const fullDate = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" });
 const kilometers = new Intl.NumberFormat(LOCALE, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 });
+const farKilometers = new Intl.NumberFormat(LOCALE, { style: "unit", unit: "kilometer", maximumFractionDigits: 0 });
 const meters = new Intl.NumberFormat(LOCALE, { style: "unit", unit: "meter" });
 
 /** "יום שני" */
@@ -60,10 +61,15 @@ export function dateRange(start: IsoDate, end: IsoDate): DateRangeText {
   };
 }
 
-/** "פחות מ־100 מ׳" under a tenth of a kilometre, rather than a made-up "0 ק״מ". */
-export function formatKm(km: number): string {
-  if (km < 0.05) return `פחות מ־${meters.format(100)}`;
-  return kilometers.format(km);
+/**
+ * How far something is from the person, from a real position: "ממש לידך", "350 מ׳ ממך" (to the nearest 10 m under
+ * a kilometre), "2.4 ק״מ ממך" under 10 km, then whole kilometres with a thousands separator, "2,640 ק״מ ממך".
+ */
+export function formatFromYou(km: number): string {
+  const nearest10 = Math.round((km * 1000) / 10) * 10;
+  if (nearest10 < 10) return he.places.hereNow;
+  if (nearest10 < 1000) return he.places.fromYou(meters.format(nearest10));
+  return he.places.fromYou((km < 10 ? kilometers : farKilometers).format(km));
 }
 
 /** "20 דק׳", "שעה ו־15 דק׳", "שעתיים". Hebrew dual and the joined "ו־" are not in Intl. */

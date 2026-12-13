@@ -23,6 +23,7 @@ export {
   House,
   Info,
   Landmark,
+  LocateFixed,
   MapPin,
   Moon,
   Navigation,

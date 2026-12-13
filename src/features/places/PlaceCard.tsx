@@ -1,6 +1,6 @@
 import { distanceKm, fitFor, roughMinutes } from "../../domain/places";
-import type { Base, Child, IsoDate, Place } from "../../domain/types";
-import { childLabel, formatKm, weekdayNameOf } from "../../copy/format";
+import type { Child, IsoDate, LatLng, Place } from "../../domain/types";
+import { childLabel, formatDuration, formatFromYou, weekdayNameOf } from "../../copy/format";
 import { he } from "../../copy/he";
 import { placePhoto } from "../../data/photos";
 import { Landmark, Trees } from "../../ui/icons";
@@ -30,7 +30,8 @@ function closedFlag(place: Place, today: number): string | null {
 
 type PlaceCardProps = {
   place: Place;
-  base: Base;
+  /** The device's real position, or null: with none, no distance is shown. */
+  user: LatLng | null;
   kids: Child[];
   /** The day children's ages are counted on. */
   asOf: IsoDate;
@@ -56,10 +57,10 @@ function PlaceThumb({ place, tone }: { place: Place; tone: string }) {
   );
 }
 
-export function PlaceCard({ place, base, kids, asOf, tone }: PlaceCardProps) {
+export function PlaceCard({ place, user, kids, asOf, tone }: PlaceCardProps) {
   const opening = openingText(place);
-  const km = distanceKm(base.location, place.location);
-  const rough = roughMinutes(km);
+  const km = user ? distanceKm(user, place.location) : null;
+  const rough = km === null ? null : roughMinutes(km);
   const closed = closedFlag(place, new Date().getDay());
 
   return (
@@ -69,17 +70,23 @@ export function PlaceCard({ place, base, kids, asOf, tone }: PlaceCardProps) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <h3 className="headline text-lead text-ink">{place.name}</h3>
-            <span className="chip shrink-0 bg-surface-2 text-ink-2">
-              <span className="font-num">{formatKm(km)}</span>
-              <span className="sr-only"> {he.places.airDistance}</span>
-            </span>
+            {km !== null && (
+              <span className="chip shrink-0 bg-surface-2 text-ink-2">
+                <span className="font-num">{formatFromYou(km)}</span>
+                <span className="sr-only"> {he.places.airDistance}</span>
+              </span>
+            )}
           </div>
           <p className="mt-0.5 text-caption text-ink-3" dir="ltr">
             {place.local}
           </p>
-          <p className="mt-1 text-caption text-ink-3">
-            {he.places.airDistance} · {he.places.estimate(rough.minutes, rough.walk)}
-          </p>
+          {km !== null && (
+            <p className="mt-1 text-caption text-ink-3">
+              {[he.places.airDistance, rough && he.places.estimate(formatDuration(rough.minutes), rough.walk)]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
           {closed && <p className="chip mt-1.5 bg-surface-2 text-caption font-semibold text-warn">{closed}</p>}
         </div>
       </div>

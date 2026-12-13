@@ -273,3 +273,64 @@ test("a chapter warns when shops are closed that day", async ({ page }, testInfo
   await expectNoHorizontalOverflow(page);
   await shot(page, testInfo, "chapter-holiday-light");
 });
+
+const TEL_AVIV = { latitude: 32.0853, longitude: 34.7818 };
+const nearGiusti = { latitude: 45.4455 + 0.0032, longitude: 11.0012 }; // about 355 m north of the garden
+const location = he.places.location;
+
+test("places measure from the real GPS position: far away in km with no travel time, nearby in metres", async ({
+  page,
+  context,
+}, testInfo) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation(TEL_AVIV);
+  await page.goto("/#places/verona");
+  await expect(page.getByText(location.ready)).toBeVisible();
+  const cards = page.getByRole("article");
+  await expect(cards.first().getByText(/^[\d,]+ ק״מ ממך$/)).toHaveText(/^2,\d{3} ק״מ ממך$/);
+  await expect(cards.getByText(/\(הערכה\)/)).toHaveCount(0);
+  await shot(page, testInfo, "places-far");
+
+  // Walking to the garden: the same screen, refreshed, now shows metres and a walking estimate.
+  await context.setGeolocation(nearGiusti);
+  await page.getByRole("button", { name: location.refresh }).click();
+  await page.getByRole("searchbox", { name: he.places.search }).fill("GIUSTI");
+  const giusti = cards.first();
+  await expect(giusti.getByText(/^3[56]0 מ׳ ממך$/)).toBeVisible();
+  await expect(giusti.getByText(/הליכה \(הערכה\)/)).toBeVisible();
+  await shot(page, testInfo, "places-near");
+});
+
+test("closest sorts by the real position", async ({ page, context }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation(nearGiusti);
+  await page.goto("/#places/verona");
+  await expect(page.getByText(location.ready)).toBeVisible();
+  await page.getByRole("button", { name: he.places.sorts.closest }).click();
+  await expect(page.getByRole("article").first().getByRole("heading", { level: 3 })).toHaveText("גן ג'וסטי");
+});
+
+test("without permission there are no distances, a calm note, and a retry that works once allowed", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  await page.goto("/#places/verona");
+  const note = page.getByText(new RegExp(`${location.denied}|${location.unavailable}`));
+  await expect(note).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/ממך|ממש לידך/)).toHaveCount(0);
+  await expect(page.getByText(he.places.airDistance)).toHaveCount(0);
+
+  // WebKit remembers a refusal for the whole context, so the retry-once-allowed step is checked in Chromium.
+  test.skip(browserName === "webkit", "WebKit keeps the earlier refusal until the context is recreated");
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation(TEL_AVIV);
+  await page.getByRole("button", { name: location.retry }).click();
+  await expect(page.getByText(location.ready)).toBeVisible();
+  await expect(
+    page
+      .getByRole("article")
+      .first()
+      .getByText(/ק״מ ממך$/),
+  ).toBeVisible();
+});

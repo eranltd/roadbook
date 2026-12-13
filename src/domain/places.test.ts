@@ -4,6 +4,7 @@ import {
   matchesFilter,
   openOnWeekday,
   rankPlaces,
+  MAX_ESTIMATE_KM,
   roughMinutes,
   sortPlaces,
   type PlaceSort,
@@ -88,14 +89,33 @@ describe("sortPlaces and roughMinutes", () => {
   });
 
   it("sorts by recommendation, by distance, or by fit for the kids", () => {
-    const ids = (sort: PlaceSort) => sortPlaces([near, far], sort, origin, ["kid"]).map((place) => place.id);
+    const ids = (sort: PlaceSort) => sortPlaces([near, far], sort, origin, ["kid"], origin).map((place) => place.id);
     expect(ids("recommended")).toEqual(["far", "near"]);
     expect(ids("closest")).toEqual(["near", "far"]);
     expect(ids("kids")).toEqual(["far", "near"]);
   });
 
+  it("sorts closest by the person's real position, not the base", () => {
+    const user = { lat: 45.06, lng: 10 }; // beside "far", 6 km from the base
+    const ids = (sort: PlaceSort, at: typeof user | null) =>
+      sortPlaces([near, far], sort, origin, ["kid"], at).map((place) => place.id);
+    expect(ids("closest", user)).toEqual(["far", "near"]);
+    expect(ids("closest", origin)).toEqual(["near", "far"]);
+  });
+
+  it("never invents a nearest: with no position, closest is the recommended order", () => {
+    const closest = sortPlaces([near, far], "closest", origin, ["kid"], null).map((place) => place.id);
+    expect(closest).toEqual(["far", "near"]);
+  });
+
   it("walks short distances and drives longer ones", () => {
     expect(roughMinutes(1)).toEqual({ minutes: 17, walk: true });
     expect(roughMinutes(15)).toEqual({ minutes: 26, walk: false });
+  });
+
+  it("gives no walking or driving time beyond a regional distance", () => {
+    expect(roughMinutes(MAX_ESTIMATE_KM)).not.toBeNull();
+    expect(roughMinutes(MAX_ESTIMATE_KM + 1)).toBeNull();
+    expect(roughMinutes(2640)).toBeNull();
   });
 });

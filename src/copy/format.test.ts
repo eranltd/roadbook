@@ -4,7 +4,7 @@ import {
   closureText,
   dateRange,
   formatDuration,
-  formatKm,
+  formatFromYou,
   shortDate,
   shortWeekday,
   weekdayName,
@@ -58,10 +58,14 @@ describe("Hebrew numbers and labels", () => {
     expect(formatDuration(180)).toBe("3 שעות");
   });
 
-  it("rounds distance to a tenth, and says when it is under 100 m", () => {
-    expect(formatKm(0.02)).toBe("פחות מ־100 מ׳");
-    expect(formatKm(1.04)).toBe("1 ק״מ");
-    expect(formatKm(12.36)).toBe("12.4 ק״מ");
+  it("says how far from you: metres, then a decimal km, then whole km with a separator", () => {
+    expect(formatFromYou(0.002)).toBe("ממש לידך");
+    expect(formatFromYou(0.35)).toBe("350 מ׳ ממך");
+    expect(formatFromYou(0.3524)).toBe("350 מ׳ ממך");
+    expect(formatFromYou(0.9996)).toBe("1 ק״מ ממך");
+    expect(formatFromYou(2.44)).toBe("2.4 ק״מ ממך");
+    expect(formatFromYou(12.36)).toBe("12 ק״מ ממך");
+    expect(formatFromYou(2640.4)).toBe("2,640 ק״מ ממך");
   });
 
   it("names the holiday in the closure warning", () => {

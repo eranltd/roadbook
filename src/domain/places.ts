@@ -56,28 +56,37 @@ export function rankPlaces(places: readonly Place[], origin: LatLng, childIds: r
 
 export type PlaceSort = "recommended" | "closest" | "kids";
 
-/** Recommended is `rankPlaces`; closest is distance only; kids is fit across the children, then distance. */
+/**
+ * Recommended is `rankPlaces` and kids is fit across the children, both breaking ties by distance from `origin`
+ * (the base, so the order never depends on where the phone is). Closest is distance from `user`, the device's
+ * real position; with no position yet it falls back to the recommended order rather than guess a nearest.
+ */
 export function sortPlaces(
   places: readonly Place[],
   sort: PlaceSort,
   origin: LatLng,
   childIds: readonly string[],
+  user: LatLng | null,
 ): Place[] {
-  if (sort === "recommended") return rankPlaces(places, origin, childIds);
+  if (sort === "recommended" || (sort === "closest" && !user)) return rankPlaces(places, origin, childIds);
   const keyed = places.map((place) => ({
     place,
     fit: fitScore(place, childIds),
-    km: distanceKm(origin, place.location),
+    km: distanceKm(sort === "closest" && user ? user : origin, place.location),
   }));
   keyed.sort((a, b) => (sort === "kids" ? b.fit - a.fit || a.km - b.km : a.km - b.km));
   return keyed.map((entry) => entry.place);
 }
 
+/** Beyond this a walking or driving estimate means nothing (someone checking the trip from home). */
+export const MAX_ESTIMATE_KM = 250;
+
 /**
- * A rough time from the base, always shown as an estimate: walking under 1.5 km (4.5 km/h), otherwise driving
- * (45 km/h); both add 30% for roads not being straight lines.
+ * A rough time, always shown as an estimate: walking under 1.5 km (4.5 km/h), otherwise driving (45 km/h); both
+ * add 30% for roads not being straight lines. Null beyond `MAX_ESTIMATE_KM`, where it would be absurd.
  */
-export function roughMinutes(km: number): { minutes: number; walk: boolean } {
+export function roughMinutes(km: number): { minutes: number; walk: boolean } | null {
+  if (km > MAX_ESTIMATE_KM) return null;
   const walk = km < 1.5;
   const minutes = Math.max(1, Math.round(((km * 1.3) / (walk ? 4.5 : 45)) * 60));
   return { minutes, walk };
