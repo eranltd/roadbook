@@ -2,7 +2,7 @@ import type { TabId } from "../app/routing";
 import type { HolidayId } from "../domain/holidays";
 import type { PlaceFilter } from "../domain/places";
 import type { Amenity, AmenityState } from "../data/research/stays";
-import type { FitLevel, Meals, StrollerAccess } from "../domain/types";
+import type { FitLevel, StrollerAccess } from "../domain/types";
 import type { ThemeName } from "../lib/theme";
 
 /**
@@ -34,7 +34,6 @@ export const he = {
     data: "נתוני דוגמה",
     whatIsIt: "מה זה נתוני הדוגמה",
     routeFooter: "נתוני דוגמה · לא משפחה אמיתית. הבינה מסדרת. היא לא ממציאה.",
-    dayFooter: "תוכנית לדוגמה, לא המלצה של משפחה.",
   },
   gate: {
     greeting: "ברוכים הבאים",
@@ -116,19 +115,11 @@ export const he = {
   },
   day: {
     title: "סדר היום",
-    sub: "עיקרית, חלופה, וגשם. ארוחת הערב במקום שבו היום נגמר.",
-    railLabel: "ימי הטיול",
-    main: { title: "התוכנית" },
-    alt: { title: "אם לא מסתדר" },
-    rain: { title: "אם יורד גשם" },
+    sub: "כל יום הוא פרק. מחליקים או מדפדפים לפרק הבא.",
     drive: "נסיעה",
     walk: "ברגל מהבסיס",
     driveUnlisted: "זמן הנסיעה לא צוין",
     fromBase: (duration: string) => `${duration} מהבסיס`,
-    naps: "שנת צהריים",
-    meals: "ארוחות",
-    meal: { breakfast: "בוקר", lunch: "צהריים", dinner: "ערב" } satisfies Record<keyof Meals, string>,
-    modes: { label: "איך לראות את הימים", plan: "תוכנית", read: "פרקים" },
   },
   chapter: {
     number: (n: number) => `פרק ${n}`,
@@ -146,7 +137,6 @@ export const he = {
     source: "מקור",
     checked: (date: string) => `נבדק ${date}`,
     noPlaces: "היום לא נקשר לאף מקום מהרשימה, אז אין כאן תיאורים.",
-    alsoOpen: "התוכנית המלאה של היום",
     index: "תוכן העניינים",
     prev: "הפרק הקודם",
     next: "הפרק הבא",

@@ -149,26 +149,6 @@ test("each area's map has a numbered pin per place, and a pin marks its card", a
   await expect(page.locator(`#stay-${second.id}`)).toBeInViewport();
 });
 
-test("a day has a main plan, a fallback, rain, naps, and a holiday warning", async ({ page }, testInfo) => {
-  const [first, second] = SAMPLE_TRIP.days;
-  if (!first || !second) throw new Error("the sample trip needs two days");
-
-  await page.goto("/#day");
-  await expect(pageTitle(page, he.day.title)).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: first.main.title })).toBeVisible();
-  await expect(page.getByRole("heading", { name: he.day.alt.title })).toBeVisible();
-  await expect(page.getByRole("heading", { name: he.day.rain.title })).toBeVisible();
-  await expect(page.getByRole("heading", { name: he.day.naps })).toBeVisible();
-
-  // Day two of the sample is 15 August: Ferragosto, and a Sunday.
-  const secondDate = "2027-08-15";
-  await page.getByRole("link", { name: `${weekdayName(secondDate)} ${shortDate(secondDate)}` }).click();
-  await expect(page.getByRole("heading", { level: 2, name: second.main.title })).toBeVisible();
-  await expect(page.getByText(he.shopping.holiday(he.holidays.ferragosto))).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-  await shot(page, testInfo, "day-holiday-light");
-});
-
 test("places put family recommendations first, and filters narrow the list", async ({ page }, testInfo) => {
   await page.goto("/#places");
   const cards = page.getByRole("article");
@@ -249,20 +229,16 @@ test("searching places filters the cards, and each card navigates with Google Ma
   await expect(cards).toHaveCount(all);
 });
 
-test("the days read as chapters: open one, turn to the next, jump from the index", async ({ page }, testInfo) => {
+test("the Days tab opens a chapter, turns to the next, and jumps from the index", async ({ page }, testInfo) => {
   const chapter = he.chapter;
   await page.goto("/#dolomites/day");
-  await page
-    .getByRole("navigation", { name: he.day.modes.label })
-    .getByRole("link", { name: he.day.modes.read })
-    .click();
-  await expect(page).toHaveURL(/\/day\/0\/read$/);
   const title = page.locator("#chapter-title");
   await expect(title).toContainText(chapter.number(1));
+  await expect(page.getByRole("navigation", { name: /איך לראות/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: he.chapter.timeline })).toBeVisible();
 
   await page.getByRole("link", { name: chapter.next }).click();
-  await expect(page).toHaveURL(/\/day\/1\/read$/);
+  await expect(page).toHaveURL(/\/day\/1$/);
   await expect(title).toContainText(chapter.number(2));
   // A described place shows its source; an undescribed one says so.
   await expect(page.getByRole("link", { name: "Wikipedia: Castelvecchio (Verona)" })).toBeVisible();
@@ -271,18 +247,29 @@ test("the days read as chapters: open one, turn to the next, jump from the index
 
   await page.getByText(chapter.index).click();
   await page.getByRole("link", { name: /^5\b/ }).click();
-  await expect(page).toHaveURL(/\/day\/4\/read$/);
-  await expect(title).toContainText(chapter.number(5));
-
-  // The plan view stays one tap away.
-  await page.getByRole("link", { name: chapter.alsoOpen }).click();
   await expect(page).toHaveURL(/\/day\/4$/);
-  await expect(page.getByRole("list", { name: he.day.railLabel })).toBeVisible();
+  await expect(title).toContainText(chapter.number(5));
 });
 
-test("Austria has chapters too, with its places described from their sources", async ({ page }) => {
-  await page.goto("/#austria/day/2/read");
+test("an old chapter link still opens the same chapter", async ({ page }) => {
+  await page.goto("/#dolomites/day/1/read");
+  await expect(page.locator("#chapter-title")).toContainText(he.chapter.number(2));
+});
+
+test("Austria's days are chapters too, with its places described from their sources", async ({ page }) => {
+  await page.goto("/#austria/day/2");
   await expect(page.locator("#chapter-title")).toContainText(he.chapter.number(3));
   await expect(page.getByRole("heading", { name: "Hallstatt", level: 3 })).toBeVisible();
   await expect(page.getByRole("link", { name: "Wikipedia: Hallstatt" })).toHaveAttribute("href", /wikipedia\.org/);
+});
+
+test("a chapter warns when shops are closed that day", async ({ page }, testInfo) => {
+  // Day two of the sample is 15 August: Ferragosto, and a Sunday.
+  await page.goto("/#dolomites/day");
+  await page.getByText(he.chapter.index).click();
+  await page.getByRole("link", { name: /^2\b/ }).click();
+  await expect(page.locator("#chapter-title")).toContainText(he.chapter.number(2));
+  await expect(page.getByText(he.shopping.holiday(he.holidays.ferragosto))).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "chapter-holiday-light");
 });

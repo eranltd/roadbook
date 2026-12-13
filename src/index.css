@@ -141,6 +141,12 @@
     -webkit-tap-highlight-color: transparent;
     scrollbar-color: var(--line-3) transparent;
   }
+  /* the page never scrolls sideways, even where a classic scrollbar widens fixed layers (the blurred
+     backdrop, the tab bar) past the layout width; body keeps its own clip for older engines */
+  html {
+    overflow-x: clip;
+  }
+
   body {
     margin: 0;
     font-size: var(--text-body);
