@@ -96,7 +96,15 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener("hashchange", onChange);
 }
 
-const readHash = () => window.location.hash;
+// While the setup sheet is open (#setup) the screen behind it stays the one it was opened from,
+// rather than falling back to the route tab.
+let behindSheet = "";
+const readHash = () => {
+  const hash = window.location.hash;
+  if (hash === "#setup") return behindSheet;
+  behindSheet = hash;
+  return hash;
+};
 
 export function useRoute(): Route {
   const hash = useSyncExternalStore(subscribe, readHash);

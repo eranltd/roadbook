@@ -35,7 +35,10 @@ type FilterBarProps = {
 /** Practical filters as toggle chips. Every active filter must hold (AND). A chosen chip fills and shows a tick. */
 export function FilterBar({ active, onToggle }: FilterBarProps) {
   return (
-    <ul aria-label={he.places.filtersLabel} className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1">
+    <ul
+      aria-label={he.places.filtersLabel}
+      className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+    >
       {PLACE_FILTERS.map((filter) => {
         const isOn = active.includes(filter);
         const Icon = ICONS[filter];

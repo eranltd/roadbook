@@ -1,7 +1,9 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { he } from "../../copy/he";
 import { useTrip } from "../../app/TripContext";
-import { formatUsdPerNight } from "../../data/research/stays";
+import { formatUsdPerNight, PRICED_FOR } from "../../data/research/stays";
+import { partyText } from "../../copy/format";
+import { Notice } from "../../ui/Notice";
 import { Container } from "../../ui/Container";
 import { Check } from "../../ui/icons";
 import { Segmented } from "../../ui/Segmented";
@@ -19,16 +21,27 @@ type StaysScreenProps = {
 /** Places to stay per area: a three-column glance, then one card per place with the facts behind it. */
 export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
   const [selected, setSelected] = useState<string | null>(null);
-  const AREAS = useTrip().entry.areas;
+  const { entry, party } = useTrip();
+  const AREAS = entry.areas;
+  // Scroll once the highlight has rendered, so the layout it scrolls through is final (WebKit drops a
+  // smooth scroll started before a re-render).
+  const [scrollTo, setScrollTo] = useState<{ id: string } | null>(null);
+  useEffect(() => {
+    if (!scrollTo) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(`stay-${scrollTo.id}`)?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [scrollTo]);
   const area = AREAS.find((item) => item.id === areaId) ?? AREAS[0];
   if (!area) return null;
 
   // Scrolls to a place's card and marks it, from the table or a map pin.
   const show = (id: string) => {
     setSelected(id);
-    document.getElementById(`stay-${id}`)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+    setScrollTo({ id });
   };
 
   return (
@@ -49,6 +62,16 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
           options={AREAS.map((item) => ({ value: item.id, label: item.name.split(" (")[0] ?? item.name }))}
         />
       </div>
+
+      {area.stays.some((stay) => stay.price) &&
+        (party.adults !== PRICED_FOR.adults || party.childAges.length !== PRICED_FOR.children) && (
+          <Notice className="mt-4">
+            {copy.pricedFor(
+              he.picker.summary(PRICED_FOR.adults, PRICED_FOR.children),
+              partyText(party.adults, party.childAges),
+            )}
+          </Notice>
+        )}
 
       <h2 key={area.id} className="hand ink-reveal mt-6 text-center text-script">
         {area.name.split(" (")[0]} · {copy.nights(area.nights)}

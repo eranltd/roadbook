@@ -81,6 +81,13 @@ export function formatDuration(minutes: number): string {
   return rest === 0 ? hoursText : `${hoursText} ו־${rest} דק׳`;
 }
 
+/** "2 מבוגרים ו־2 ילדים (גילאי 5, 2)", "3 מבוגרים", "מבוגר אחד וילד/ה אחד/ת (4)": who travels, as the family set it. */
+export function partyText(adults: number, childAges: readonly number[]): string {
+  // An RLM after each comma keeps "6, 4" in reading order inside a Hebrew line.
+  const ages = childAges.length ? ` (גילאי ${childAges.join(",\u200f ")})` : "";
+  return `${he.picker.summary(adults, childAges.length)}${ages}`;
+}
+
 /** "בת 5" / "בן 3", as of a given day. */
 export function childLabel(child: Child, on: IsoDate): string {
   const age = ageOn(child.birthDate, on);
