@@ -2,6 +2,7 @@ import { useState } from "react";
 import { matchesQuery } from "../../domain/search";
 import { useTrip } from "../../app/TripContext";
 import { he } from "../../copy/he";
+import { useUserLocation } from "../../lib/useUserLocation";
 import {
   filterPlaces,
   matchesFilter,
@@ -21,6 +22,7 @@ import { baseTone } from "../shared/baseTone";
 import { SectionTitle } from "../../ui/SectionTitle";
 import { Segmented } from "../../ui/Segmented";
 import { FilterBar } from "./FilterBar";
+import { LocationNote } from "./LocationNote";
 import { PlaceCard } from "./PlaceCard";
 
 /** Everything a search may match: names in both scripts, the town, the type, and the facts the chips filter on. */
@@ -48,6 +50,7 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
   const [active, setActive] = useState<PlaceFilter[]>([]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<PlaceSort>("recommended");
+  const location = useUserLocation();
   const base = trip.bases.find((item) => item.id === baseId) ?? trip.bases[0];
   if (!base) return null; // a trip with no bases; validateTrip reports it
 
@@ -58,6 +61,7 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
     sort,
     base.location,
     childIds,
+    location.position,
   );
   const narrowed = query.trim() !== "" || active.length > 0;
 
@@ -128,10 +132,16 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
         <Segmented
           label={he.places.sort}
           value={sort}
-          onChange={setSort}
+          onChange={(next) => {
+            setSort(next);
+            // "Closest" needs a real fix: ask again if there is none and nothing is on its way.
+            if (next === "closest" && !location.position && location.status !== "loading") location.refresh();
+          }}
           options={SORTS.map((value) => ({ value, label: he.places.sorts[value] }))}
         />
       </div>
+
+      <LocationNote location={location} sortedByClosest={sort === "closest"} />
 
       <ul className="mt-3 flex flex-wrap gap-2" aria-label={he.places.sourceKindsLabel}>
         <li>
@@ -182,7 +192,7 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
             <li key={place.id} className="rise" style={{ "--i": index } as CSSProperties}>
               <PlaceCard
                 place={place}
-                base={base}
+                user={location.position}
                 kids={trip.children}
                 asOf={itinerary.start}
                 tone={baseTone(trip, base.id)}
