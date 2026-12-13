@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { he } from "../../copy/he";
 import { useTrip } from "../../app/TripContext";
 import { formatUsdPerNight, PRICED_FOR } from "../../data/research/stays";
@@ -23,15 +23,25 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const { entry, party } = useTrip();
   const AREAS = entry.areas;
+  // Scroll once the highlight has rendered, so the layout it scrolls through is final (WebKit drops a
+  // smooth scroll started before a re-render).
+  const [scrollTo, setScrollTo] = useState<{ id: string } | null>(null);
+  useEffect(() => {
+    if (!scrollTo) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(`stay-${scrollTo.id}`)?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [scrollTo]);
   const area = AREAS.find((item) => item.id === areaId) ?? AREAS[0];
   if (!area) return null;
 
   // Scrolls to a place's card and marks it, from the table or a map pin.
   const show = (id: string) => {
     setSelected(id);
-    document.getElementById(`stay-${id}`)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+    setScrollTo({ id });
   };
 
   return (
