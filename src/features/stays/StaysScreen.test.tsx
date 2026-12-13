@@ -27,4 +27,14 @@ describe("StaysScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: "הדולומיטים" }));
     expect(onArea).toHaveBeenCalledWith("dolomites");
   });
+
+  it("says the prices were checked for 2+2 only when the family is a different size", () => {
+    const { unmount } = render(<StaysScreen areaId="verona" onArea={() => {}} />);
+    expect(screen.queryByText(/המחירים כאן נבדקו/)).not.toBeInTheDocument();
+    unmount();
+    renderWithTrip(<StaysScreen areaId="verona" onArea={() => {}} />, SAMPLE_TRIP, { adults: 3, childAges: [6] });
+    expect(
+      screen.getByText(/המחירים כאן נבדקו ל־2 מבוגרים ו־2 ילדים. אתם 3 מבוגרים וילד\/ה אחד\/ת/),
+    ).toBeInTheDocument();
+  });
 });

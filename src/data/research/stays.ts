@@ -118,6 +118,9 @@ export type Area = {
 /** Where the trip starts: the flight lands at Verona. */
 export const START = "ורונה (שדה התעופה VRN)";
 
+/** The party every sourced price above was read for: two adults and two children. */
+export const PRICED_FOR = { adults: 2, children: 2 } as const;
+
 const TRIVAGO_NOTE = "מגמת מחירים לאוגוסט 2026 בחיפוש ברירת מחדל, לא ל־2+2";
 
 export const AREAS: Area[] = [
