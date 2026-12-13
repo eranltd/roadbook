@@ -16,6 +16,11 @@ describe("parseRoute", () => {
     expect(parseRoute("#day/nope")).toEqual({ tab: "day", day: 0 });
   });
 
+  it("reads an old chapter link (#day/n/read) as the same day", () => {
+    expect(parseRoute("#day/3/read")).toEqual({ tab: "day", day: 3 });
+    expect(parseRoute("#day/read")).toEqual({ tab: "day", day: 0 });
+  });
+
   it("reads a base on the places tab and ignores a query", () => {
     expect(parseRoute("#places/riva?x=1")).toEqual({ tab: "places", baseId: "riva" });
     expect(parseRoute("#places")).toEqual({ tab: "places", baseId: null });

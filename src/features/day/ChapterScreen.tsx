@@ -147,7 +147,7 @@ function ChapterIndex({ chapters, current }: { chapters: Chapter[]; current: num
         {chapters.map((chapter) => (
           <li key={chapter.index}>
             <a
-              href={hrefFor({ tab: "day", day: chapter.index, read: true })}
+              href={hrefFor({ tab: "day", day: chapter.index })}
               aria-current={chapter.index === current ? "page" : undefined}
               className={`flex min-h-11 items-baseline gap-2 py-2 text-small ${chapter.index === current ? "font-semibold text-ink" : "text-ink-2"}`}
             >
@@ -179,7 +179,7 @@ export function ChapterScreen({ index }: { index: number }) {
   if (!chapter) return null;
   const prev = chapters[index - 1];
   const next = chapters[index + 1];
-  const go = (target: Chapter | undefined) => target && navigate({ tab: "day", day: target.index, read: true });
+  const go = (target: Chapter | undefined) => target && navigate({ tab: "day", day: target.index });
   const photo = basePhoto(chapter.day.base.id);
   const asOf = itinerary.start;
 
@@ -205,7 +205,7 @@ export function ChapterScreen({ index }: { index: number }) {
       className="mt-6 flex items-center justify-between gap-3"
     >
       <a
-        href={prev ? hrefFor({ tab: "day", day: prev.index, read: true }) : undefined}
+        href={prev ? hrefFor({ tab: "day", day: prev.index }) : undefined}
         aria-disabled={prev ? undefined : "true"}
         className={`press inline-flex min-h-11 items-center gap-1 rounded-chip px-3 text-small font-medium ${prev ? "bg-surface-2 text-ink" : "pointer-events-none text-ink-3 opacity-40"}`}
       >
@@ -216,7 +216,7 @@ export function ChapterScreen({ index }: { index: number }) {
         {chapter.number}/{chapters.length}
       </span>
       <a
-        href={next ? hrefFor({ tab: "day", day: next.index, read: true }) : undefined}
+        href={next ? hrefFor({ tab: "day", day: next.index }) : undefined}
         aria-disabled={next ? undefined : "true"}
         className={`press inline-flex min-h-11 items-center gap-1 rounded-chip px-3 text-small font-medium ${next ? "bg-brand text-on-brand" : "pointer-events-none text-ink-3 opacity-40"}`}
       >
@@ -286,11 +286,6 @@ export function ChapterScreen({ index }: { index: number }) {
               );
             })}
           </ol>
-          <p className="mt-3 text-small text-ink-2">
-            <a href={hrefFor({ tab: "day", day: chapter.index })} className="underline underline-offset-2">
-              {copy.alsoOpen}
-            </a>
-          </p>
         </section>
 
         <section aria-labelledby="chapter-places" className="mt-7">

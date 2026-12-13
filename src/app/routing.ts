@@ -31,8 +31,7 @@ export type Route =
   | { tab: "route" }
   /** `areaId` comes straight from the URL; the stays screen checks it against its areas. */
   | { tab: "stays"; areaId: string | null }
-  /** `read` opens the day as a chapter (#day/3/read); otherwise the day plan. */
-  | { tab: "day"; day: number; read?: true }
+  | { tab: "day"; day: number }
   /** `baseId` comes straight from the URL; the places screen checks it against the trip. */
   | { tab: "places"; baseId: string | null }
   | { tab: "more" };
@@ -54,13 +53,12 @@ export function parseRoute(hash: string): Route {
   const [full = ""] = decode(hash).split("?");
   const parts = full.split("/");
   if (knownSlugs.includes(parts[0] ?? "")) parts.shift();
-  const [head = "", param, mode] = parts;
+  const [head = "", param] = parts;
   const tab = isTab(head) ? head : "route";
   switch (tab) {
     case "day": {
       const day = Number(param);
-      const index = Number.isInteger(day) && day >= 0 ? day : 0;
-      return mode === "read" ? { tab, day: index, read: true } : { tab, day: index };
+      return { tab, day: Number.isInteger(day) && day >= 0 ? day : 0 };
     }
     case "places":
       return { tab, baseId: param || null };
@@ -79,7 +77,6 @@ export function hrefFor(route: Route): string {
 function pathFor(route: Route): string {
   switch (route.tab) {
     case "day":
-      if (route.read) return `#day/${route.day}/read`;
       return route.day > 0 ? `#day/${route.day}` : "#day";
     case "places":
       return route.baseId ? `#places/${encodeURIComponent(route.baseId)}` : "#places";
