@@ -20,19 +20,19 @@ describe("StaysScreen", () => {
     expect(screen.getByRole("table", { name: he.stays.quickLabel(AREAS[0]?.name ?? "") })).toBeInTheDocument();
   });
 
-  it("marks one pick and an estimate, and switches area", () => {
+  it("marks one pick, and switches area", () => {
     const onArea = vi.fn();
-    render(<StaysScreen areaId="verona" onArea={onArea} />);
-    expect(screen.getAllByText(he.stays.estimate).length).toBeGreaterThan(0);
+    render(<StaysScreen areaId="garda" onArea={onArea} />);
+    expect(screen.getAllByText(he.stays.pick).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "הדולומיטים" }));
     expect(onArea).toHaveBeenCalledWith("dolomites");
   });
 
   it("says the prices were checked for 2+2 only when the family is a different size", () => {
-    const { unmount } = render(<StaysScreen areaId="verona" onArea={() => {}} />);
+    const { unmount } = render(<StaysScreen areaId="garda" onArea={() => {}} />);
     expect(screen.queryByText(/המחירים כאן נבדקו/)).not.toBeInTheDocument();
     unmount();
-    renderWithTrip(<StaysScreen areaId="verona" onArea={() => {}} />, SAMPLE_TRIP, { adults: 3, childAges: [6] });
+    renderWithTrip(<StaysScreen areaId="garda" onArea={() => {}} />, SAMPLE_TRIP, { adults: 3, childAges: [6] });
     expect(
       screen.getByText(/המחירים כאן נבדקו ל־2 מבוגרים ו־2 ילדים. אתם 3 מבוגרים וילד\/ה אחד\/ת/),
     ).toBeInTheDocument();

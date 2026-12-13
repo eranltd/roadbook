@@ -9,36 +9,37 @@ const USUAL_NAPS: Nap[] = [
 
 export const SAMPLE_DAYS: DayPlan[] = [
   {
-    baseId: "verona",
-    drive: { kind: "transfer", minutes: 20, route: "משדה התעופה" },
+    baseId: "riva",
+    drive: { kind: "transfer", minutes: 75, route: "משדה התעופה של ורונה" },
     main: {
-      placeIds: ["piazza-bra"],
-      title: "נחיתה, ואז סיבוב קצר בפיאצה ברה",
-      detail: "ישר למלון. אם נשאר אור — עגלה סביב הזירה, בלי להיכנס פנימה.",
+      placeIds: ["lungolago"],
+      title: "נוחתים בוורונה, ואז רק הטיילת בריווה",
+      detail: "אוספים את הרכב ונוסעים ישר לריווה. בריווה הולכים על הטיילת השטוחה. לא עולים למבצר היום.",
     },
-    alt: { title: "רק המלון", detail: "גינה או לובי. היום הראשון לא חייב יעד." },
-    rain: { title: "ארוחת ערב מקורה ליד הפיאצה", detail: "בלי לשוטט בסמטאות עם העגלה." },
-    meals: { breakfast: "לפני הטיסה", lunch: "בטיסה", dinner: "מוקדם, ליד פיאצה ברה" },
+    alt: {
+      placeIds: ["piazza-bra"],
+      title: "עצירה קצרה בפיאצה ברה (לא חובה)",
+      detail: "רק אם הטיסה נחתה מוקדם והבנות במצב רוח. זה מאריך את הנסיעה, ולא בדקנו בכמה.",
+    },
+    rain: { placeIds: ["mag"], title: "MAG, המוזיאון על האגם", detail: "מקורה, קרוב לטיילת, אפשר עם עגלה." },
+    meals: { breakfast: "לפני הטיסה", lunch: "בטיסה או בדרך, עצירה אחת", dinner: "בריווה, על הטיילת או ממש לידה" },
     naps: [
-      { childId: "younger", note: "בטיסה או ברכב" },
+      { childId: "younger", window: { from: "13:00", to: "15:00" }, note: "בטיסה או ברכב" },
       { childId: "older", note: "מנוחה ברכב" },
     ],
   },
   {
     baseId: "riva",
-    drive: { kind: "transfer", minutes: 75, route: "מוורונה" },
+    drive: { kind: "walk" },
     main: {
       placeIds: ["lungolago"],
-      title: "מעבר לריווה, ואז רק הטיילת",
-      detail: "יוצאים אחרי הבוקר. בריווה הולכים על הטיילת השטוחה. לא עולים למבצר היום.",
+      title: "בוקר על האגם",
+      detail: "דשא וטיילת בקצה השקט. מגרש משחקים קטן. חוזרים לפני החום.",
     },
-    alt: { title: "ישר למלון בריווה", detail: "אם הפקקים או העייפות גברו. האגם לא בורח." },
-    rain: { placeIds: ["mag"], title: "MAG, המוזיאון על האגם", detail: "מקורה, קרוב לטיילת, אפשר עם עגלה." },
-    meals: { breakfast: "בוורונה", lunch: "בדרך, עצירה אחת", dinner: "בריווה, על הטיילת או ממש לידה" },
-    naps: [
-      { childId: "younger", window: { from: "13:00", to: "15:00" }, note: "ברכב" },
-      { childId: "older", note: "מנוחה ברכב" },
-    ],
+    alt: { title: "חצר הרוקה, בלי המדרגות", detail: "רק המפלס התחתון. למעלה יש מדרגות." },
+    rain: { placeIds: ["mag"], title: "MAG, או הבריכה המקורה", detail: "נשארים ביבשה. לא מתעקשים על החוף." },
+    meals: { breakfast: "במלון", lunch: "פיקניק על הטיילת", dinner: "בריווה, קרוב למלון" },
+    naps: USUAL_NAPS,
   },
   {
     baseId: "riva",

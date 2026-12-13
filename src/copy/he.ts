@@ -72,6 +72,7 @@ export const he = {
     sub: (party: string) => `מאיפה מתחילים, באיזה סדר, וכמה לילות. נוסעים: ${party}.`,
     weekdayRange: (from: string, to: string) => `${from} עד ${to}`,
     start: "מתחילים בוורונה",
+    landing: "נחיתה",
     tableLabel: "האזורים לפי הסדר",
     cols: { area: "אזור", nights: "לילות", why: "למה" },
     total: (nights: number) => `סה״כ ${nights} לילות`,

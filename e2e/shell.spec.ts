@@ -115,7 +115,7 @@ test("the route is one table, and each area opens its stays to compare", async (
   await expect(page.getByText(he.route.total(AREAS.reduce((sum, area) => sum + area.nights, 0)))).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  const garda = AREAS[1];
+  const garda = AREAS[0];
   if (!garda) throw new Error("the route needs a second area");
   await table.getByRole("link", { name: garda.name }).click();
   await expect(page).toHaveURL(new RegExp(`/stays/${garda.id}$`));
@@ -152,7 +152,7 @@ test("each area's map has a numbered pin per place, and a pin marks its card", a
     await expectNoHorizontalOverflow(page);
   }
 
-  const garda = AREAS[1];
+  const garda = AREAS[0];
   const second = garda?.stays[1];
   if (!garda || !second) throw new Error("the route needs a second area with two places");
   await page.goto(`/#stays/${garda.id}`);
@@ -353,10 +353,11 @@ test("the Dolomites leg is 11 nights in two stays: the cabin for 8 and Falkenste
   page,
 }, testInfo) => {
   const copy = he.stays;
-  // Route: four rows, with the nights of each stay and where they fall in the 11.
+  // Route: three stays (Verona is only where the flight lands, with no night), and where the stays fall in the 11.
   await page.goto("/#dolomites/route");
   const rows = page.getByRole("table", { name: he.route.tableLabel }).getByRole("row");
-  await expect(rows).toHaveCount(4 + 2);
+  await expect(rows).toHaveCount(3 + 2);
+  await expect(rows.nth(1)).toContainText("14–17");
   await expect(page.getByText(copy.leg(1, 8, 11, "הדולומיטים"))).toBeVisible();
   await expect(page.getByText(copy.leg(9, 11, 11, "הדולומיטים"))).toBeVisible();
   await expect(page.getByText(he.route.total(14))).toBeVisible();
@@ -391,6 +392,10 @@ test("the Dolomites leg is 11 nights in two stays: the cabin for 8 and Falkenste
 
 test("each day says where the night is slept, and the days follow the split", async ({ page }, testInfo) => {
   const lodging = page.getByTestId("chapter-lodging");
+  // Landing day: no night in Verona, the first night is at the lake.
+  await page.goto("/#dolomites/day/0");
+  await expect(lodging).toContainText("Hotel Sole");
+  await expect(lodging).not.toContainText("ורונה,");
   await page.goto("/#dolomites/day/3");
   await expect(lodging).toContainText("Transmontana");
   await expect(lodging).toContainText(he.stays.legSuffix(1, 11, "הדולומיטים"));

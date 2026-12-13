@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { SAMPLE_TRIP } from "../sample/trip";
-import { AREAS, EUR_USD, formatUsdPerNight, usdPerNight } from "./stays";
+import { AREAS, EUR_USD, formatUsdPerNight, usdPerNight, type PriceInfo } from "./stays";
 
 describe("researched stays", () => {
-  it("covers every night of the trip, starting in Verona", () => {
+  it("covers every night of the trip, starting at Lake Garda (the flight lands at Verona, with no night there)", () => {
     expect(AREAS.reduce((sum, area) => sum + area.nights, 0)).toBe(SAMPLE_TRIP.days.length - 1);
-    expect(AREAS[0]?.id).toBe("verona");
+    expect(AREAS[0]?.id).toBe("garda");
   });
 
   it("offers 2 to 4 places per area with exactly one pick", () => {
@@ -42,18 +42,27 @@ describe("researched stays", () => {
 
   it("converts a euro quote with the ECB rate and rounds to the nearest dollar", () => {
     const riva = AREAS.flatMap((area) => area.stays).find((stay) => stay.id === "grand-hotel-riva");
-    const mastino = AREAS.flatMap((area) => area.stays).find((stay) => stay.id === "mastino");
-    if (!riva?.price || !mastino?.price) throw new Error("needs the euro quotes");
+    if (!riva?.price) throw new Error("needs the euro quote");
     expect(usdPerNight(riva.price)).toEqual({ from: 397 });
     expect(formatUsdPerNight(riva.price)).toBe("$397");
-    expect(usdPerNight(mastino.price)).toEqual({ from: 177, to: 289 });
-    expect(formatUsdPerNight(mastino.price)).toBe("$177–$289");
+  });
+
+  it("keeps both ends of a per-night range", () => {
+    const range: PriceInfo = {
+      basis: "טווח לדוגמה",
+      source: "בדיקה",
+      checked: "2026-12-13",
+      estimate: true,
+      original: { currency: "EUR", amount: 1500, to: 2400, nights: 10 },
+      rate: EUR_USD,
+    };
+    expect(usdPerNight(range)).toEqual({ from: 162, to: 259 });
+    expect(formatUsdPerNight(range)).toBe("$162–$259");
   });
 
   it("splits the 11 Dolomites nights into 8 in a cabin and 3 at Kronplatz, 14 nights in all", () => {
     expect(AREAS.map((area) => [area.id, area.nights])).toEqual([
-      ["verona", 1],
-      ["garda", 2],
+      ["garda", 3],
       ["dolomites", 8],
       ["kronplatz", 3],
     ]);

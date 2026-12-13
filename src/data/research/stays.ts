@@ -1,9 +1,9 @@
 /**
  * Where to sleep: the route split into areas, and real places to stay in each, for two adults and two girls aged
- * 2 and 5, 14–28 August 2027: Verona 1 night, Garda 2, then 11 nights in the Dolomites in two stays (a cabin for 8,
- * a hotel at Kronplatz for 3).
+ * 2 and 5, 14–28 August 2027: Garda 3 nights (flying into Verona, straight to Riva), then 11 nights in the Dolomites in two
+ * stays (a cabin for 8, a hotel at Kronplatz for 3).
  *
- * These are real public places, researched from their own sites, Airbnb, Booking.com and trivago. Nothing here is
+ * These are real public places, researched from their own sites, Airbnb and Booking.com. Nothing here is
  * a booking. Every price names where it came from and the day it was read; a range read from a price trend for
  * another year is marked as an estimate. An amenity the source does not mention is "unlisted", never guessed.
  */
@@ -136,107 +136,12 @@ export const START = "ורונה (שדה התעופה VRN)";
 /** The party every sourced price above was read for: two adults and two children. */
 export const PRICED_FOR = { adults: 2, children: 2 } as const;
 
-const TRIVAGO_NOTE = "מגמת מחירים לאוגוסט 2026 בחיפוש ברירת מחדל, לא ל־2+2";
-
 export const AREAS: Area[] = [
-  {
-    id: "verona",
-    name: "ורונה",
-    nights: 1,
-    reason: "ערב הנחיתה: בלי עוד נסיעה עם ילדות עייפות.",
-    stays: [
-      {
-        id: "giulietta-e-romeo",
-        name: "Hotel Giulietta e Romeo",
-        kind: "hotel",
-        location: "ורונה, העיר העתיקה · Vicolo Tre Marchetti 3",
-        coords: { lat: 45.4402218, lng: 10.994694 },
-        url: "https://www.giuliettaeromeo.it/en",
-        price: {
-          original: { currency: "USD", amount: 312, to: 820, nights: 1 },
-          basis: TRIVAGO_NOTE,
-          source: "trivago",
-          sourceUrl: "https://www.trivago.com.au/en-AU/oar/hotel-giulietta-e-romeo-verona?search=100-20160",
-          checked: "2026-12-06",
-          estimate: true,
-        },
-        amenities: {
-          breakfast: { state: "unlisted" },
-          kitchen: { state: "no", note: "חדר מלון" },
-          pool: { state: "unlisted" },
-          parking: { state: "yes", note: "חניון פרטי שמור" },
-          familyRoom: { state: "yes", note: "16 מ״ר, זוגית ומיטת קומותיים" },
-        },
-        distance: "ארנה 30 שניות · בית ג׳ולייטה 4 דק׳ הליכה",
-        kidFit: "חדר משפחה עם מיטת קומותיים; לול 10 אירו ללילה",
-        tldr: "הכי קרוב לארנה, עם חניון. הכי פשוט ללילה אחד.",
-        bestFor: "הכי פשוט",
-        pick: true,
-      },
-      {
-        id: "mastino",
-        name: "Hotel Mastino",
-        kind: "hotel",
-        location: "ורונה, ליד פיאצה ברה · Corso Porta Nuova 16",
-        coords: { lat: 45.4372194, lng: 10.9907925 },
-        url: "https://hotelmastino.it/en/room/quadruple-room/",
-        price: {
-          original: { currency: "EUR", amount: 164, to: 268, nights: 1 },
-          rate: EUR_USD,
-          basis: TRIVAGO_NOTE,
-          source: "trivago",
-          sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-mastino-verona?search=100-20165",
-          checked: "2026-12-06",
-          estimate: true,
-        },
-        amenities: {
-          breakfast: { state: "unlisted" },
-          kitchen: { state: "no", note: "חדר מלון" },
-          pool: { state: "unlisted" },
-          parking: { state: "yes", note: "לפי בקשה" },
-          familyRoom: { state: "yes", note: "חדר לארבעה: זוגית ושתי יחיד" },
-        },
-        distance: "ליד פיאצה ברה והארנה, בכביש נוח לרכב",
-        kidFit: "ארבע מיטות אמיתיות, בלי מיטה מתקפלת",
-        tldr: "הטווח הזול מהשלושה, וארבע מיטות נפרדות.",
-        bestFor: "הכי משתלם",
-      },
-      {
-        id: "europa-verona",
-        name: "Hotel Europa",
-        kind: "hotel",
-        location: "ורונה, העיר העתיקה · Via Roma 8",
-        coords: { lat: 45.4388598, lng: 10.9905771 },
-        url: "https://www.veronahoteleuropa.com/en/rooms/index.html",
-        price: {
-          original: { currency: "EUR", amount: 151, to: 347, nights: 1 },
-          rate: EUR_USD,
-          basis: TRIVAGO_NOTE,
-          source: "trivago",
-          sourceUrl: "https://www.trivago.ie/en-IE/oar/hotel-europa-verona?search=100-20158",
-          checked: "2026-12-06",
-          estimate: true,
-        },
-        amenities: {
-          breakfast: { state: "unlisted" },
-          kitchen: { state: "no", note: "חדר מלון" },
-          pool: { state: "unlisted" },
-          parking: { state: "paid", note: "חניון מקורה צמוד, 27 אירו ליום" },
-          familyRoom: { state: "yes", note: "שני חדרים מחוברים" },
-        },
-        distance: "200 מ׳ מהארנה",
-        kidFit: "שני חדרים מחוברים: ההורים ערים כשהבנות ישנות",
-        tldr: "שני חדרים בלילה אחד, וחניה צמודה.",
-        bestFor: "הכי הרבה פרטיות",
-      },
-    ],
-  },
   {
     id: "garda",
     name: "אגם גארדה (ריווה)",
-    nights: 2,
-    note: "המחירים כאן נבדקו ל־14–17.8.2027 (3 לילות). הלילות בטיול הם 15–17.8, אז כדאי לבדוק מחדש לתאריכים האלה.",
-    reason: "טיילת שטוחה לעגלה, חופים וגנים. שני לילות בלבד, לפני ההרים.",
+    nights: 3,
+    reason: "ישר משדה התעופה של ורונה. טיילת שטוחה לעגלה, חופים וגנים, שלושה לילות לפני ההרים.",
     stays: [
       {
         id: "hotel-sole-riva",

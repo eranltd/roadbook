@@ -2,7 +2,6 @@ import type { FrameId, LatLng } from "./project";
 
 /** Which map frame an area or a base belongs to. */
 export const AREA_FRAME: Record<string, FrameId> = {
-  verona: "verona",
   garda: "garda",
   dolomites: "dolomites",
   kronplatz: "kronplatz",
@@ -40,10 +39,16 @@ export const SIGHTS: Partial<Record<FrameId, Sight[]>> = {
   ],
 };
 
+/** Where the flight lands: the route begins here, but nobody sleeps here. */
+export const ROUTE_START: { name: string; at: LatLng; label: "east" | "west" | "below" } = {
+  name: "ורונה",
+  at: { lat: 45.4384, lng: 10.9916 },
+  label: "east",
+};
+
 /** The drawn route: where each leg sleeps, in order. */
 export const ROUTE_STOPS: { areaId: string; at: LatLng; label: "east" | "west" | "below" }[] = [
-  { areaId: "verona", at: { lat: 45.4384, lng: 10.9916 }, label: "east" },
   { areaId: "garda", at: { lat: 45.8852, lng: 10.8412 }, label: "east" },
   { areaId: "dolomites", at: { lat: 46.576, lng: 11.672 }, label: "west" },
-  { areaId: "kronplatz", at: { lat: 46.7745, lng: 11.9426 }, label: "below" },
+  { areaId: "kronplatz", at: { lat: 46.7745, lng: 11.9426 }, label: "west" },
 ];
