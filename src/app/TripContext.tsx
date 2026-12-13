@@ -4,18 +4,22 @@ import type { IsoDate, Trip } from "../domain/types";
 import type { TripEntry } from "../data/trips/types";
 import { readStart, writeStart } from "../lib/tripStart";
 
+/** Who travels, as the family set it in the setup sheet. */
+export type Party = { adults: number; childAges: number[] };
+
 type TripState = {
   /** The open trip with its route, stays and maps. */
   entry: TripEntry;
   trip: Trip;
   itinerary: Itinerary;
+  party: Party;
   /** Move the whole trip to a new first day, or back to the trip's own start with null. */
   setStart: (start: IsoDate | null) => void;
 };
 
 const TripContext = createContext<TripState | null>(null);
 
-export function TripProvider({ entry, children }: { entry: TripEntry; children: ReactNode }) {
+export function TripProvider({ entry, party, children }: { entry: TripEntry; party: Party; children: ReactNode }) {
   const { trip } = entry;
   const [shiftedStart, setShiftedStart] = useState(() => readStart(trip.id));
   const start = shiftedStart ?? trip.start;
@@ -26,13 +30,14 @@ export function TripProvider({ entry, children }: { entry: TripEntry; children: 
       entry,
       trip,
       itinerary,
+      party,
       setStart: (next) => {
         const shift = next === trip.start ? null : next;
         setShiftedStart(shift);
         writeStart(trip.id, shift);
       },
     }),
-    [entry, trip, itinerary],
+    [entry, trip, itinerary, party],
   );
 
   return <TripContext.Provider value={value}>{children}</TripContext.Provider>;

@@ -1,6 +1,6 @@
 import { hrefFor } from "../../app/routing";
 import { useTrip } from "../../app/TripContext";
-import { dateRange, weekdayName } from "../../copy/format";
+import { dateRange, partyText, weekdayName } from "../../copy/format";
 import { he } from "../../copy/he";
 import { Container } from "../../ui/Container";
 import { RouteMap } from "../maps/RouteMap";
@@ -10,7 +10,7 @@ const copy = he.route;
 
 /** The whole route in one table: the order of the areas, the nights in each, and why. */
 export function RouteScreen() {
-  const { itinerary, entry } = useTrip();
+  const { itinerary, entry, party } = useTrip();
   const AREAS = entry.areas;
   const { start, end } = itinerary;
   const { days, rest } = dateRange(start, end);
@@ -34,7 +34,7 @@ export function RouteScreen() {
         <div className="rule mx-auto mt-5 max-w-56" aria-hidden="true">
           <span className="size-1.5 rotate-45 border border-current" />
         </div>
-        <p className="mt-4 text-small text-ink-2">{copy.sub}</p>
+        <p className="mt-4 text-small text-ink-2">{copy.sub(partyText(party.adults, party.childAges))}</p>
       </header>
 
       <ShoppingClosedNotice />

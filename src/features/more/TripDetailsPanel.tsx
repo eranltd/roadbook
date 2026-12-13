@@ -1,18 +1,16 @@
 import { useTrip } from "../../app/TripContext";
 import { openPicker } from "../../app/tripChoice";
-import { readPrefs } from "../../app/prefs";
+import { partyText } from "../../copy/format";
 import { he } from "../../copy/he";
-import { TRIP_SLUGS } from "../../data/trips";
 import { Route } from "../../ui/icons";
 import { Section } from "../../ui/Section";
 
 /** The trip and who travels, with the way back into the setup sheet. */
 export function TripDetailsPanel() {
-  const { entry } = useTrip();
-  const prefs = readPrefs(TRIP_SLUGS);
+  const { entry, party } = useTrip();
   return (
     <Section title={entry.title} icon={Route} framed className="mt-6">
-      {prefs && <p className="mt-2 text-small text-ink-2">{he.picker.summary(prefs.adults, prefs.childAges.length)}</p>}
+      <p className="mt-2 text-small text-ink-2">{partyText(party.adults, party.childAges)}</p>
       <button
         type="button"
         onClick={openPicker}

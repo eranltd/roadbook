@@ -69,13 +69,15 @@ export function App() {
         sample={trip.sample !== undefined}
         tripTitle={entry.title}
         tripShort={entry.short}
+        current={route.tab}
+        links={tabLinks}
       />
       {!online && (
         <Notice bar role="status">
           {he.app.offlineBar}
         </Notice>
       )}
-      <main ref={main} className="pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <main ref={main} className="pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-16">
         {/* Keyed by tab, so a new screen plays its entrance; a day or base change inside a tab does not. */}
         <div key={route.tab} className="screen-enter">
           {route.tab === "route" && <RouteScreen />}

@@ -36,6 +36,7 @@ function searchFields(place: Place, base: Base): string[] {
 }
 
 const SORTS: readonly PlaceSort[] = ["recommended", "closest", "kids"];
+const SORTS_NO_KIDS: readonly PlaceSort[] = ["recommended", "closest"];
 
 type PlacesScreenProps = {
   /** From the URL; an unknown id falls back to the first base. */
@@ -52,10 +53,13 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
   if (!base) return null; // a trip with no bases; validateTrip reports it
 
   const childIds = trip.children.map((child) => child.id);
+  // With no children travelling, "for the kids" has nothing to sort by.
+  const sorts = childIds.length ? SORTS : SORTS_NO_KIDS;
+  const activeSort: PlaceSort = sorts.includes(sort) ? sort : "recommended";
   const inBase = trip.places.filter((place) => place.baseId === base.id);
   const shown = sortPlaces(
     filterPlaces(inBase, active).filter((place) => matchesQuery(query, searchFields(place, base))),
-    sort,
+    activeSort,
     base.location,
     childIds,
   );
@@ -127,9 +131,9 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
       <div className="mt-3">
         <Segmented
           label={he.places.sort}
-          value={sort}
+          value={activeSort}
           onChange={setSort}
-          options={SORTS.map((value) => ({ value, label: he.places.sorts[value] }))}
+          options={sorts.map((value) => ({ value, label: he.places.sorts[value] }))}
         />
       </div>
 
@@ -177,7 +181,7 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
           </button>
         </div>
       ) : (
-        <ol key={`${base.id}:${active.join(",")}:${sort}`} className="mt-3 grid gap-3">
+        <ol key={`${base.id}:${active.join(",")}:${activeSort}`} className="mt-3 grid gap-3 lg:grid-cols-2">
           {shown.map((place, index) => (
             <li key={place.id} className="rise" style={{ "--i": index } as CSSProperties}>
               <PlaceCard

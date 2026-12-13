@@ -9,7 +9,16 @@ import {
   shortWeekday,
   weekdayName,
   weekdayNameOf,
+  partyText,
 } from "./format";
+
+describe("partyText", () => {
+  it("names the adults and the children with their ages", () => {
+    expect(partyText(2, [5, 2])).toBe("2 מבוגרים ו־2 ילדים (גילאי 5,\u200f 2)");
+    expect(partyText(1, [4])).toBe("מבוגר אחד וילד/ה אחד/ת (גילאי 4)");
+    expect(partyText(3, [])).toBe("3 מבוגרים");
+  });
+});
 
 describe("Hebrew dates", () => {
   it("names the weekday of a date and of a weekday number", () => {

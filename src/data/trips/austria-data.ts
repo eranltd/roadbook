@@ -14,8 +14,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: עיירה + טיילת אגם שטוחה. חובה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -29,8 +29,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: מסלול שטוח סביב האגם + תצפית." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -44,8 +44,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: עיירה על אגם Traunsee." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -59,8 +59,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: עיירה ציורית על האגם." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -74,8 +74,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: אגם רגוע, סירות, פיקניק." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -104,8 +104,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: אגם קטן לשחייה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -119,8 +119,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אגמים ועיירות: כפר אלפיני." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -149,8 +149,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מפלים ונקיקים: מפל, הליכה קצרה וקלה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -164,8 +164,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מפלים ונקיקים: מפל, פתוח 24 ש'." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -209,8 +209,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מרחצאות ופארקי מים: אזור פעוטות. קלף גשם מעולה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -224,8 +224,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מרחצאות ופארקי מים: מרחצאות עם ספא." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -434,8 +434,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "פארקי שעשועים והרפתקאות: מיני-גולף הרפתקאות." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -494,8 +494,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "היסטוריה ותרבות: מוזיאון טבע — קלף גשם מעולה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -554,8 +554,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "גבול גרמניה: אגם + שייט." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -584,8 +584,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       { kind: "unverified", note: "סוסים ורכיבה: רכיבת פוני לקטנים + שיעורים. ליד Gosausee — אפשר לשלב באותו יום." },
@@ -601,8 +601,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "סוסים ורכיבה: רכיבת פוני לילדים באזור פונגאו." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -636,8 +636,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "outdoor",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -656,8 +656,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -676,8 +676,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -696,8 +696,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -716,8 +716,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -736,8 +736,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -756,8 +756,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -796,8 +796,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -816,8 +816,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מסעדות ובתי קפה: פונדק ביתי למרגלות מעבר קופן עם גן מוצל." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: true },
@@ -831,8 +831,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -851,8 +851,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -871,8 +871,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -891,8 +891,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -911,8 +911,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -951,8 +951,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "אטרקציות: 5 דק' הליכה משם יש גלידת פרח מפורסמת." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -966,8 +966,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מוזיאונים: פעילות של כ-40 דקות עד שעה." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: false },
@@ -981,8 +981,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       { kind: "unverified", note: "אטרקציות לילדים: סגור בשני ושלישי. יש בפנים סופר, פיצרייה, מוסך ובנק לקטנים." },
@@ -998,8 +998,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מסעדות ואוכל: חובה להזמין מקום מראש." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: true },
@@ -1013,8 +1013,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -1033,8 +1033,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -1053,8 +1053,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {
@@ -1073,8 +1073,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       { kind: "unverified", note: "מסעדות ואוכל: חתולים מסתובבים חופשי ברחבי בית הקפה, ניתן ללטף ולשחק איתם." },
@@ -1090,8 +1090,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [{ kind: "unverified", note: "מסעדות ואוכל: מסעדה ובית קפה שמעוצבים כמו ספינת שודדי ים מושקעת." }],
     amenities: { playground: false, toilets: false, changingTable: false, parking: false, food: true },
@@ -1105,8 +1105,8 @@ export const AUSTRIA_PLACES: Place[] = [
     stroller: "unknown",
     setting: "unknown",
     fit: [
-      { childId: "older", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
-      { childId: "younger", level: "fits", note: "מתאים לשתיהן, לפי רשימת הטיול" },
+      { childId: "older", level: "fits", note: "מתאים, לפי רשימת הטיול" },
+      { childId: "younger", level: "fits", note: "מתאים, לפי רשימת הטיול" },
     ],
     sources: [
       {

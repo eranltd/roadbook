@@ -46,4 +46,18 @@ describe("PlacesScreen", () => {
     await user.click(screen.getByRole("button", { name: he.places.filters.playground }));
     expect(screen.getByText(he.places.empty)).toBeInTheDocument();
   });
+
+  it("drops the for-the-kids sort when no children travel", () => {
+    renderWithTrip(
+      <PlacesScreen baseId="lake" onBase={() => undefined} />,
+      { ...trip, children: [] },
+      { adults: 2, childAges: [] },
+    );
+    const sorts = screen.getByRole("group", { name: he.places.sort });
+    expect(within(sorts).queryByRole("button", { name: he.places.sorts.kids })).not.toBeInTheDocument();
+    expect(within(sorts).getByRole("button", { name: he.places.sorts.recommended })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
 });

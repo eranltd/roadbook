@@ -66,7 +66,7 @@ export const he = {
   } satisfies Record<HolidayId, string>,
   route: {
     title: "המסלול",
-    sub: "מאיפה מתחילים, באיזה סדר, וכמה לילות. לשתי בנות, 2 ו־5.",
+    sub: (party: string) => `מאיפה מתחילים, באיזה סדר, וכמה לילות. נוסעים: ${party}.`,
     weekdayRange: (from: string, to: string) => `${from} עד ${to}`,
     start: "מתחילים בוורונה",
     tableLabel: "האזורים לפי הסדר",
@@ -78,6 +78,8 @@ export const he = {
   stays: {
     title: "איפה לישון",
     sub: "מקומות אמיתיים בכל אזור, זה לצד זה.",
+    pricedFor: (checked: string, yours: string) =>
+      `המחירים כאן נבדקו ל־${checked}. אתם ${yours}, אז המחיר בפועל יכול להיות אחר. כדאי לבדוק באתר להרכב שלכם.`,
     area: "אזור",
     nights: (count: number) => (count === 1 ? "לילה אחד" : `${count} לילות`),
     quickLabel: (area: string) => `השוואה מהירה: ${area}`,
@@ -180,7 +182,7 @@ export const he = {
     noResults: (query: string) => `אין מקום שמתאים ל«${query}» עם הסינונים האלה.`,
     clearAll: "ניקוי חיפוש וסינונים",
     sort: "מיון",
-    sorts: { recommended: "מומלץ", closest: "הכי קרוב", kids: "לבנות" },
+    sorts: { recommended: "מומלץ", closest: "הכי קרוב", kids: "לילדים" },
     airDistance: "בקו אוויר",
     estimate: (minutes: number, walk: boolean) => `כ־${minutes} דק׳ ${walk ? "הליכה" : "נסיעה"} (הערכה)`,
     closedToday: "סגור היום",
