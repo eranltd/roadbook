@@ -82,7 +82,7 @@ export function App() {
           {route.tab === "stays" && (
             <StaysScreen areaId={route.areaId} onArea={(areaId) => navigate({ tab: "stays", areaId })} />
           )}
-          {route.tab === "day" && <DayScreen day={route.day} />}
+          {route.tab === "day" && <DayScreen day={route.day} read={route.read === true} />}
           {route.tab === "places" && (
             <PlacesScreen baseId={route.baseId} onBase={(baseId) => navigate({ tab: "places", baseId })} />
           )}

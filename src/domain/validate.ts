@@ -14,8 +14,13 @@ export function validateTrip(trip: Trip): string[] {
     if (!isIsoDate(child.birthDate)) report(`child ${child.id}`, `birth date "${child.birthDate}" is not a date`);
   }
 
+  const knownPlaces = new Set(trip.places.map((place) => place.id));
   trip.days.forEach((day, index) => {
     const where = `day ${index}`;
+    for (const stop of [day.main, day.alt, day.rain]) {
+      for (const id of stop.placeIds ?? [])
+        if (!knownPlaces.has(id)) report(where, `stop "${stop.title}" names unknown place "${id}"`);
+    }
     if (!baseIds.has(day.baseId)) report(where, `unknown base "${day.baseId}"`);
     for (const nap of day.naps) {
       if (!childIds.has(nap.childId)) report(where, `nap for unknown child "${nap.childId}"`);
