@@ -2,7 +2,8 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { he } from "../../copy/he";
 import { useTrip } from "../../app/TripContext";
 import { formatUsdPerNight, PRICED_FOR } from "../../data/research/stays";
-import { partyText } from "../../copy/format";
+import { partyText, rangeText } from "../../copy/format";
+import { areaStays } from "./lodging";
 import { Notice } from "../../ui/Notice";
 import { Container } from "../../ui/Container";
 import { Check } from "../../ui/icons";
@@ -21,7 +22,7 @@ type StaysScreenProps = {
 /** Places to stay per area: a three-column glance, then one card per place with the facts behind it. */
 export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
   const [selected, setSelected] = useState<string | null>(null);
-  const { entry, party } = useTrip();
+  const { entry, party, itinerary } = useTrip();
   const AREAS = entry.areas;
   // Scroll once the highlight has rendered, so the layout it scrolls through is final (WebKit drops a
   // smooth scroll started before a re-render).
@@ -37,6 +38,10 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
   }, [scrollTo]);
   const area = AREAS.find((item) => item.id === areaId) ?? AREAS[0];
   if (!area) return null;
+  const when = areaStays(AREAS, itinerary.start).find((item) => item.area.id === area.id) ?? {
+    checkIn: itinerary.start,
+    checkOut: itinerary.start,
+  };
 
   // Scrolls to a place's card and marks it, from the table or a map pin.
   const show = (id: string) => {
@@ -73,9 +78,19 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
           </Notice>
         )}
 
-      <h2 key={area.id} className="hand ink-reveal mt-6 text-center text-script">
-        {area.name.split(" (")[0]} · {copy.nights(area.nights)}
-      </h2>
+      <div key={`heading-${area.id}`}>
+        <h2 className="hand ink-reveal mt-6 text-center text-script">
+          {area.name.split(" (")[0]} · {copy.nights(area.nights)}
+        </h2>
+        <p className="mt-1 text-center text-small text-ink-2" data-testid="area-dates">
+          <span className="font-num" dir="ltr">
+            {rangeText(when.checkIn, when.checkOut)}
+          </span>
+          {area.leg &&
+            ` · ${copy.leg(area.leg.fromNight, area.leg.fromNight + area.nights - 1, area.leg.total, area.leg.name)}`}
+        </p>
+      </div>
+      {area.note && <Notice className="mt-3">{area.note}</Notice>}
 
       <div className="card mt-3 overflow-hidden">
         <table className="w-full">
@@ -141,7 +156,7 @@ export function StaysScreen({ areaId, onArea }: StaysScreenProps) {
         </p>
       )}
 
-      <StaysMap key={area.id} area={area} selected={selected} onPick={show} />
+      <StaysMap key={`map-${area.id}`} area={area} selected={selected} onPick={show} />
 
       <ol className="mt-6 grid gap-4">
         {area.stays.map((stay, index) => (

@@ -27,7 +27,7 @@ describe("map projection", () => {
         const frame = map.areaFrame[area.id];
         expect(frame, `${slug} ${area.id}`).toBeDefined();
         if (!frame) continue;
-        for (const stay of area.stays) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
+        for (const stay of area.stays) if (stay.coords) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
         for (const sight of map.sights[frame] ?? []) expect(inFrame(frame, sight.at), sight.id).toBe(true);
       }
     }

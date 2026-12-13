@@ -1,6 +1,7 @@
 import { hrefFor } from "../../app/routing";
 import { useTrip } from "../../app/TripContext";
-import { dateRange, partyText, weekdayName } from "../../copy/format";
+import { dateRange, partyText, rangeText, weekdayName } from "../../copy/format";
+import { areaStays } from "../stays/lodging";
 import { he } from "../../copy/he";
 import { Container } from "../../ui/Container";
 import { RouteMap } from "../maps/RouteMap";
@@ -14,6 +15,7 @@ export function RouteScreen() {
   const AREAS = entry.areas;
   const { start, end } = itinerary;
   const { days, rest } = dateRange(start, end);
+  const stays = areaStays(AREAS, start);
   const total = AREAS.reduce((sum, area) => sum + area.nights, 0);
 
   return (
@@ -73,6 +75,13 @@ export function RouteScreen() {
                     >
                       {area.name}
                     </a>
+                  </span>
+                  <span className="mt-1 block ps-8 text-caption font-normal text-ink-3">
+                    <span className="font-num" dir="ltr">
+                      {rangeText(stays[index]?.checkIn ?? start, stays[index]?.checkOut ?? start)}
+                    </span>
+                    {area.leg &&
+                      ` · ${he.stays.leg(area.leg.fromNight, area.leg.fromNight + area.nights - 1, area.leg.total, area.leg.name)}`}
                   </span>
                 </th>
                 <td className="px-2 py-4 text-center">

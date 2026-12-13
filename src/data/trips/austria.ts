@@ -9,7 +9,9 @@ const osm = (lat: number, lng: number) => `https://www.openstreetmap.org/?mlat=$
 
 /** Where the trip slept, as the sheet names it. Prices paid and booking details are not published. */
 function stay(
-  fields: Pick<StayOption, "id" | "name" | "kind" | "location" | "coords" | "amenities" | "tldr">,
+  fields: Pick<StayOption, "id" | "name" | "kind" | "location" | "amenities" | "tldr"> & {
+    coords: NonNullable<StayOption["coords"]>;
+  },
 ): StayOption {
   return {
     ...fields,

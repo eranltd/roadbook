@@ -175,5 +175,15 @@
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "alt": "בניין הפרלמנט בבודפשט על הדנובה"
+  },
+  "base:kronplatz": {
+    "file": "File:I07 804 Kronplatz.jpg",
+    "kind": "hero",
+    "focus": [0.45, 0.5],
+    "alt": "הר קרונפלץ הירוק מעל אגם אולנג, בקיץ",
+    "page": "https://commons.wikimedia.org/wiki/File:I07_804_Kronplatz.jpg",
+    "artist": "Falk2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 }

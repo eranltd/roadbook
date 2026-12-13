@@ -1,8 +1,18 @@
 import type { FrameId, LatLng } from "./project";
 
 /** Which map frame an area or a base belongs to. */
-export const AREA_FRAME: Record<string, FrameId> = { verona: "verona", garda: "garda", dolomites: "dolomites" };
-export const BASE_FRAME: Record<string, FrameId> = { verona: "verona", riva: "garda", dolomites: "dolomites" };
+export const AREA_FRAME: Record<string, FrameId> = {
+  verona: "verona",
+  garda: "garda",
+  dolomites: "dolomites",
+  kronplatz: "kronplatz",
+};
+export const BASE_FRAME: Record<string, FrameId> = {
+  verona: "verona",
+  riva: "garda",
+  dolomites: "dolomites",
+  kronplatz: "kronplatz",
+};
 
 export type Sight = { id: string; name: string; at: LatLng };
 
@@ -23,11 +33,17 @@ export const SIGHTS: Partial<Record<FrameId, Sight[]>> = {
     { id: "seceda", name: "סצ'דה", at: { lat: 46.6006, lng: 11.7258 } },
     { id: "compatsch", name: "אלפה די סיוזי", at: { lat: 46.5456, lng: 11.621 } },
   ],
+  kronplatz: [
+    { id: "bruneck", name: "ברוניקו", at: { lat: 46.7963, lng: 11.9355 } },
+    { id: "reischach", name: "ריישאך", at: { lat: 46.7767, lng: 11.9503 } },
+    { id: "kronplatz-peak", name: "הר קרונפלץ", at: { lat: 46.7388, lng: 11.9583 } },
+  ],
 };
 
 /** The drawn route: where each leg sleeps, in order. */
 export const ROUTE_STOPS: { areaId: string; at: LatLng; label: "east" | "west" | "below" }[] = [
   { areaId: "verona", at: { lat: 45.4384, lng: 10.9916 }, label: "east" },
   { areaId: "garda", at: { lat: 45.8852, lng: 10.8412 }, label: "east" },
-  { areaId: "dolomites", at: { lat: 46.576, lng: 11.672 }, label: "below" },
+  { areaId: "dolomites", at: { lat: 46.576, lng: 11.672 }, label: "west" },
+  { areaId: "kronplatz", at: { lat: 46.7745, lng: 11.9426 }, label: "below" },
 ];

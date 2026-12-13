@@ -178,17 +178,25 @@ export function PlacesScreen({ baseId, onBase }: PlacesScreenProps) {
 
       {shown.length === 0 ? (
         <div className="mt-3 rounded-card border-2 border-dashed border-line-2 px-4 py-8 text-center text-body text-ink-2">
-          <p>{query.trim() ? he.places.noResults(query.trim()) : he.places.empty}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setActive([]);
-            }}
-            className="press mt-4 min-h-11 rounded-chip border border-line-3 px-4 text-small font-medium text-brand"
-          >
-            {he.places.clearAll}
-          </button>
+          <p>
+            {inBase.length === 0
+              ? he.places.noneYet(base.name)
+              : query.trim()
+                ? he.places.noResults(query.trim())
+                : he.places.empty}
+          </p>
+          {inBase.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setActive([]);
+              }}
+              className="press mt-4 min-h-11 rounded-chip border border-line-3 px-4 text-small font-medium text-brand"
+            >
+              {he.places.clearAll}
+            </button>
+          )}
         </div>
       ) : (
         <ol key={`${base.id}:${active.join(",")}:${activeSort}`} className="mt-3 grid gap-3 lg:grid-cols-2">

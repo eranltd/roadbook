@@ -130,12 +130,25 @@ test("the route is one table, and each area opens its stays to compare", async (
   await shot(page, testInfo, "stays-garda-light");
 });
 
+test("switching areas on the stays tab replaces the heading and the map instead of stacking them", async ({ page }) => {
+  await page.goto("/#dolomites/stays");
+  for (const area of AREAS) {
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: area.name.split(" (")[0] ?? area.name, exact: true })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/stays/${area.id}$`));
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 2 })).toContainText(he.stays.nights(area.nights));
+  }
+});
+
 test("each area's map has a numbered pin per place, and a pin marks its card", async ({ page }) => {
   for (const area of AREAS) {
     await page.goto(`/#stays/${area.id}`);
     const map = page.getByRole("group", { name: he.stays.map.label(area.name) });
     const pins = map.getByRole("button");
-    await expect(pins).toHaveCount(area.stays.length);
+    await expect(pins).toHaveCount(area.stays.filter((stay) => stay.coords).length);
     await expectNoHorizontalOverflow(page);
   }
 
@@ -143,7 +156,7 @@ test("each area's map has a numbered pin per place, and a pin marks its card", a
   const second = garda?.stays[1];
   if (!garda || !second) throw new Error("the route needs a second area with two places");
   await page.goto(`/#stays/${garda.id}`);
-  const pin = page.getByRole("button", { name: he.stays.map.pin(2, second.name, second.coords.approximate === true) });
+  const pin = page.getByRole("button", { name: he.stays.map.pin(2, second.name, second.coords?.approximate === true) });
   await pin.click();
   await expect(page.locator(`#stay-${second.id}`)).toHaveClass(/stay-highlight/);
   await expect(page.locator(`#stay-${second.id}`)).toBeInViewport();
@@ -174,8 +187,9 @@ test("places put family recommendations first, and filters narrow the list", asy
 test("moving the trip moves every weekday, and warns when the shopping day lands on a closure", async ({
   page,
 }, testInfo) => {
-  const start = "2027-08-16";
-  const end = "2027-08-30";
+  // The shopping day is the third (the day before the cabin), so it is a Sunday when the trip starts on a Friday.
+  const start = "2027-08-20";
+  const end = "2027-09-03";
   await page.goto("/#more");
   await page.getByLabel(he.more.dates.start).fill(start);
   await expect(page.getByText(shoppingWarning("2027-08-22"))).toBeVisible();
@@ -241,14 +255,14 @@ test("the Days tab opens a chapter, turns to the next, and jumps from the index"
   await expect(page).toHaveURL(/\/day\/1$/);
   await expect(title).toContainText(chapter.number(2));
   // A described place shows its source; an undescribed one says so.
-  await expect(page.getByRole("link", { name: "Wikipedia: Castelvecchio (Verona)" })).toBeVisible();
-  await expect(page.getByText(chapter.noAbout)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Wikipedia: Riva del Garda" }).first()).toBeVisible();
   await shot(page, testInfo, "chapter");
 
   await page.getByText(chapter.index).click();
-  await page.getByRole("link", { name: /^5\b/ }).click();
-  await expect(page).toHaveURL(/\/day\/4$/);
-  await expect(title).toContainText(chapter.number(5));
+  await page.getByRole("link", { name: /^8\b/ }).click();
+  await expect(page).toHaveURL(/\/day\/7$/);
+  await expect(title).toContainText(chapter.number(8));
+  await expect(page.getByText(chapter.noAbout)).toBeVisible();
 });
 
 test("an old chapter link still opens the same chapter", async ({ page }) => {
@@ -333,4 +347,63 @@ test("without permission there are no distances, a calm note, and a retry that w
       .first()
       .getByText(/ק״מ ממך$/),
   ).toBeVisible();
+});
+
+test("the Dolomites leg is 11 nights in two stays: the cabin for 8 and Falkensteiner Kronplatz for 3", async ({
+  page,
+}, testInfo) => {
+  const copy = he.stays;
+  // Route: four rows, with the nights of each stay and where they fall in the 11.
+  await page.goto("/#dolomites/route");
+  const rows = page.getByRole("table", { name: he.route.tableLabel }).getByRole("row");
+  await expect(rows).toHaveCount(4 + 2);
+  await expect(page.getByText(copy.leg(1, 8, 11, "הדולומיטים"))).toBeVisible();
+  await expect(page.getByText(copy.leg(9, 11, 11, "הדולומיטים"))).toBeVisible();
+  await expect(page.getByText(he.route.total(14))).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "route-split");
+
+  // Stays: the cabin's dates, then Kronplatz with both board prices and the pick marked.
+  await page.goto("/#dolomites/stays/dolomites");
+  await expect(page.getByTestId("area-dates")).toContainText("17–25");
+  await expect(page.getByRole("heading", { name: "Transmontana", level: 3 })).toBeVisible();
+  await page.goto("/#dolomites/stays/kronplatz");
+  await expect(page.getByTestId("area-dates")).toContainText("25–28");
+  await expect(page.getByTestId("area-dates")).toContainText(copy.leg(9, 11, 11, "הדולומיטים"));
+  const falken = page.locator("#stay-falkensteiner-kronplatz");
+  await expect(falken).toContainText("$864");
+  await expect(falken).toContainText("€2,643");
+  await expect(falken).toContainText("כ־€21");
+  await expect(falken.getByRole("link", { name: new RegExp(copy.site) })).toHaveAttribute(
+    "href",
+    "https://www.falkensteiner.com/en/hotel-kronplatz",
+  );
+  const huber = page.locator("#stay-hotel-huber");
+  await expect(huber).toContainText("€3,870");
+  await expect(huber).not.toHaveClass(/border-brand/);
+  await expect(falken).toHaveClass(/border-brand/);
+  await expect(huber.getByRole("link", { name: /Waze|נווט/ })).toHaveCount(0);
+  // One pin on the map: Huber has no known spot.
+  await expect(page.getByRole("group", { name: copy.map.label("קרונפלץ (מלון)") }).getByRole("button")).toHaveCount(1);
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, "stays-kronplatz");
+});
+
+test("each day says where the night is slept, and the days follow the split", async ({ page }, testInfo) => {
+  const lodging = page.getByTestId("chapter-lodging");
+  await page.goto("/#dolomites/day/3");
+  await expect(lodging).toContainText("Transmontana");
+  await expect(lodging).toContainText(he.stays.legSuffix(1, 11, "הדולומיטים"));
+  await page.goto("/#dolomites/day/10");
+  await expect(lodging).toContainText(he.stays.legSuffix(8, 11, "הדולומיטים"));
+  await page.goto("/#dolomites/day/11");
+  await expect(lodging).toContainText("Falkensteiner Hotel Kronplatz");
+  await expect(lodging).toContainText(he.stays.legSuffix(9, 11, "הדולומיטים"));
+  await expect(page.locator("#chapter-title")).toContainText(he.chapter.number(12));
+  await shot(page, testInfo, "chapter-kronplatz");
+  // The last day sleeps nowhere, and Kronplatz has no described places yet.
+  await page.goto("/#dolomites/day/14");
+  await expect(lodging).toHaveCount(0);
+  await page.goto("/#dolomites/places/kronplatz");
+  await expect(page.getByText(he.places.noneYet("קרונפלץ"))).toBeVisible();
 });

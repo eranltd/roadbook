@@ -1,6 +1,7 @@
 /**
  * Where to sleep: the route split into areas, and real places to stay in each, for two adults and two girls aged
- * 2 and 5, 14–28 August 2027.
+ * 2 and 5, 14–28 August 2027: Verona 1 night, Garda 2, then 11 nights in the Dolomites in two stays (a cabin for 8,
+ * a hotel at Kronplatz for 3).
  *
  * These are real public places, researched from their own sites, Airbnb, Booking.com and trivago. Nothing here is
  * a booking. Every price names where it came from and the day it was read; a range read from a price trend for
@@ -46,7 +47,12 @@ type PriceBase = {
   /** One short line on what the number is: room, nights, what is in it. */
   basis: string;
   source: string;
-  sourceUrl: string;
+  /** Unset when the source is a document rather than a page. */
+  sourceUrl?: string;
+  /** Other offers the same source gave for the same nights and currency, e.g. another board or room type. */
+  alsoQuoted?: { label: string; amount: number }[];
+  /** Something outside the quoted figure, e.g. a local tax the source says may be added. */
+  extraNote?: string;
   /** ISO date the price was read. */
   checked: string;
   /** A trend or a range, not a quote for these dates and this family. */
@@ -89,9 +95,11 @@ export type StayOption = {
   /**
    * Where the pin goes. From OpenStreetMap (Nominatim, ODbL): the hotel itself where OSM has it.
    * `approximate` means only the village is known (holiday rentals hide their exact address until booking).
+   * Unset when the research does not say where the place is: it gets no pin and no navigation.
    */
-  coords: { lat: number; lng: number; approximate?: true };
-  url: string;
+  coords?: { lat: number; lng: number; approximate?: true };
+  /** The place's own site, when the source gave one. */
+  url?: string;
   price: PriceInfo | null;
   /** Why there is no price, when there is none. */
   noPrice?: string;
@@ -107,10 +115,17 @@ export type StayOption = {
   pick?: boolean;
 };
 
+/** One stop of a longer leg that sleeps in more than one place: nights `fromNight` to `fromNight + nights - 1` of `total`. */
+export type Leg = { name: string; total: number; fromNight: number };
+
 export type Area = {
   id: string;
   name: string;
   nights: number;
+  /** Set when this area is one of several stays within the same leg (the Dolomites: a cabin, then a hotel). */
+  leg?: Leg;
+  /** Something to know about the prices here, shown above the places. */
+  note?: string;
   reason: string;
   stays: StayOption[];
 };
@@ -219,8 +234,9 @@ export const AREAS: Area[] = [
   {
     id: "garda",
     name: "אגם גארדה (ריווה)",
-    nights: 3,
-    reason: "טיילת שטוחה לעגלה, חופים וגנים. שלושה לילות לפני שהחום מתיש.",
+    nights: 2,
+    note: "המחירים כאן נבדקו ל־14–17.8.2027 (3 לילות). הלילות בטיול הם 15–17.8, אז כדאי לבדוק מחדש לתאריכים האלה.",
+    reason: "טיילת שטוחה לעגלה, חופים וגנים. שני לילות בלבד, לפני ההרים.",
     stays: [
       {
         id: "hotel-sole-riva",
@@ -303,9 +319,10 @@ export const AREAS: Area[] = [
   },
   {
     id: "dolomites",
-    name: "הדולומיטים",
-    nights: 10,
-    reason: "קריר באוגוסט, כרי דשא ורכבלים. בסיס אחד, בלי לארוז כל יומיים.",
+    name: "הדולומיטים (בקתה)",
+    nights: 8,
+    leg: { name: "הדולומיטים", total: 11, fromNight: 1 },
+    reason: "קריר באוגוסט, כרי דשא ורכבלים. שמונה לילות בבקתה, 17–25.8, בלי לארוז כל יומיים.",
     stays: [
       {
         id: "transmontana",
@@ -389,32 +406,73 @@ export const AREAS: Area[] = [
         tldr: "הכי הרבה מקום ובריכה פרטית. רחוק, ומעט ביקורות: לבקש תמונות.",
         bestFor: "הכי מרווח",
       },
+    ],
+  },
+  {
+    id: "kronplatz",
+    name: "קרונפלץ (מלון)",
+    nights: 3,
+    leg: { name: "הדולומיטים", total: 11, fromNight: 9 },
+    note: "המחירים כאן הם הסכום ל־3 הלילות, 25–28.8.2027, ל־2+2. ייתכן מס מקומי נוסף, כ־€21 לכל השהייה.",
+    reason: "שלושת הלילות האחרונים: מלון עם ארוחות, אחרי שמונה לילות בבקתה.",
+    stays: [
       {
-        id: "cyprianerhof",
-        name: "Cyprianerhof Dolomit Resort",
+        id: "falkensteiner-kronplatz",
+        name: "Falkensteiner Hotel Kronplatz",
         kind: "hotel",
-        location: "טירס (Tiers), מול הרוזנגרטן",
-        coords: { lat: 46.4715927, lng: 11.5571182, approximate: true },
-        url: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
+        location: "ריישאך (Reischach), ברוניקו · Seilbahnstrasse 1c",
+        // OpenStreetMap (Nominatim): the hotel's own building.
+        coords: { lat: 46.7744573, lng: 11.9425947 },
+        url: "https://www.falkensteiner.com/en/hotel-kronplatz",
         price: {
-          original: { currency: "USD", amount: 3316, nights: 3 },
-          basis: "חדר משפחה 42 מ״ר עם ארוחת בוקר, $3,316 ל־3 לילות, 25–28.8.2027, 2+2, לפני מע״מ ומס תיירות",
-          source: "Booking.com",
-          sourceUrl: "https://www.booking.com/hotel/it/cyprianerhof-dolomit-resort.html",
-          checked: "2026-12-05",
+          original: { currency: "EUR", amount: 2400, nights: 3 },
+          rate: EUR_USD,
+          basis: "סוויטה עם מרפסת ונוף להרים, €2,400 ל־3 לילות עם ארוחת בוקר, 25–28.8.2027, 2+2",
+          source: "מחקר טיול הדולומיטים",
+          alsoQuoted: [{ label: "אותה סוויטה עם חצי פנסיון (ארוחת בוקר וערב)", amount: 2643 }],
+          extraNote: "ייתכן מס מקומי נוסף, כ־€21 לכל השהייה",
+          checked: "2026-12-13",
           estimate: false,
         },
         amenities: {
-          breakfast: { state: "yes" },
-          kitchen: { state: "no", note: "חדר מלון" },
+          breakfast: { state: "yes", note: "כלולה ב־€2,400. חצי פנסיון (בוקר וערב) ב־€2,643" },
+          kitchen: { state: "unlisted" },
           pool: { state: "unlisted" },
           parking: { state: "unlisted" },
-          familyRoom: { state: "yes", note: "42 מ״ר, זוגית ומיטות קומותיים" },
+          familyRoom: { state: "yes", note: "סוויטה עם מרפסת ונוף להרים, ל־2+2 לפי המחקר" },
         },
-        distance: "בכפר טירס, בקצה הרוזנגרטן",
-        kidFit: "חדר משחקים עם פינת תינוקות, גן שעשועים, תוכנית ילדים ביולי–אוגוסט",
-        tldr: "פינוק לסוף הטיול, עם תוכנית ילדים. פי שלושה מבית.",
-        bestFor: "פינוק",
+        distance: "מרחקים לאתרים לא נבדקו עדיין",
+        kidFit: "לא נבדק עדיין",
+        tldr: "המלון שנבחר ל־25–28.8: אותה סוויטה עם מרפסת ונוף להרים, בשתי אפשרויות ארוחות.",
+        bestFor: "הבחירה",
+        pick: true,
+      },
+      {
+        id: "hotel-huber",
+        name: "Hotel Huber",
+        kind: "hotel",
+        location: "המיקום לא צוין במחקר",
+        price: {
+          original: { currency: "EUR", amount: 2802, nights: 3 },
+          rate: EUR_USD,
+          basis: "חדר עם מרפסת ושלוש ארוחות ביום, €2,802 ל־3 לילות, 25–28.8.2027, 2+2. נוף הרים לא צוין לחדר הזה",
+          source: "מחקר טיול הדולומיטים",
+          alsoQuoted: [{ label: "סוויטה עם נוף להרים", amount: 3870 }],
+          extraNote: "ייתכן מס מקומי נוסף, כ־€21 לכל השהייה",
+          checked: "2026-12-13",
+          estimate: false,
+        },
+        amenities: {
+          breakfast: { state: "yes", note: "שלוש ארוחות ביום כלולות" },
+          kitchen: { state: "unlisted" },
+          pool: { state: "unlisted" },
+          parking: { state: "unlisted" },
+          familyRoom: { state: "unlisted" },
+        },
+        distance: "לא נבדק: המחקר לא מציין איפה המלון",
+        kidFit: "לא נבדק עדיין",
+        tldr: "אפשרות נוספת, לא הבחירה: €2,802 עם שלוש ארוחות בחדר בלי נוף הרים, או €3,870 לסוויטה עם נוף.",
+        bestFor: "שלוש ארוחות ביום",
       },
     ],
   },
