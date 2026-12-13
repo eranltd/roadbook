@@ -11,14 +11,15 @@ const LABEL_SIDE = {
   below: "translate(-50%, 10px)",
 } as const;
 
-/** The route drawn in ink over the region: Verona, Riva, the Dolomites, with the nights at each. */
+/** The route drawn in ink over the region: the landing at Verona, then each place to sleep with its nights. */
 export function RouteMap() {
   const { entry } = useTrip();
   const AREAS = entry.areas;
   const ROUTE_STOPS = entry.map.stops;
   const FRAME = entry.map.region;
   const { width, height } = frameSize(FRAME);
-  const points = ROUTE_STOPS.map((stop) => project(FRAME, stop.at));
+  const START = entry.map.start;
+  const points = [...(START ? [START] : []), ...ROUTE_STOPS].map((stop) => project(FRAME, stop.at));
   // A gentle curve through the stops, bowing to one side like a hand-drawn line.
   const d = points
     .map((p, i) => {
@@ -57,6 +58,21 @@ export function RouteMap() {
           />
         ))}
       </svg>
+      {START && (
+        <span
+          className="absolute whitespace-nowrap"
+          style={{
+            left: `${toPercent(FRAME, START.at).left}%`,
+            top: `${toPercent(FRAME, START.at).top}%`,
+            transform: LABEL_SIDE[START.label],
+          }}
+        >
+          <span className="hand ink-reveal block text-title leading-none" style={{ animationDelay: "600ms" }}>
+            {START.name}
+          </span>
+          <span className="font-num mt-0.5 block text-caption font-semibold text-ink-2">{he.route.landing}</span>
+        </span>
+      )}
       {ROUTE_STOPS.map((stop, i) => {
         const area = AREAS.find((item) => item.id === stop.areaId);
         if (!area) return null;
@@ -69,7 +85,7 @@ export function RouteMap() {
           >
             <span
               className="hand ink-reveal block text-title leading-none"
-              style={{ animationDelay: `${600 + i * 450}ms` }}
+              style={{ animationDelay: `${600 + (i + (START ? 1 : 0)) * 450}ms` }}
             >
               {area.name.split(" (")[0]}
             </span>

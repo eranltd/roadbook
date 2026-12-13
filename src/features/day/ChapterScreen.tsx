@@ -11,6 +11,7 @@ import { closureText } from "../../copy/format";
 import { Bed, ChevronLeft, ChevronRight, ListOrdered, Moon, Sunrise, Utensils } from "../../ui/icons";
 import { Notice } from "../../ui/Notice";
 import { PhotoImage } from "../../ui/PhotoImage";
+import { nightOfDay, pickOf } from "../stays/lodging";
 import { baseTone } from "../shared/baseTone";
 import { DriveText } from "./DriveText";
 
@@ -166,7 +167,7 @@ function ChapterIndex({ chapters, current }: { chapters: Chapter[]; current: num
 
 /** A day as a chapter: opening, the day's timeline, then what each place is and what suits the children. */
 export function ChapterScreen({ index }: { index: number }) {
-  const { trip, itinerary } = useTrip();
+  const { trip, itinerary, entry } = useTrip();
   const chapters = useMemo(() => buildChapters(trip, itinerary.days, PLACE_ABOUT), [trip, itinerary.days]);
   const kids = useMemo(() => new Map(trip.children.map((child) => [child.id, child])), [trip.children]);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -182,6 +183,8 @@ export function ChapterScreen({ index }: { index: number }) {
   const go = (target: Chapter | undefined) => target && navigate({ tab: "day", day: target.index });
   const photo = basePhoto(chapter.day.base.id);
   const asOf = itinerary.start;
+  const night = nightOfDay(entry.areas, chapter.index);
+  const sleeps = night ? pickOf(night.area) : undefined;
 
   // Hebrew reads right to left, so the next page comes from the left: a swipe toward the right turns forward.
   const onTouchStart = (event: TouchEvent) => {
@@ -251,6 +254,14 @@ export function ChapterScreen({ index }: { index: number }) {
               {shortDate(chapter.day.date)}
             </span>
           </p>
+          {night && (
+            <p className="mt-1 text-small text-ink-2" data-testid="chapter-lodging">
+              {he.stays.lodging(sleeps?.name ?? night.area.name, night.inArea, night.area.nights)}
+              {night.area.leg &&
+                night.inLeg !== null &&
+                ` (${he.stays.legSuffix(night.inLeg, night.area.leg.total, night.area.leg.name)})`}
+            </p>
+          )}
           {photo && (
             <PhotoImage
               photo={photo}

@@ -81,6 +81,12 @@ export function formatDuration(minutes: number): string {
   return rest === 0 ? hoursText : `${hoursText} ו־${rest} דק׳`;
 }
 
+/** "17–25 באוגוסט 2027", or the whole range written out when the months differ. */
+export function rangeText(start: IsoDate, end: IsoDate): string {
+  const { days, rest } = dateRange(start, end);
+  return days ? `${days} ${rest}` : rest;
+}
+
 /** "2 מבוגרים ו־2 ילדים (גילאי 5, 2)", "3 מבוגרים", "מבוגר אחד וילד/ה אחד/ת (4)": who travels, as the family set it. */
 export function partyText(adults: number, childAges: readonly number[]): string {
   // An RLM after each comma keeps "6, 4" in reading order inside a Hebrew line.

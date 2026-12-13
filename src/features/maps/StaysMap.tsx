@@ -21,10 +21,14 @@ export function StaysMap({ area, selected, onPick }: StaysMapProps) {
   const { width, height } = frameSize(frame);
   const pct = (x: number, y: number) => ({ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` });
 
-  const truth = area.stays.map((stay) => ({ stay, ...project(frame, stay.coords) }));
+  // A place with no known spot gets no pin; the others keep their number from the table.
+  const truth = area.stays.flatMap((stay, index) =>
+    stay.coords ? [{ stay, coords: stay.coords, n: index + 1, ...project(frame, stay.coords) }] : [],
+  );
+  if (truth.length === 0) return null;
   // Pins about 2.2rem apart at the map's usual width, so close hotels stay tappable.
   const pins = spread(truth, width * 0.09);
-  const anyApproximate = area.stays.some((stay) => stay.coords.approximate);
+  const anyApproximate = truth.some(({ coords }) => coords.approximate);
 
   return (
     <figure className="mt-4">
@@ -44,18 +48,18 @@ export function StaysMap({ area, selected, onPick }: StaysMapProps) {
             <span key={stay.id} className="map-true-spot" style={pct(x, y)} />
           ))}
         </div>
-        {pins.map(({ stay, x, y }, index) => (
+        {pins.map(({ stay, coords, n, x, y }) => (
           <button
             key={stay.id}
             type="button"
             className="map-pin font-num"
-            data-approximate={stay.coords.approximate ? "" : undefined}
+            data-approximate={coords.approximate ? "" : undefined}
             data-selected={selected === stay.id ? "" : undefined}
-            aria-label={copy.pin(index + 1, stay.name, stay.coords.approximate === true)}
+            aria-label={copy.pin(n, stay.name, coords.approximate === true)}
             style={pct(x, y)}
             onClick={() => onPick(stay.id)}
           >
-            {index + 1}
+            {n}
           </button>
         ))}
       </div>

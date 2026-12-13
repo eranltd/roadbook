@@ -13,6 +13,11 @@ const STATE_LOOK: Record<AmenityState["state"], string> = {
   unlisted: "border border-dashed border-line-3 text-ink-3",
 };
 
+/** 2643, "EUR" -> "€2,643" */
+function formatMoney(amount: number, currency: "USD" | "EUR"): string {
+  return `${currency === "EUR" ? "€" : "$"}${amount.toLocaleString("en-US")}`;
+}
+
 /** "2026-12-05" -> "5.12.2026" */
 export function dayMonthYear(iso: string): string {
   const [year, month, day] = iso.split("-").map(Number);
@@ -71,14 +76,26 @@ export function StayCard({ stay, highlighted = false }: { stay: StayOption; high
                 {copy.converted(stay.price.rate.usdPerUnit.toFixed(4), dayMonthYear(stay.price.rate.date))}
               </p>
             )}
-            <a
-              href={stay.price.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-0.5 inline-block text-caption text-ink-3 underline decoration-line-3 underline-offset-2"
-            >
-              {copy.checked(stay.price.source, dayMonthYear(stay.price.checked))}
-            </a>
+            {stay.price.alsoQuoted?.map((offer) => (
+              <p key={offer.label} className="mt-1 text-small text-ink">
+                {copy.alsoQuoted(formatMoney(offer.amount, stay.price?.original.currency ?? "EUR"), offer.label)}
+              </p>
+            ))}
+            {stay.price.extraNote && <p className="mt-1 text-caption text-ink-3">{stay.price.extraNote}</p>}
+            {stay.price.sourceUrl ? (
+              <a
+                href={stay.price.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-0.5 inline-block text-caption text-ink-3 underline decoration-line-3 underline-offset-2"
+              >
+                {copy.checked(stay.price.source, dayMonthYear(stay.price.checked))}
+              </a>
+            ) : (
+              <p className="mt-0.5 text-caption text-ink-3">
+                {copy.checked(stay.price.source, dayMonthYear(stay.price.checked))}
+              </p>
+            )}
           </>
         ) : (
           <>
@@ -123,12 +140,25 @@ export function StayCard({ stay, highlighted = false }: { stay: StayOption; high
           <span />
         )}
       </div>
-      <NavButtons
-        to={stay.coords}
-        name={stay.name}
-        approximate={stay.coords.approximate === true}
-        site={{ url: stay.url, label: copy.site }}
-      />
+      {stay.coords ? (
+        <NavButtons
+          to={stay.coords}
+          name={stay.name}
+          approximate={stay.coords.approximate === true}
+          site={stay.url ? { url: stay.url, label: copy.site } : undefined}
+        />
+      ) : (
+        stay.url && (
+          <a
+            href={stay.url}
+            target="_blank"
+            rel="noreferrer"
+            className="press mt-4 inline-flex min-h-11 items-center rounded-chip px-3 text-small font-medium text-brand underline decoration-line-3 underline-offset-4"
+          >
+            {copy.site} ↗
+          </a>
+        )
+      )}
     </article>
   );
 }

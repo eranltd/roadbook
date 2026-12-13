@@ -28,7 +28,16 @@ const LAYERS = {
     roads: "motorway|trunk",
     water: '["natural"="water"]["water"="lake"]',
     river: "river",
-    rivers: ["Adige - Etsch", "Adige", "Sarca", "Isarco - Eisack", "Eisack - Isarco", "Mincio"],
+    rivers: [
+      "Adige - Etsch",
+      "Adige",
+      "Sarca",
+      "Isarco - Eisack",
+      "Eisack - Isarco",
+      "Mincio",
+      "Rienza - Rienz",
+      "Rienza",
+    ],
     lakes: ["Lago di Garda"],
     tolerance: 1,
     peaks: false,
@@ -47,6 +56,13 @@ const LAYERS = {
     peaks: false,
   },
   dolomites: { roads: "trunk|primary|secondary|tertiary", water: '["natural"="water"]', river: "river", peaks: true },
+  kronplatz: {
+    roads: "trunk|primary|secondary|tertiary",
+    water: '["natural"="water"]',
+    river: "river",
+    rivers: ["Rienza - Rienz", "Rienza", "Rienz"],
+    peaks: true,
+  },
   austria: {
     roads: "motorway",
     // only the motorways the trip drives: a whole-country motorway query times out on public Overpass
@@ -252,7 +268,10 @@ function svg(width, height, groups) {
 
 await mkdir(OUT, { recursive: true });
 const report = [];
+// `npm run maps -- region kronplatz` redraws only the named frames; no names redraws all of them.
+const ONLY = process.argv.slice(2);
 for (const [name, frame] of Object.entries(FRAMES)) {
+  if (ONLY.length > 0 && !ONLY.includes(name)) continue;
   const layer = LAYERS[name];
   const [w, s, e, n] = frame.bbox;
   const area = `(${s},${w},${n},${e})`;

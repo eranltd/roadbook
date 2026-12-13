@@ -4,12 +4,12 @@ import { SAMPLE_PLACES } from "./places";
 
 /**
  * Sample trip, fictional and labeled as such wherever it shows: fly into Verona,
- * Lake Garda (Riva), then the Dolomites, August 2027, two girls aged 5 and 2.
+ * Lake Garda (Riva), then the Dolomites (a cabin, then a hotel at Kronplatz), August 2027, two girls aged 5 and 2.
  */
 export const SAMPLE_TRIP = {
   id: "dolomites-2027-sample",
   sample: {
-    note: "טיול לדוגמה בלבד: משפחה עם שתי בנות, בנות 5 ו־2, טסים לוורונה וממשיכים לאגם גארדה ואז לדולומיטים. אין כאן פרטים של משפחה אמיתית, והבינה לא המציאה את המקומות.",
+    note: "טיול לדוגמה בלבד: משפחה עם שתי בנות, בנות 5 ו־2, טסים לוורונה וממשיכים לאגם גארדה ואז לדולומיטים, בבקתה ואחר כך במלון בקרונפלץ. אין כאן פרטים של משפחה אמיתית, והבינה לא המציאה את המקומות.",
   },
   title: "ורונה, גארדה, הדולומיטים",
   country: "IT",
@@ -38,6 +38,14 @@ export const SAMPLE_TRIP = {
       shortLabel: "הרים",
       role: "ההרים",
       location: { lat: 46.576, lng: 11.672 },
+    },
+    {
+      id: "kronplatz",
+      name: "קרונפלץ",
+      local: "Kronplatz",
+      shortLabel: "קרונפלץ",
+      role: "המלון האחרון",
+      location: { lat: 46.7745, lng: 11.9426 },
     },
   ],
   children: [

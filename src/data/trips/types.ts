@@ -21,6 +21,8 @@ export type TripEntry = {
   startLine: string;
   map: {
     region: FrameId;
+    /** Where the route begins when that is not a place to sleep: the airport the flight lands at. */
+    start?: { name: string; at: LatLng; label: "east" | "west" | "below" };
     stops: { areaId: string; at: LatLng; label: "east" | "west" | "below" }[];
     areaFrame: Record<string, FrameId>;
     baseFrame: Record<string, FrameId>;

@@ -22,12 +22,13 @@ describe("map projection", () => {
 
   it("has every place to stay, landmark and route stop inside its map, in every trip", () => {
     for (const { slug, areas, map } of TRIPS) {
+      if (map.start) expect(inFrame(map.region, map.start.at), `${slug} start`).toBe(true);
       for (const stop of map.stops) expect(inFrame(map.region, stop.at), `${slug} ${stop.areaId}`).toBe(true);
       for (const area of areas) {
         const frame = map.areaFrame[area.id];
         expect(frame, `${slug} ${area.id}`).toBeDefined();
         if (!frame) continue;
-        for (const stay of area.stays) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
+        for (const stay of area.stays) if (stay.coords) expect(inFrame(frame, stay.coords), stay.id).toBe(true);
         for (const sight of map.sights[frame] ?? []) expect(inFrame(frame, sight.at), sight.id).toBe(true);
       }
     }

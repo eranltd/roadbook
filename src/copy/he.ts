@@ -5,6 +5,9 @@ import type { Amenity, AmenityState } from "../data/research/stays";
 import type { FitLevel, StrollerAccess } from "../domain/types";
 import type { ThemeName } from "../lib/theme";
 
+/** "in <place>": ב־ replaces the ה of a definite name, so "הדולומיטים" becomes "בדולומיטים". */
+const inPlace = (name: string) => `ב${name.replace(/^ה/, "")}`;
+
 /**
  * Every Hebrew string the app shows, in one place. Trip content (plans, places, family quotes) belongs to the
  * trip data, not here. Dates, numbers and distances go through Intl in ./format.
@@ -69,11 +72,12 @@ export const he = {
     sub: (party: string) => `מאיפה מתחילים, באיזה סדר, וכמה לילות. נוסעים: ${party}.`,
     weekdayRange: (from: string, to: string) => `${from} עד ${to}`,
     start: "מתחילים בוורונה",
+    landing: "נחיתה",
     tableLabel: "האזורים לפי הסדר",
     cols: { area: "אזור", nights: "לילות", why: "למה" },
     total: (nights: number) => `סה״כ ${nights} לילות`,
     toStays: "איפה לישון",
-    note: "המלצה, לא הזמנה. ימי הדוגמה בלשונית «ימים» עדיין בחלוקה הישנה.",
+    note: "המלצה, לא הזמנה.",
   },
   stays: {
     title: "איפה לישון",
@@ -82,6 +86,10 @@ export const he = {
       `המחירים כאן נבדקו ל־${checked}. אתם ${yours}, אז המחיר בפועל יכול להיות אחר. כדאי לבדוק באתר להרכב שלכם.`,
     area: "אזור",
     nights: (count: number) => (count === 1 ? "לילה אחד" : `${count} לילות`),
+    leg: (from: number, to: number, total: number, name: string) =>
+      from === to
+        ? `לילה ${from} מתוך ${total} ${inPlace(name)}`
+        : `לילות ${from}–${to} מתוך ${total} ${inPlace(name)}`,
     quickLabel: (area: string) => `השוואה מהירה: ${area}`,
     cols: { name: "מקום", price: "ללילה", best: "הכי טוב ל" },
     pick: "הבחירה",
@@ -89,6 +97,9 @@ export const he = {
     estimate: "הערכה",
     noPrice: "אין מחיר",
     checked: (source: string, date: string) => `${source} · נבדק ${date}`,
+    alsoQuoted: (amount: string, label: string) => `או ${amount}: ${label}`,
+    lodging: (stay: string, night: number, nights: number) => `הלילה: ${stay}, לילה ${night} מתוך ${nights}`,
+    legSuffix: (night: number, total: number, name: string) => `לילה ${night} מתוך ${total} ${inPlace(name)}`,
     converted: (rate: string, date: string) => `הומר מיורו לפי שער ${rate}, ${date}`,
     amenity: {
       breakfast: "ארוחת בוקר",
@@ -126,7 +137,7 @@ export const he = {
   chapter: {
     number: (n: number) => `פרק ${n}`,
     heading: (n: number, title: string) => `פרק ${n}: ${title}`,
-    noSummary: (base: string) => `יום ב${base}.`,
+    noSummary: (base: string) => `יום ${inPlace(base)}.`,
     timeline: "מהלך היום",
     slots: { morning: "בוקר", nap: "שנת צהריים", noon: "צהריים", evening: "ערב" },
     breakfast: (what: string) => `ארוחת בוקר: ${what}`,
@@ -164,8 +175,9 @@ export const he = {
     } satisfies Record<PlaceFilter, string>,
     sourceKindsLabel: "סוגי מקור",
     sourceKinds: { family: "ממשפחה", lookup: "נבדק", unverified: "לא אומת" },
-    count: (count: number, baseName: string) => `${count === 1 ? "מקום אחד" : `${count} מקומות`} ב${baseName}`,
+    count: (count: number, baseName: string) => `${count === 1 ? "מקום אחד" : `${count} מקומות`} ${inPlace(baseName)}`,
     empty: "אין מקום שעומד בכל הסינונים באזור הזה.",
+    noneYet: (base: string) => `אין לנו עדיין מקומות מהמלצות ${inPlace(base)}. מוסיפים כשנאסוף המלצות ממשפחות.`,
     fit: { fits: "מתאים", caveat: "בהסתייגות", noFit: "לא מתאים" } satisfies Record<FitLevel, string>,
     minAge: (age: number) => `גיל ${age}+`,
     stroller: (access: StrollerAccess) =>
